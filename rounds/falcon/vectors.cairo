@@ -16,12 +16,16 @@
 //! variants take the 31-felt s1 || salt prefix. Public key: 29 felts.
 
 use pqbench_ecdsa_stark::EcdsaStarkVerifier;
+use pqbench_falcon_512::falcon::{verify_512_direct, verify_512_with_hint};
 use pqbench_falcon_512::fixtures::{blake, shake};
+use pqbench_falcon_512::hashing::hash_to_point::{hash_to_point_512, hash_to_point_shake_512};
 use pqbench_falcon_512::packing::unpack_512;
 use pqbench_falcon_512::{
     Falcon512DirectVerifier, Falcon512ShakeDirectVerifier, Falcon512ShakeVerifier,
     Falcon512Verifier,
 };
+use pqbench_ntt::falcon512::{PRODUCT_BITS, PRODUCT_BOUND_FELT, config};
+use pqbench_ntt::{intt, ntt_falcon512_fast_u16_unchecked};
 
 /// Q^9: the first value outside a canonical packed half (a coefficient digit >= Q).
 const NONCANONICAL_PACKED_HALF: felt252 = 6392178558614694273495691177456939009;
@@ -516,4 +520,311 @@ fn reject_ecdsa_msg() {
     // Message hash bit: zG moves, final x check fails.
     let (m, pk, sig) = ecdsa();
     assert!(!EcdsaStarkVerifier::verify(flip(m), pk.span(), sig.span()));
+}
+
+// ---------------------------------------------------------------- cost breakdown
+
+// Stage pairs: `verify_<track>_stage_<name>` = `baseline_<track>_stage_<name>` plus one
+// call into the verifier crates on the valid fixture. Unpacking is measured on the
+// verifiers themselves, which return `false` at the salt check right after unpacking.
+// Hash-to-point, NTT and INTT are the public functions the verifiers call. The cores
+// are the public felt wrappers of the crate-private u16 cores the verifiers call; each
+// adds a felt -> u16 conversion of its 512-coefficient arguments.
+
+/// Unpacked coefficients as felts, via the public unpacker.
+fn coeffs(packed: Span<felt252>) -> Array<felt252> {
+    unpack_512(packed).unwrap()
+}
+
+/// Unpacked coefficients as u16 (the NTT input form).
+fn coeffs_u16(packed: Span<felt252>) -> Array<u16> {
+    let mut c = coeffs(packed).span();
+    let mut out: Array<u16> = array![];
+    while let Some(f) = c.pop_front() {
+        out.append((*f).try_into().unwrap());
+    }
+    out
+}
+
+/// Unreduced pointwise products, the INTT input (built in both tests of a pair).
+fn products(mut a: Span<u16>, mut b: Span<u16>) -> Array<felt252> {
+    let mut out: Array<felt252> = array![];
+    while let Some(x) = a.pop_front() {
+        let x: u32 = (*x).into();
+        let y: u32 = (*b.pop_front().unwrap()).into();
+        out.append((x * y).into());
+    }
+    out
+}
+
+#[test]
+fn baseline_blake_stage_unpack() {
+    // Hint verifier up to its first salt check: length checks and three unpacks.
+    let (m, pk, sig) = blake_hint();
+    assert!(m != 0 && pk.len() == 29 && sig.len() == 60);
+    let bad = with_felt(@sig, 29, OVERSIZED_SALT);
+    assert!(bad.len() == 60);
+}
+
+#[test]
+fn verify_blake_stage_unpack() {
+    let (m, pk, sig) = blake_hint();
+    assert!(m != 0 && pk.len() == 29 && sig.len() == 60);
+    let bad = with_felt(@sig, 29, OVERSIZED_SALT);
+    assert!(bad.len() == 60);
+    assert!(!Falcon512Verifier::verify(m, pk.span(), bad.span()));
+}
+
+#[test]
+fn baseline_blake_stage_unpack_direct() {
+    // Direct verifier up to its first salt check: length checks and two unpacks.
+    let (m, pk, sig) = blake_direct();
+    assert!(m != 0 && pk.len() == 29 && sig.len() == 31);
+    let bad = with_felt(@sig, 29, OVERSIZED_SALT);
+    assert!(bad.len() == 31);
+}
+
+#[test]
+fn verify_blake_stage_unpack_direct() {
+    let (m, pk, sig) = blake_direct();
+    assert!(m != 0 && pk.len() == 29 && sig.len() == 31);
+    let bad = with_felt(@sig, 29, OVERSIZED_SALT);
+    assert!(bad.len() == 31);
+    assert!(!Falcon512DirectVerifier::verify(m, pk.span(), bad.span()));
+}
+
+#[test]
+fn baseline_blake_stage_hash() {
+    // Hash-to-point, the function both verifiers call.
+    let (m, pk, sig) = blake_hint();
+    assert!(m != 0 && pk.len() == 29 && sig.len() == 60);
+}
+
+#[test]
+fn verify_blake_stage_hash() {
+    let (m, pk, sig) = blake_hint();
+    assert!(m != 0 && pk.len() == 29 && sig.len() == 60);
+    assert!(hash_to_point_512(m, *sig.at(29), *sig.at(30)).unwrap().len() == 512);
+}
+
+#[test]
+fn baseline_blake_stage_ntt() {
+    // One forward NTT of s1, the function both cores call.
+    let (m, pk, sig) = blake_hint();
+    assert!(m != 0 && pk.len() == 29 && sig.len() == 60);
+    let s1 = coeffs_u16(sig.span().slice(0, 29));
+    assert!(s1.len() == 512);
+}
+
+#[test]
+fn verify_blake_stage_ntt() {
+    let (m, pk, sig) = blake_hint();
+    assert!(m != 0 && pk.len() == 29 && sig.len() == 60);
+    let s1 = coeffs_u16(sig.span().slice(0, 29));
+    assert!(s1.len() == 512);
+    assert!(ntt_falcon512_fast_u16_unchecked(s1.span()).len() == 512);
+}
+
+#[test]
+fn baseline_blake_stage_intt() {
+    // INTT of NTT(s1) * h with its config, as the direct core calls it.
+    let (m, pk, sig) = blake_hint();
+    assert!(m != 0 && pk.len() == 29 && sig.len() == 60);
+    let s1 = coeffs_u16(sig.span().slice(0, 29));
+    let h = coeffs_u16(pk.span());
+    let prods = products(ntt_falcon512_fast_u16_unchecked(s1.span()).span(), h.span());
+    assert!(prods.len() == 512);
+}
+
+#[test]
+fn verify_blake_stage_intt() {
+    let (m, pk, sig) = blake_hint();
+    assert!(m != 0 && pk.len() == 29 && sig.len() == 60);
+    let s1 = coeffs_u16(sig.span().slice(0, 29));
+    let h = coeffs_u16(pk.span());
+    let prods = products(ntt_falcon512_fast_u16_unchecked(s1.span()).span(), h.span());
+    assert!(prods.len() == 512);
+    assert!(intt(prods.span(), PRODUCT_BITS, PRODUCT_BOUND_FELT, @config()).len() == 512);
+}
+
+#[test]
+fn baseline_blake_stage_hint_core() {
+    // Public hint core over felt inputs: 2 NTTs, hint check and norm.
+    let (m, pk, sig) = blake_hint();
+    assert!(m != 0 && pk.len() == 29 && sig.len() == 60);
+    let s1 = coeffs(sig.span().slice(0, 29));
+    let h = coeffs(pk.span());
+    let hint = coeffs(sig.span().slice(31, 29));
+    let msg = hash_to_point_512(m, *sig.at(29), *sig.at(30)).unwrap();
+    assert!(s1.len() == 512 && h.len() == 512 && hint.len() == 512 && msg.len() == 512);
+}
+
+#[test]
+fn verify_blake_stage_hint_core() {
+    let (m, pk, sig) = blake_hint();
+    assert!(m != 0 && pk.len() == 29 && sig.len() == 60);
+    let s1 = coeffs(sig.span().slice(0, 29));
+    let h = coeffs(pk.span());
+    let hint = coeffs(sig.span().slice(31, 29));
+    let msg = hash_to_point_512(m, *sig.at(29), *sig.at(30)).unwrap();
+    assert!(s1.len() == 512 && h.len() == 512 && hint.len() == 512 && msg.len() == 512);
+    assert!(verify_512_with_hint(s1.span(), h.span(), hint.span(), msg.span()));
+}
+
+#[test]
+fn baseline_blake_stage_direct_core() {
+    // Public direct core over felt inputs: NTT, products, INTT and norm.
+    let (m, pk, sig) = blake_hint();
+    assert!(m != 0 && pk.len() == 29 && sig.len() == 60);
+    let s1 = coeffs(sig.span().slice(0, 29));
+    let h = coeffs(pk.span());
+    let msg = hash_to_point_512(m, *sig.at(29), *sig.at(30)).unwrap();
+    assert!(s1.len() == 512 && h.len() == 512 && msg.len() == 512);
+}
+
+#[test]
+fn verify_blake_stage_direct_core() {
+    let (m, pk, sig) = blake_hint();
+    assert!(m != 0 && pk.len() == 29 && sig.len() == 60);
+    let s1 = coeffs(sig.span().slice(0, 29));
+    let h = coeffs(pk.span());
+    let msg = hash_to_point_512(m, *sig.at(29), *sig.at(30)).unwrap();
+    assert!(s1.len() == 512 && h.len() == 512 && msg.len() == 512);
+    assert!(verify_512_direct(s1.span(), h.span(), msg.span()));
+}
+
+#[test]
+fn baseline_shake_stage_unpack() {
+    // Hint verifier up to its first salt check: length checks and three unpacks.
+    let (m, pk, sig) = shake_hint();
+    assert!(m != 0 && pk.len() == 29 && sig.len() == 60);
+    let bad = with_felt(@sig, 29, OVERSIZED_SALT);
+    assert!(bad.len() == 60);
+}
+
+#[test]
+fn verify_shake_stage_unpack() {
+    let (m, pk, sig) = shake_hint();
+    assert!(m != 0 && pk.len() == 29 && sig.len() == 60);
+    let bad = with_felt(@sig, 29, OVERSIZED_SALT);
+    assert!(bad.len() == 60);
+    assert!(!Falcon512ShakeVerifier::verify(m, pk.span(), bad.span()));
+}
+
+#[test]
+fn baseline_shake_stage_unpack_direct() {
+    // Direct verifier up to its first salt check: length checks and two unpacks.
+    let (m, pk, sig) = shake_direct();
+    assert!(m != 0 && pk.len() == 29 && sig.len() == 31);
+    let bad = with_felt(@sig, 29, OVERSIZED_SALT);
+    assert!(bad.len() == 31);
+}
+
+#[test]
+fn verify_shake_stage_unpack_direct() {
+    let (m, pk, sig) = shake_direct();
+    assert!(m != 0 && pk.len() == 29 && sig.len() == 31);
+    let bad = with_felt(@sig, 29, OVERSIZED_SALT);
+    assert!(bad.len() == 31);
+    assert!(!Falcon512ShakeDirectVerifier::verify(m, pk.span(), bad.span()));
+}
+
+#[test]
+fn baseline_shake_stage_hash() {
+    // Hash-to-point, the function both verifiers call.
+    let (m, pk, sig) = shake_hint();
+    assert!(m != 0 && pk.len() == 29 && sig.len() == 60);
+}
+
+#[test]
+fn verify_shake_stage_hash() {
+    let (m, pk, sig) = shake_hint();
+    assert!(m != 0 && pk.len() == 29 && sig.len() == 60);
+    assert!(hash_to_point_shake_512(m, *sig.at(29), *sig.at(30)).unwrap().len() == 512);
+}
+
+#[test]
+fn baseline_shake_stage_ntt() {
+    // One forward NTT of s1, the function both cores call.
+    let (m, pk, sig) = shake_hint();
+    assert!(m != 0 && pk.len() == 29 && sig.len() == 60);
+    let s1 = coeffs_u16(sig.span().slice(0, 29));
+    assert!(s1.len() == 512);
+}
+
+#[test]
+fn verify_shake_stage_ntt() {
+    let (m, pk, sig) = shake_hint();
+    assert!(m != 0 && pk.len() == 29 && sig.len() == 60);
+    let s1 = coeffs_u16(sig.span().slice(0, 29));
+    assert!(s1.len() == 512);
+    assert!(ntt_falcon512_fast_u16_unchecked(s1.span()).len() == 512);
+}
+
+#[test]
+fn baseline_shake_stage_intt() {
+    // INTT of NTT(s1) * h with its config, as the direct core calls it.
+    let (m, pk, sig) = shake_hint();
+    assert!(m != 0 && pk.len() == 29 && sig.len() == 60);
+    let s1 = coeffs_u16(sig.span().slice(0, 29));
+    let h = coeffs_u16(pk.span());
+    let prods = products(ntt_falcon512_fast_u16_unchecked(s1.span()).span(), h.span());
+    assert!(prods.len() == 512);
+}
+
+#[test]
+fn verify_shake_stage_intt() {
+    let (m, pk, sig) = shake_hint();
+    assert!(m != 0 && pk.len() == 29 && sig.len() == 60);
+    let s1 = coeffs_u16(sig.span().slice(0, 29));
+    let h = coeffs_u16(pk.span());
+    let prods = products(ntt_falcon512_fast_u16_unchecked(s1.span()).span(), h.span());
+    assert!(prods.len() == 512);
+    assert!(intt(prods.span(), PRODUCT_BITS, PRODUCT_BOUND_FELT, @config()).len() == 512);
+}
+
+#[test]
+fn baseline_shake_stage_hint_core() {
+    // Public hint core over felt inputs: 2 NTTs, hint check and norm.
+    let (m, pk, sig) = shake_hint();
+    assert!(m != 0 && pk.len() == 29 && sig.len() == 60);
+    let s1 = coeffs(sig.span().slice(0, 29));
+    let h = coeffs(pk.span());
+    let hint = coeffs(sig.span().slice(31, 29));
+    let msg = hash_to_point_shake_512(m, *sig.at(29), *sig.at(30)).unwrap();
+    assert!(s1.len() == 512 && h.len() == 512 && hint.len() == 512 && msg.len() == 512);
+}
+
+#[test]
+fn verify_shake_stage_hint_core() {
+    let (m, pk, sig) = shake_hint();
+    assert!(m != 0 && pk.len() == 29 && sig.len() == 60);
+    let s1 = coeffs(sig.span().slice(0, 29));
+    let h = coeffs(pk.span());
+    let hint = coeffs(sig.span().slice(31, 29));
+    let msg = hash_to_point_shake_512(m, *sig.at(29), *sig.at(30)).unwrap();
+    assert!(s1.len() == 512 && h.len() == 512 && hint.len() == 512 && msg.len() == 512);
+    assert!(verify_512_with_hint(s1.span(), h.span(), hint.span(), msg.span()));
+}
+
+#[test]
+fn baseline_shake_stage_direct_core() {
+    // Public direct core over felt inputs: NTT, products, INTT and norm.
+    let (m, pk, sig) = shake_hint();
+    assert!(m != 0 && pk.len() == 29 && sig.len() == 60);
+    let s1 = coeffs(sig.span().slice(0, 29));
+    let h = coeffs(pk.span());
+    let msg = hash_to_point_shake_512(m, *sig.at(29), *sig.at(30)).unwrap();
+    assert!(s1.len() == 512 && h.len() == 512 && msg.len() == 512);
+}
+
+#[test]
+fn verify_shake_stage_direct_core() {
+    let (m, pk, sig) = shake_hint();
+    assert!(m != 0 && pk.len() == 29 && sig.len() == 60);
+    let s1 = coeffs(sig.span().slice(0, 29));
+    let h = coeffs(pk.span());
+    let msg = hash_to_point_shake_512(m, *sig.at(29), *sig.at(30)).unwrap();
+    assert!(s1.len() == 512 && h.len() == 512 && msg.len() == 512);
+    assert!(verify_512_direct(s1.span(), h.span(), msg.span()));
 }
