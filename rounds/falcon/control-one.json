@@ -1,0 +1,2156 @@
+{
+  "corelib": "1dbf8982484a6a085a143f2352dfbc716261c50c60551eb03bff5f0167260ad9",
+  "inputs": {
+    "cairo_project.toml": "6c809d6688f68ed69a714c20953a4086db2a2a266fee168edf37c651ce313d22",
+    "corelib_imports/lib.cairo": "772b671460c4025cc68995f7a29460385fe8a940def8d7b632602628c0673c49",
+    "falcon_vectors/lib.cairo": "b3c839fd9b949774bfe3b3416018815d3287165d16adb208e7e03d2caf3fa945",
+    "pqbench_ecdsa_stark/lib.cairo": "cb1f71b0a6ff3552c13945739a2f02726d3391e1c1e66bd6d47a40a4df195f49",
+    "pqbench_falcon_512/falcon.cairo": "830ffb00059debeb413323e64826237c86a71d4495534ca203905ff288c7f6a3",
+    "pqbench_falcon_512/fixtures.cairo": "36a3ae3984cfd60ed335cd0d344870b73ac822e88d53632ce5778be63865150c",
+    "pqbench_falcon_512/fixtures/blake.cairo": "317fbe2eeead09d4374576ac8ff8a88a6da4771e87a797de74204e46b116cdcd",
+    "pqbench_falcon_512/fixtures/poseidon.cairo": "3ab9ae4d18b6793197d1f9c25505d233a5f4fadd0101528d3bbe09b083bbe2cd",
+    "pqbench_falcon_512/fixtures/shake.cairo": "e3320ea5afd644b2cfb89e9c075479b3cf03e8ab86ea2d0e888961e1ee1891fd",
+    "pqbench_falcon_512/hashing.cairo": "c56e7bb83309efc7661f46323a66c4fef115362bffd996c565828a7b75cf631c",
+    "pqbench_falcon_512/hashing/hash_to_point.cairo": "a44e4d1565ae40b83e94fdfc2889f191e1e530d264eba88d9fb0d3ea95e191de",
+    "pqbench_falcon_512/hashing/shake256.cairo": "07058a36f78d5cbad640413d4e2c02017c5eb2a7842d4a1f9e6618f80f83629b",
+    "pqbench_falcon_512/lib.cairo": "1275db1676bfe8e9b68d988fab4b7d08c438850c23c674ffc5fcfbbab7775cb1",
+    "pqbench_falcon_512/packing.cairo": "7a480c265f81f764b3ea55a0f3d63c8d93503097ac1393ed79bef9ab90c69a84",
+    "pqbench_falcon_512/zq.cairo": "0f43005806b1d26d216bbafffe19db4a6d595529691b1e93180f776e45d22665",
+    "pqbench_interface/lib.cairo": "ad0b1d9c7029044826e89d68d22c717614d8741526ece80f1271129adf524e3b",
+    "pqbench_ntt/bitrev.cairo": "9d29e44393da9000c7a6d8004a6ff2e1361bb6468f706ce93e42612678b20697",
+    "pqbench_ntt/engine.cairo": "6a4850f56b41830266829ecde4bc718cd7a3a4e965620df21bc5dce58932333e",
+    "pqbench_ntt/falcon512.cairo": "c7a48bb8bd431a2c92b9b750ff5043eb0b68a24a52c4523642fcfd89a325b26f",
+    "pqbench_ntt/falcon512_fast.cairo": "124c185fc34cda14d70d2acdb2d305b424815e323b2a808f05bd6014ef80fd10",
+    "pqbench_ntt/lib.cairo": "667d092cf7b6ffb9905dac0a682da20e6fd627be296e890a98b1e6a561816052",
+    "pqbench_ntt/roots.cairo": "cb2f8de77c6d78bf0d740514aecf917cad65641f6853efddee162a446b74eb33",
+    "pqbench_ntt/roots_felt.cairo": "2a0e34688875553f0498ccf6981316f626fb3dc762220bbaea540d72eebfdaa0",
+    "pqbench_ntt/roots_scaled.cairo": "3d10cfe66b084d348003d2619d376156bd3d84a4447d364ecb0b00dfa3cc780d"
+  },
+  "local": {
+    "falcon.py": "1cbb4bc7c8a4df780600c64f9e946bdfe327ba56e5aa25544594e383a5506266",
+    "falcon.rs": "ca81454723cd0d735ff14138937c81d5a8590d78b3cd468d887f73411e447300",
+    "vectors.cairo": "b3c839fd9b949774bfe3b3416018815d3287165d16adb208e7e03d2caf3fa945"
+  },
+  "machine": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "cpu": "Apple M5",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "logical_cores": 10,
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.7",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "oz": "bece5c07eeea5784e570c01108ec000d2d04ae40",
+  "revisions": {
+    "A": {
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "5972a12ede7ef3e197da187f10c5ff20ca47278b",
+      "driver": "ce155f11152463b642119cca104a5508c1468a102522963caf2771563eede2fb",
+      "tree": "b1ebd1201d1760cc8225237f03c4ce56d36d592c"
+    },
+    "B": {
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "5972a12ede7ef3e197da187f10c5ff20ca47278b",
+      "driver": "ce155f11152463b642119cca104a5508c1468a102522963caf2771563eede2fb",
+      "tree": "b1ebd1201d1760cc8225237f03c4ce56d36d592c"
+    }
+  },
+  "samples": [
+    {
+      "arm": "A",
+      "statements": 85069,
+      "vm": {
+        "falcon_vectors::baseline_blake_direct": {
+          "builtin.range_check_builtin": 33,
+          "gas": 72910,
+          "holes": 1,
+          "steps": 707
+        },
+        "falcon_vectors::baseline_blake_hint": {
+          "gas": 13400,
+          "holes": 1,
+          "steps": 135
+        },
+        "falcon_vectors::baseline_blake_stage_direct_core": {
+          "builtin.range_check_builtin": 7888,
+          "gas": 5588700,
+          "holes": 347,
+          "steps": 49092
+        },
+        "falcon_vectors::baseline_blake_stage_hash": {
+          "gas": 13400,
+          "holes": 1,
+          "steps": 135
+        },
+        "falcon_vectors::baseline_blake_stage_hint_core": {
+          "builtin.range_check_builtin": 9921,
+          "gas": 7028060,
+          "holes": 352,
+          "steps": 62034
+        },
+        "falcon_vectors::baseline_blake_stage_intt": {
+          "builtin.range_check_builtin": 10213,
+          "gas": 8502190,
+          "holes": 2571,
+          "steps": 73516
+        },
+        "falcon_vectors::baseline_blake_stage_ntt": {
+          "builtin.range_check_builtin": 3570,
+          "gas": 2535050,
+          "holes": 6,
+          "steps": 22824
+        },
+        "falcon_vectors::baseline_blake_stage_unpack": {
+          "builtin.range_check_builtin": 61,
+          "gas": 151670,
+          "holes": 1,
+          "steps": 1475
+        },
+        "falcon_vectors::baseline_blake_stage_unpack_direct": {
+          "builtin.range_check_builtin": 65,
+          "gas": 145350,
+          "holes": 1,
+          "steps": 1409
+        },
+        "falcon_vectors::baseline_ecdsa": {
+          "gas": 300,
+          "holes": 1,
+          "steps": 4
+        },
+        "falcon_vectors::baseline_shake_direct": {
+          "builtin.range_check_builtin": 33,
+          "gas": 72910,
+          "holes": 1,
+          "steps": 707
+        },
+        "falcon_vectors::baseline_shake_hint": {
+          "gas": 13400,
+          "holes": 1,
+          "steps": 135
+        },
+        "falcon_vectors::baseline_shake_stage_direct_core": {
+          "builtin.bitwise_builtin": 21816,
+          "builtin.range_check_builtin": 55283,
+          "gas": 42960788,
+          "holes": 1021,
+          "steps": 257296
+        },
+        "falcon_vectors::baseline_shake_stage_hash": {
+          "gas": 13400,
+          "holes": 1,
+          "steps": 135
+        },
+        "falcon_vectors::baseline_shake_stage_hint_core": {
+          "builtin.bitwise_builtin": 21816,
+          "builtin.range_check_builtin": 57316,
+          "gas": 44400148,
+          "holes": 1026,
+          "steps": 270238
+        },
+        "falcon_vectors::baseline_shake_stage_intt": {
+          "builtin.range_check_builtin": 10213,
+          "gas": 8502190,
+          "holes": 2571,
+          "steps": 73516
+        },
+        "falcon_vectors::baseline_shake_stage_ntt": {
+          "builtin.range_check_builtin": 3570,
+          "gas": 2535050,
+          "holes": 6,
+          "steps": 22824
+        },
+        "falcon_vectors::baseline_shake_stage_unpack": {
+          "builtin.range_check_builtin": 61,
+          "gas": 151670,
+          "holes": 1,
+          "steps": 1475
+        },
+        "falcon_vectors::baseline_shake_stage_unpack_direct": {
+          "builtin.range_check_builtin": 65,
+          "gas": 145350,
+          "holes": 1,
+          "steps": 1409
+        },
+        "falcon_vectors::reject_blake_direct_cross_track": {
+          "builtin.range_check_builtin": 25419,
+          "gas": 23144104,
+          "holes": 6007,
+          "steps": 207052
+        },
+        "falcon_vectors::reject_blake_direct_msg_bit": {
+          "builtin.bitwise_builtin": 2,
+          "builtin.range_check_builtin": 25466,
+          "gas": 23167860,
+          "holes": 5857,
+          "steps": 207260
+        },
+        "falcon_vectors::reject_blake_direct_pk_bit": {
+          "builtin.bitwise_builtin": 2,
+          "builtin.range_check_builtin": 27499,
+          "gas": 24635456,
+          "holes": 5659,
+          "steps": 220536
+        },
+        "falcon_vectors::reject_blake_direct_pk_short": {
+          "builtin.range_check_builtin": 63,
+          "gas": 122650,
+          "holes": 10,
+          "steps": 1183
+        },
+        "falcon_vectors::reject_blake_direct_s1_bit": {
+          "builtin.bitwise_builtin": 2,
+          "builtin.range_check_builtin": 27493,
+          "gas": 24636896,
+          "holes": 5685,
+          "steps": 220552
+        },
+        "falcon_vectors::reject_blake_direct_s1_noncanonical": {
+          "builtin.range_check_builtin": 1590,
+          "gas": 794830,
+          "holes": 819,
+          "steps": 6727
+        },
+        "falcon_vectors::reject_blake_direct_salt_bit": {
+          "builtin.bitwise_builtin": 2,
+          "builtin.range_check_builtin": 25456,
+          "gas": 23195896,
+          "holes": 5724,
+          "steps": 207592
+        },
+        "falcon_vectors::reject_blake_direct_salt_oversized": {
+          "builtin.range_check_builtin": 3113,
+          "gas": 1420370,
+          "holes": 32,
+          "steps": 11965
+        },
+        "falcon_vectors::reject_blake_direct_sig_long": {
+          "builtin.range_check_builtin": 66,
+          "gas": 128260,
+          "holes": 10,
+          "steps": 1237
+        },
+        "falcon_vectors::reject_blake_direct_sig_short": {
+          "builtin.range_check_builtin": 65,
+          "gas": 126690,
+          "holes": 10,
+          "steps": 1222
+        },
+        "falcon_vectors::reject_blake_hint_cross_track": {
+          "builtin.range_check_builtin": 18722,
+          "gas": 12909324,
+          "holes": 8482,
+          "steps": 105751
+        },
+        "falcon_vectors::reject_blake_hint_hint_bit": {
+          "builtin.bitwise_builtin": 2,
+          "builtin.range_check_builtin": 14694,
+          "gas": 10539946,
+          "holes": 5477,
+          "steps": 85169
+        },
+        "falcon_vectors::reject_blake_hint_msg_bit": {
+          "builtin.bitwise_builtin": 2,
+          "builtin.range_check_builtin": 18769,
+          "gas": 12933180,
+          "holes": 8332,
+          "steps": 105960
+        },
+        "falcon_vectors::reject_blake_hint_pk_bit": {
+          "builtin.bitwise_builtin": 2,
+          "builtin.range_check_builtin": 14663,
+          "gas": 10463476,
+          "holes": 5477,
+          "steps": 84426
+        },
+        "falcon_vectors::reject_blake_hint_pk_short": {
+          "builtin.range_check_builtin": 30,
+          "gas": 69480,
+          "holes": 14,
+          "steps": 674
+        },
+        "falcon_vectors::reject_blake_hint_s1_bit": {
+          "builtin.bitwise_builtin": 2,
+          "builtin.range_check_builtin": 14694,
+          "gas": 10540046,
+          "holes": 5477,
+          "steps": 85170
+        },
+        "falcon_vectors::reject_blake_hint_s1_noncanonical": {
+          "builtin.range_check_builtin": 1586,
+          "gas": 801390,
+          "holes": 823,
+          "steps": 6795
+        },
+        "falcon_vectors::reject_blake_hint_salt_bit": {
+          "builtin.bitwise_builtin": 2,
+          "builtin.range_check_builtin": 18788,
+          "gas": 13032446,
+          "holes": 8199,
+          "steps": 106984
+        },
+        "falcon_vectors::reject_blake_hint_salt_oversized": {
+          "builtin.range_check_builtin": 4629,
+          "gas": 2065240,
+          "holes": 37,
+          "steps": 17324
+        },
+        "falcon_vectors::reject_blake_hint_sig_long": {
+          "builtin.range_check_builtin": 62,
+          "gas": 120320,
+          "holes": 14,
+          "steps": 1160
+        },
+        "falcon_vectors::reject_blake_hint_sig_short": {
+          "builtin.range_check_builtin": 61,
+          "gas": 118750,
+          "holes": 14,
+          "steps": 1145
+        },
+        "falcon_vectors::reject_ecdsa_msg": {
+          "builtin.bitwise_builtin": 2,
+          "builtin.ec_op_builtin": 3,
+          "builtin.range_check_builtin": 10,
+          "gas": 36921,
+          "holes": 1,
+          "steps": 228
+        },
+        "falcon_vectors::reject_ecdsa_r": {
+          "builtin.ec_op_builtin": 3,
+          "builtin.range_check_builtin": 6,
+          "gas": 31975,
+          "holes": 1,
+          "steps": 194
+        },
+        "falcon_vectors::reject_shake_direct_cross_track": {
+          "builtin.bitwise_builtin": 21816,
+          "builtin.range_check_builtin": 72823,
+          "gas": 60486268,
+          "holes": 6339,
+          "steps": 415017
+        },
+        "falcon_vectors::reject_shake_direct_msg_bit": {
+          "builtin.bitwise_builtin": 19394,
+          "builtin.range_check_builtin": 67383,
+          "gas": 56128722,
+          "holes": 5747,
+          "steps": 390125
+        },
+        "falcon_vectors::reject_shake_direct_pk_bit": {
+          "builtin.bitwise_builtin": 21818,
+          "builtin.range_check_builtin": 74839,
+          "gas": 61984434,
+          "holes": 6527,
+          "steps": 428528
+        },
+        "falcon_vectors::reject_shake_direct_pk_short": {
+          "builtin.range_check_builtin": 63,
+          "gas": 122460,
+          "holes": 6,
+          "steps": 1181
+        },
+        "falcon_vectors::reject_shake_direct_s1_bit": {
+          "builtin.bitwise_builtin": 21818,
+          "builtin.range_check_builtin": 74826,
+          "gas": 61983044,
+          "holes": 6599,
+          "steps": 428516
+        },
+        "falcon_vectors::reject_shake_direct_s1_noncanonical": {
+          "builtin.range_check_builtin": 1590,
+          "gas": 794640,
+          "holes": 815,
+          "steps": 6725
+        },
+        "falcon_vectors::reject_shake_direct_salt_bit": {
+          "builtin.bitwise_builtin": 19394,
+          "builtin.range_check_builtin": 67415,
+          "gas": 56209752,
+          "holes": 5766,
+          "steps": 390910
+        },
+        "falcon_vectors::reject_shake_direct_salt_oversized": {
+          "builtin.range_check_builtin": 3113,
+          "gas": 1420210,
+          "holes": 11,
+          "steps": 11965
+        },
+        "falcon_vectors::reject_shake_direct_sig_long": {
+          "builtin.range_check_builtin": 66,
+          "gas": 128070,
+          "holes": 6,
+          "steps": 1235
+        },
+        "falcon_vectors::reject_shake_direct_sig_short": {
+          "builtin.range_check_builtin": 65,
+          "gas": 126500,
+          "holes": 6,
+          "steps": 1220
+        },
+        "falcon_vectors::reject_shake_hint_cross_track": {
+          "builtin.bitwise_builtin": 21816,
+          "builtin.range_check_builtin": 66126,
+          "gas": 50251488,
+          "holes": 8814,
+          "steps": 313716
+        },
+        "falcon_vectors::reject_shake_hint_hint_bit": {
+          "builtin.bitwise_builtin": 21818,
+          "builtin.range_check_builtin": 62089,
+          "gas": 47912824,
+          "holes": 6150,
+          "steps": 293381
+        },
+        "falcon_vectors::reject_shake_hint_msg_bit": {
+          "builtin.bitwise_builtin": 19394,
+          "builtin.range_check_builtin": 60686,
+          "gas": 45894042,
+          "holes": 8222,
+          "steps": 288825
+        },
+        "falcon_vectors::reject_shake_hint_pk_bit": {
+          "builtin.bitwise_builtin": 21818,
+          "builtin.range_check_builtin": 62058,
+          "gas": 47836354,
+          "holes": 6150,
+          "steps": 292638
+        },
+        "falcon_vectors::reject_shake_hint_pk_short": {
+          "builtin.range_check_builtin": 30,
+          "gas": 69290,
+          "holes": 10,
+          "steps": 672
+        },
+        "falcon_vectors::reject_shake_hint_s1_bit": {
+          "builtin.bitwise_builtin": 21818,
+          "builtin.range_check_builtin": 62089,
+          "gas": 47912924,
+          "holes": 6150,
+          "steps": 293382
+        },
+        "falcon_vectors::reject_shake_hint_s1_noncanonical": {
+          "builtin.range_check_builtin": 1586,
+          "gas": 801300,
+          "holes": 819,
+          "steps": 6794
+        },
+        "falcon_vectors::reject_shake_hint_salt_bit": {
+          "builtin.bitwise_builtin": 19394,
+          "builtin.range_check_builtin": 60747,
+          "gas": 46046302,
+          "holes": 8241,
+          "steps": 290302
+        },
+        "falcon_vectors::reject_shake_hint_salt_oversized": {
+          "builtin.range_check_builtin": 4629,
+          "gas": 2065180,
+          "holes": 16,
+          "steps": 17325
+        },
+        "falcon_vectors::reject_shake_hint_sig_long": {
+          "builtin.range_check_builtin": 62,
+          "gas": 120230,
+          "holes": 10,
+          "steps": 1159
+        },
+        "falcon_vectors::reject_shake_hint_sig_short": {
+          "builtin.range_check_builtin": 61,
+          "gas": 118660,
+          "holes": 10,
+          "steps": 1144
+        },
+        "falcon_vectors::verify_blake_direct": {
+          "builtin.range_check_builtin": 25298,
+          "gas": 23056720,
+          "holes": 6169,
+          "steps": 206279
+        },
+        "falcon_vectors::verify_blake_hint": {
+          "builtin.range_check_builtin": 18601,
+          "gas": 12821940,
+          "holes": 8644,
+          "steps": 104978
+        },
+        "falcon_vectors::verify_blake_stage_direct_core": {
+          "builtin.range_check_builtin": 29365,
+          "gas": 26783210,
+          "holes": 6169,
+          "steps": 240697
+        },
+        "falcon_vectors::verify_blake_stage_hash": {
+          "builtin.range_check_builtin": 3823,
+          "gas": 2704550,
+          "holes": 337,
+          "steps": 23153
+        },
+        "falcon_vectors::verify_blake_stage_hint_core": {
+          "builtin.range_check_builtin": 24751,
+          "gas": 18492940,
+          "holes": 8644,
+          "steps": 157383
+        },
+        "falcon_vectors::verify_blake_stage_intt": {
+          "builtin.range_check_builtin": 22460,
+          "gas": 22393300,
+          "holes": 2661,
+          "steps": 203166
+        },
+        "falcon_vectors::verify_blake_stage_ntt": {
+          "builtin.range_check_builtin": 5619,
+          "gas": 4672460,
+          "holes": 2566,
+          "steps": 38463
+        },
+        "falcon_vectors::verify_blake_stage_unpack": {
+          "builtin.range_check_builtin": 4629,
+          "gas": 2066040,
+          "holes": 37,
+          "steps": 17332
+        },
+        "falcon_vectors::verify_blake_stage_unpack_direct": {
+          "builtin.range_check_builtin": 3113,
+          "gas": 1421670,
+          "holes": 32,
+          "steps": 11978
+        },
+        "falcon_vectors::verify_ecdsa": {
+          "builtin.ec_op_builtin": 3,
+          "builtin.range_check_builtin": 6,
+          "gas": 31775,
+          "holes": 1,
+          "steps": 191
+        },
+        "falcon_vectors::verify_shake_direct": {
+          "builtin.bitwise_builtin": 21816,
+          "builtin.range_check_builtin": 72649,
+          "gas": 60410848,
+          "holes": 7015,
+          "steps": 414317
+        },
+        "falcon_vectors::verify_shake_hint": {
+          "builtin.bitwise_builtin": 21816,
+          "builtin.range_check_builtin": 65952,
+          "gas": 50176068,
+          "holes": 9490,
+          "steps": 313016
+        },
+        "falcon_vectors::verify_shake_stage_direct_core": {
+          "builtin.bitwise_builtin": 21816,
+          "builtin.range_check_builtin": 76716,
+          "gas": 64136448,
+          "holes": 7016,
+          "steps": 448726
+        },
+        "falcon_vectors::verify_shake_stage_hash": {
+          "builtin.bitwise_builtin": 21816,
+          "builtin.range_check_builtin": 51218,
+          "gas": 40076738,
+          "holes": 1011,
+          "steps": 231358
+        },
+        "falcon_vectors::verify_shake_stage_hint_core": {
+          "builtin.bitwise_builtin": 21816,
+          "builtin.range_check_builtin": 72102,
+          "gas": 55846178,
+          "holes": 9491,
+          "steps": 365412
+        },
+        "falcon_vectors::verify_shake_stage_intt": {
+          "builtin.range_check_builtin": 22460,
+          "gas": 22393300,
+          "holes": 2661,
+          "steps": 203166
+        },
+        "falcon_vectors::verify_shake_stage_ntt": {
+          "builtin.range_check_builtin": 5619,
+          "gas": 4672460,
+          "holes": 2566,
+          "steps": 38463
+        },
+        "falcon_vectors::verify_shake_stage_unpack": {
+          "builtin.range_check_builtin": 4629,
+          "gas": 2065890,
+          "holes": 17,
+          "steps": 17332
+        },
+        "falcon_vectors::verify_shake_stage_unpack_direct": {
+          "builtin.range_check_builtin": 3113,
+          "gas": 1421420,
+          "holes": 12,
+          "steps": 11977
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "statements": 85069,
+      "vm": {
+        "falcon_vectors::baseline_blake_direct": {
+          "builtin.range_check_builtin": 33,
+          "gas": 72910,
+          "holes": 1,
+          "steps": 707
+        },
+        "falcon_vectors::baseline_blake_hint": {
+          "gas": 13400,
+          "holes": 1,
+          "steps": 135
+        },
+        "falcon_vectors::baseline_blake_stage_direct_core": {
+          "builtin.range_check_builtin": 7888,
+          "gas": 5588700,
+          "holes": 347,
+          "steps": 49092
+        },
+        "falcon_vectors::baseline_blake_stage_hash": {
+          "gas": 13400,
+          "holes": 1,
+          "steps": 135
+        },
+        "falcon_vectors::baseline_blake_stage_hint_core": {
+          "builtin.range_check_builtin": 9921,
+          "gas": 7028060,
+          "holes": 352,
+          "steps": 62034
+        },
+        "falcon_vectors::baseline_blake_stage_intt": {
+          "builtin.range_check_builtin": 10213,
+          "gas": 8502190,
+          "holes": 2571,
+          "steps": 73516
+        },
+        "falcon_vectors::baseline_blake_stage_ntt": {
+          "builtin.range_check_builtin": 3570,
+          "gas": 2535050,
+          "holes": 6,
+          "steps": 22824
+        },
+        "falcon_vectors::baseline_blake_stage_unpack": {
+          "builtin.range_check_builtin": 61,
+          "gas": 151670,
+          "holes": 1,
+          "steps": 1475
+        },
+        "falcon_vectors::baseline_blake_stage_unpack_direct": {
+          "builtin.range_check_builtin": 65,
+          "gas": 145350,
+          "holes": 1,
+          "steps": 1409
+        },
+        "falcon_vectors::baseline_ecdsa": {
+          "gas": 300,
+          "holes": 1,
+          "steps": 4
+        },
+        "falcon_vectors::baseline_shake_direct": {
+          "builtin.range_check_builtin": 33,
+          "gas": 72910,
+          "holes": 1,
+          "steps": 707
+        },
+        "falcon_vectors::baseline_shake_hint": {
+          "gas": 13400,
+          "holes": 1,
+          "steps": 135
+        },
+        "falcon_vectors::baseline_shake_stage_direct_core": {
+          "builtin.bitwise_builtin": 21816,
+          "builtin.range_check_builtin": 55283,
+          "gas": 42960788,
+          "holes": 1021,
+          "steps": 257296
+        },
+        "falcon_vectors::baseline_shake_stage_hash": {
+          "gas": 13400,
+          "holes": 1,
+          "steps": 135
+        },
+        "falcon_vectors::baseline_shake_stage_hint_core": {
+          "builtin.bitwise_builtin": 21816,
+          "builtin.range_check_builtin": 57316,
+          "gas": 44400148,
+          "holes": 1026,
+          "steps": 270238
+        },
+        "falcon_vectors::baseline_shake_stage_intt": {
+          "builtin.range_check_builtin": 10213,
+          "gas": 8502190,
+          "holes": 2571,
+          "steps": 73516
+        },
+        "falcon_vectors::baseline_shake_stage_ntt": {
+          "builtin.range_check_builtin": 3570,
+          "gas": 2535050,
+          "holes": 6,
+          "steps": 22824
+        },
+        "falcon_vectors::baseline_shake_stage_unpack": {
+          "builtin.range_check_builtin": 61,
+          "gas": 151670,
+          "holes": 1,
+          "steps": 1475
+        },
+        "falcon_vectors::baseline_shake_stage_unpack_direct": {
+          "builtin.range_check_builtin": 65,
+          "gas": 145350,
+          "holes": 1,
+          "steps": 1409
+        },
+        "falcon_vectors::reject_blake_direct_cross_track": {
+          "builtin.range_check_builtin": 25419,
+          "gas": 23144104,
+          "holes": 6007,
+          "steps": 207052
+        },
+        "falcon_vectors::reject_blake_direct_msg_bit": {
+          "builtin.bitwise_builtin": 2,
+          "builtin.range_check_builtin": 25466,
+          "gas": 23167860,
+          "holes": 5857,
+          "steps": 207260
+        },
+        "falcon_vectors::reject_blake_direct_pk_bit": {
+          "builtin.bitwise_builtin": 2,
+          "builtin.range_check_builtin": 27499,
+          "gas": 24635456,
+          "holes": 5659,
+          "steps": 220536
+        },
+        "falcon_vectors::reject_blake_direct_pk_short": {
+          "builtin.range_check_builtin": 63,
+          "gas": 122650,
+          "holes": 10,
+          "steps": 1183
+        },
+        "falcon_vectors::reject_blake_direct_s1_bit": {
+          "builtin.bitwise_builtin": 2,
+          "builtin.range_check_builtin": 27493,
+          "gas": 24636896,
+          "holes": 5685,
+          "steps": 220552
+        },
+        "falcon_vectors::reject_blake_direct_s1_noncanonical": {
+          "builtin.range_check_builtin": 1590,
+          "gas": 794830,
+          "holes": 819,
+          "steps": 6727
+        },
+        "falcon_vectors::reject_blake_direct_salt_bit": {
+          "builtin.bitwise_builtin": 2,
+          "builtin.range_check_builtin": 25456,
+          "gas": 23195896,
+          "holes": 5724,
+          "steps": 207592
+        },
+        "falcon_vectors::reject_blake_direct_salt_oversized": {
+          "builtin.range_check_builtin": 3113,
+          "gas": 1420370,
+          "holes": 32,
+          "steps": 11965
+        },
+        "falcon_vectors::reject_blake_direct_sig_long": {
+          "builtin.range_check_builtin": 66,
+          "gas": 128260,
+          "holes": 10,
+          "steps": 1237
+        },
+        "falcon_vectors::reject_blake_direct_sig_short": {
+          "builtin.range_check_builtin": 65,
+          "gas": 126690,
+          "holes": 10,
+          "steps": 1222
+        },
+        "falcon_vectors::reject_blake_hint_cross_track": {
+          "builtin.range_check_builtin": 18722,
+          "gas": 12909324,
+          "holes": 8482,
+          "steps": 105751
+        },
+        "falcon_vectors::reject_blake_hint_hint_bit": {
+          "builtin.bitwise_builtin": 2,
+          "builtin.range_check_builtin": 14694,
+          "gas": 10539946,
+          "holes": 5477,
+          "steps": 85169
+        },
+        "falcon_vectors::reject_blake_hint_msg_bit": {
+          "builtin.bitwise_builtin": 2,
+          "builtin.range_check_builtin": 18769,
+          "gas": 12933180,
+          "holes": 8332,
+          "steps": 105960
+        },
+        "falcon_vectors::reject_blake_hint_pk_bit": {
+          "builtin.bitwise_builtin": 2,
+          "builtin.range_check_builtin": 14663,
+          "gas": 10463476,
+          "holes": 5477,
+          "steps": 84426
+        },
+        "falcon_vectors::reject_blake_hint_pk_short": {
+          "builtin.range_check_builtin": 30,
+          "gas": 69480,
+          "holes": 14,
+          "steps": 674
+        },
+        "falcon_vectors::reject_blake_hint_s1_bit": {
+          "builtin.bitwise_builtin": 2,
+          "builtin.range_check_builtin": 14694,
+          "gas": 10540046,
+          "holes": 5477,
+          "steps": 85170
+        },
+        "falcon_vectors::reject_blake_hint_s1_noncanonical": {
+          "builtin.range_check_builtin": 1586,
+          "gas": 801390,
+          "holes": 823,
+          "steps": 6795
+        },
+        "falcon_vectors::reject_blake_hint_salt_bit": {
+          "builtin.bitwise_builtin": 2,
+          "builtin.range_check_builtin": 18788,
+          "gas": 13032446,
+          "holes": 8199,
+          "steps": 106984
+        },
+        "falcon_vectors::reject_blake_hint_salt_oversized": {
+          "builtin.range_check_builtin": 4629,
+          "gas": 2065240,
+          "holes": 37,
+          "steps": 17324
+        },
+        "falcon_vectors::reject_blake_hint_sig_long": {
+          "builtin.range_check_builtin": 62,
+          "gas": 120320,
+          "holes": 14,
+          "steps": 1160
+        },
+        "falcon_vectors::reject_blake_hint_sig_short": {
+          "builtin.range_check_builtin": 61,
+          "gas": 118750,
+          "holes": 14,
+          "steps": 1145
+        },
+        "falcon_vectors::reject_ecdsa_msg": {
+          "builtin.bitwise_builtin": 2,
+          "builtin.ec_op_builtin": 3,
+          "builtin.range_check_builtin": 10,
+          "gas": 36921,
+          "holes": 1,
+          "steps": 228
+        },
+        "falcon_vectors::reject_ecdsa_r": {
+          "builtin.ec_op_builtin": 3,
+          "builtin.range_check_builtin": 6,
+          "gas": 31975,
+          "holes": 1,
+          "steps": 194
+        },
+        "falcon_vectors::reject_shake_direct_cross_track": {
+          "builtin.bitwise_builtin": 21816,
+          "builtin.range_check_builtin": 72823,
+          "gas": 60486268,
+          "holes": 6339,
+          "steps": 415017
+        },
+        "falcon_vectors::reject_shake_direct_msg_bit": {
+          "builtin.bitwise_builtin": 19394,
+          "builtin.range_check_builtin": 67383,
+          "gas": 56128722,
+          "holes": 5747,
+          "steps": 390125
+        },
+        "falcon_vectors::reject_shake_direct_pk_bit": {
+          "builtin.bitwise_builtin": 21818,
+          "builtin.range_check_builtin": 74839,
+          "gas": 61984434,
+          "holes": 6527,
+          "steps": 428528
+        },
+        "falcon_vectors::reject_shake_direct_pk_short": {
+          "builtin.range_check_builtin": 63,
+          "gas": 122460,
+          "holes": 6,
+          "steps": 1181
+        },
+        "falcon_vectors::reject_shake_direct_s1_bit": {
+          "builtin.bitwise_builtin": 21818,
+          "builtin.range_check_builtin": 74826,
+          "gas": 61983044,
+          "holes": 6599,
+          "steps": 428516
+        },
+        "falcon_vectors::reject_shake_direct_s1_noncanonical": {
+          "builtin.range_check_builtin": 1590,
+          "gas": 794640,
+          "holes": 815,
+          "steps": 6725
+        },
+        "falcon_vectors::reject_shake_direct_salt_bit": {
+          "builtin.bitwise_builtin": 19394,
+          "builtin.range_check_builtin": 67415,
+          "gas": 56209752,
+          "holes": 5766,
+          "steps": 390910
+        },
+        "falcon_vectors::reject_shake_direct_salt_oversized": {
+          "builtin.range_check_builtin": 3113,
+          "gas": 1420210,
+          "holes": 11,
+          "steps": 11965
+        },
+        "falcon_vectors::reject_shake_direct_sig_long": {
+          "builtin.range_check_builtin": 66,
+          "gas": 128070,
+          "holes": 6,
+          "steps": 1235
+        },
+        "falcon_vectors::reject_shake_direct_sig_short": {
+          "builtin.range_check_builtin": 65,
+          "gas": 126500,
+          "holes": 6,
+          "steps": 1220
+        },
+        "falcon_vectors::reject_shake_hint_cross_track": {
+          "builtin.bitwise_builtin": 21816,
+          "builtin.range_check_builtin": 66126,
+          "gas": 50251488,
+          "holes": 8814,
+          "steps": 313716
+        },
+        "falcon_vectors::reject_shake_hint_hint_bit": {
+          "builtin.bitwise_builtin": 21818,
+          "builtin.range_check_builtin": 62089,
+          "gas": 47912824,
+          "holes": 6150,
+          "steps": 293381
+        },
+        "falcon_vectors::reject_shake_hint_msg_bit": {
+          "builtin.bitwise_builtin": 19394,
+          "builtin.range_check_builtin": 60686,
+          "gas": 45894042,
+          "holes": 8222,
+          "steps": 288825
+        },
+        "falcon_vectors::reject_shake_hint_pk_bit": {
+          "builtin.bitwise_builtin": 21818,
+          "builtin.range_check_builtin": 62058,
+          "gas": 47836354,
+          "holes": 6150,
+          "steps": 292638
+        },
+        "falcon_vectors::reject_shake_hint_pk_short": {
+          "builtin.range_check_builtin": 30,
+          "gas": 69290,
+          "holes": 10,
+          "steps": 672
+        },
+        "falcon_vectors::reject_shake_hint_s1_bit": {
+          "builtin.bitwise_builtin": 21818,
+          "builtin.range_check_builtin": 62089,
+          "gas": 47912924,
+          "holes": 6150,
+          "steps": 293382
+        },
+        "falcon_vectors::reject_shake_hint_s1_noncanonical": {
+          "builtin.range_check_builtin": 1586,
+          "gas": 801300,
+          "holes": 819,
+          "steps": 6794
+        },
+        "falcon_vectors::reject_shake_hint_salt_bit": {
+          "builtin.bitwise_builtin": 19394,
+          "builtin.range_check_builtin": 60747,
+          "gas": 46046302,
+          "holes": 8241,
+          "steps": 290302
+        },
+        "falcon_vectors::reject_shake_hint_salt_oversized": {
+          "builtin.range_check_builtin": 4629,
+          "gas": 2065180,
+          "holes": 16,
+          "steps": 17325
+        },
+        "falcon_vectors::reject_shake_hint_sig_long": {
+          "builtin.range_check_builtin": 62,
+          "gas": 120230,
+          "holes": 10,
+          "steps": 1159
+        },
+        "falcon_vectors::reject_shake_hint_sig_short": {
+          "builtin.range_check_builtin": 61,
+          "gas": 118660,
+          "holes": 10,
+          "steps": 1144
+        },
+        "falcon_vectors::verify_blake_direct": {
+          "builtin.range_check_builtin": 25298,
+          "gas": 23056720,
+          "holes": 6169,
+          "steps": 206279
+        },
+        "falcon_vectors::verify_blake_hint": {
+          "builtin.range_check_builtin": 18601,
+          "gas": 12821940,
+          "holes": 8644,
+          "steps": 104978
+        },
+        "falcon_vectors::verify_blake_stage_direct_core": {
+          "builtin.range_check_builtin": 29365,
+          "gas": 26783210,
+          "holes": 6169,
+          "steps": 240697
+        },
+        "falcon_vectors::verify_blake_stage_hash": {
+          "builtin.range_check_builtin": 3823,
+          "gas": 2704550,
+          "holes": 337,
+          "steps": 23153
+        },
+        "falcon_vectors::verify_blake_stage_hint_core": {
+          "builtin.range_check_builtin": 24751,
+          "gas": 18492940,
+          "holes": 8644,
+          "steps": 157383
+        },
+        "falcon_vectors::verify_blake_stage_intt": {
+          "builtin.range_check_builtin": 22460,
+          "gas": 22393300,
+          "holes": 2661,
+          "steps": 203166
+        },
+        "falcon_vectors::verify_blake_stage_ntt": {
+          "builtin.range_check_builtin": 5619,
+          "gas": 4672460,
+          "holes": 2566,
+          "steps": 38463
+        },
+        "falcon_vectors::verify_blake_stage_unpack": {
+          "builtin.range_check_builtin": 4629,
+          "gas": 2066040,
+          "holes": 37,
+          "steps": 17332
+        },
+        "falcon_vectors::verify_blake_stage_unpack_direct": {
+          "builtin.range_check_builtin": 3113,
+          "gas": 1421670,
+          "holes": 32,
+          "steps": 11978
+        },
+        "falcon_vectors::verify_ecdsa": {
+          "builtin.ec_op_builtin": 3,
+          "builtin.range_check_builtin": 6,
+          "gas": 31775,
+          "holes": 1,
+          "steps": 191
+        },
+        "falcon_vectors::verify_shake_direct": {
+          "builtin.bitwise_builtin": 21816,
+          "builtin.range_check_builtin": 72649,
+          "gas": 60410848,
+          "holes": 7015,
+          "steps": 414317
+        },
+        "falcon_vectors::verify_shake_hint": {
+          "builtin.bitwise_builtin": 21816,
+          "builtin.range_check_builtin": 65952,
+          "gas": 50176068,
+          "holes": 9490,
+          "steps": 313016
+        },
+        "falcon_vectors::verify_shake_stage_direct_core": {
+          "builtin.bitwise_builtin": 21816,
+          "builtin.range_check_builtin": 76716,
+          "gas": 64136448,
+          "holes": 7016,
+          "steps": 448726
+        },
+        "falcon_vectors::verify_shake_stage_hash": {
+          "builtin.bitwise_builtin": 21816,
+          "builtin.range_check_builtin": 51218,
+          "gas": 40076738,
+          "holes": 1011,
+          "steps": 231358
+        },
+        "falcon_vectors::verify_shake_stage_hint_core": {
+          "builtin.bitwise_builtin": 21816,
+          "builtin.range_check_builtin": 72102,
+          "gas": 55846178,
+          "holes": 9491,
+          "steps": 365412
+        },
+        "falcon_vectors::verify_shake_stage_intt": {
+          "builtin.range_check_builtin": 22460,
+          "gas": 22393300,
+          "holes": 2661,
+          "steps": 203166
+        },
+        "falcon_vectors::verify_shake_stage_ntt": {
+          "builtin.range_check_builtin": 5619,
+          "gas": 4672460,
+          "holes": 2566,
+          "steps": 38463
+        },
+        "falcon_vectors::verify_shake_stage_unpack": {
+          "builtin.range_check_builtin": 4629,
+          "gas": 2065890,
+          "holes": 17,
+          "steps": 17332
+        },
+        "falcon_vectors::verify_shake_stage_unpack_direct": {
+          "builtin.range_check_builtin": 3113,
+          "gas": 1421420,
+          "holes": 12,
+          "steps": 11977
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "statements": 85069,
+      "vm": {
+        "falcon_vectors::baseline_blake_direct": {
+          "builtin.range_check_builtin": 33,
+          "gas": 72910,
+          "holes": 1,
+          "steps": 707
+        },
+        "falcon_vectors::baseline_blake_hint": {
+          "gas": 13400,
+          "holes": 1,
+          "steps": 135
+        },
+        "falcon_vectors::baseline_blake_stage_direct_core": {
+          "builtin.range_check_builtin": 7888,
+          "gas": 5588700,
+          "holes": 347,
+          "steps": 49092
+        },
+        "falcon_vectors::baseline_blake_stage_hash": {
+          "gas": 13400,
+          "holes": 1,
+          "steps": 135
+        },
+        "falcon_vectors::baseline_blake_stage_hint_core": {
+          "builtin.range_check_builtin": 9921,
+          "gas": 7028060,
+          "holes": 352,
+          "steps": 62034
+        },
+        "falcon_vectors::baseline_blake_stage_intt": {
+          "builtin.range_check_builtin": 10213,
+          "gas": 8502190,
+          "holes": 2571,
+          "steps": 73516
+        },
+        "falcon_vectors::baseline_blake_stage_ntt": {
+          "builtin.range_check_builtin": 3570,
+          "gas": 2535050,
+          "holes": 6,
+          "steps": 22824
+        },
+        "falcon_vectors::baseline_blake_stage_unpack": {
+          "builtin.range_check_builtin": 61,
+          "gas": 151670,
+          "holes": 1,
+          "steps": 1475
+        },
+        "falcon_vectors::baseline_blake_stage_unpack_direct": {
+          "builtin.range_check_builtin": 65,
+          "gas": 145350,
+          "holes": 1,
+          "steps": 1409
+        },
+        "falcon_vectors::baseline_ecdsa": {
+          "gas": 300,
+          "holes": 1,
+          "steps": 4
+        },
+        "falcon_vectors::baseline_shake_direct": {
+          "builtin.range_check_builtin": 33,
+          "gas": 72910,
+          "holes": 1,
+          "steps": 707
+        },
+        "falcon_vectors::baseline_shake_hint": {
+          "gas": 13400,
+          "holes": 1,
+          "steps": 135
+        },
+        "falcon_vectors::baseline_shake_stage_direct_core": {
+          "builtin.bitwise_builtin": 21816,
+          "builtin.range_check_builtin": 55283,
+          "gas": 42960788,
+          "holes": 1021,
+          "steps": 257296
+        },
+        "falcon_vectors::baseline_shake_stage_hash": {
+          "gas": 13400,
+          "holes": 1,
+          "steps": 135
+        },
+        "falcon_vectors::baseline_shake_stage_hint_core": {
+          "builtin.bitwise_builtin": 21816,
+          "builtin.range_check_builtin": 57316,
+          "gas": 44400148,
+          "holes": 1026,
+          "steps": 270238
+        },
+        "falcon_vectors::baseline_shake_stage_intt": {
+          "builtin.range_check_builtin": 10213,
+          "gas": 8502190,
+          "holes": 2571,
+          "steps": 73516
+        },
+        "falcon_vectors::baseline_shake_stage_ntt": {
+          "builtin.range_check_builtin": 3570,
+          "gas": 2535050,
+          "holes": 6,
+          "steps": 22824
+        },
+        "falcon_vectors::baseline_shake_stage_unpack": {
+          "builtin.range_check_builtin": 61,
+          "gas": 151670,
+          "holes": 1,
+          "steps": 1475
+        },
+        "falcon_vectors::baseline_shake_stage_unpack_direct": {
+          "builtin.range_check_builtin": 65,
+          "gas": 145350,
+          "holes": 1,
+          "steps": 1409
+        },
+        "falcon_vectors::reject_blake_direct_cross_track": {
+          "builtin.range_check_builtin": 25419,
+          "gas": 23144104,
+          "holes": 6007,
+          "steps": 207052
+        },
+        "falcon_vectors::reject_blake_direct_msg_bit": {
+          "builtin.bitwise_builtin": 2,
+          "builtin.range_check_builtin": 25466,
+          "gas": 23167860,
+          "holes": 5857,
+          "steps": 207260
+        },
+        "falcon_vectors::reject_blake_direct_pk_bit": {
+          "builtin.bitwise_builtin": 2,
+          "builtin.range_check_builtin": 27499,
+          "gas": 24635456,
+          "holes": 5659,
+          "steps": 220536
+        },
+        "falcon_vectors::reject_blake_direct_pk_short": {
+          "builtin.range_check_builtin": 63,
+          "gas": 122650,
+          "holes": 10,
+          "steps": 1183
+        },
+        "falcon_vectors::reject_blake_direct_s1_bit": {
+          "builtin.bitwise_builtin": 2,
+          "builtin.range_check_builtin": 27493,
+          "gas": 24636896,
+          "holes": 5685,
+          "steps": 220552
+        },
+        "falcon_vectors::reject_blake_direct_s1_noncanonical": {
+          "builtin.range_check_builtin": 1590,
+          "gas": 794830,
+          "holes": 819,
+          "steps": 6727
+        },
+        "falcon_vectors::reject_blake_direct_salt_bit": {
+          "builtin.bitwise_builtin": 2,
+          "builtin.range_check_builtin": 25456,
+          "gas": 23195896,
+          "holes": 5724,
+          "steps": 207592
+        },
+        "falcon_vectors::reject_blake_direct_salt_oversized": {
+          "builtin.range_check_builtin": 3113,
+          "gas": 1420370,
+          "holes": 32,
+          "steps": 11965
+        },
+        "falcon_vectors::reject_blake_direct_sig_long": {
+          "builtin.range_check_builtin": 66,
+          "gas": 128260,
+          "holes": 10,
+          "steps": 1237
+        },
+        "falcon_vectors::reject_blake_direct_sig_short": {
+          "builtin.range_check_builtin": 65,
+          "gas": 126690,
+          "holes": 10,
+          "steps": 1222
+        },
+        "falcon_vectors::reject_blake_hint_cross_track": {
+          "builtin.range_check_builtin": 18722,
+          "gas": 12909324,
+          "holes": 8482,
+          "steps": 105751
+        },
+        "falcon_vectors::reject_blake_hint_hint_bit": {
+          "builtin.bitwise_builtin": 2,
+          "builtin.range_check_builtin": 14694,
+          "gas": 10539946,
+          "holes": 5477,
+          "steps": 85169
+        },
+        "falcon_vectors::reject_blake_hint_msg_bit": {
+          "builtin.bitwise_builtin": 2,
+          "builtin.range_check_builtin": 18769,
+          "gas": 12933180,
+          "holes": 8332,
+          "steps": 105960
+        },
+        "falcon_vectors::reject_blake_hint_pk_bit": {
+          "builtin.bitwise_builtin": 2,
+          "builtin.range_check_builtin": 14663,
+          "gas": 10463476,
+          "holes": 5477,
+          "steps": 84426
+        },
+        "falcon_vectors::reject_blake_hint_pk_short": {
+          "builtin.range_check_builtin": 30,
+          "gas": 69480,
+          "holes": 14,
+          "steps": 674
+        },
+        "falcon_vectors::reject_blake_hint_s1_bit": {
+          "builtin.bitwise_builtin": 2,
+          "builtin.range_check_builtin": 14694,
+          "gas": 10540046,
+          "holes": 5477,
+          "steps": 85170
+        },
+        "falcon_vectors::reject_blake_hint_s1_noncanonical": {
+          "builtin.range_check_builtin": 1586,
+          "gas": 801390,
+          "holes": 823,
+          "steps": 6795
+        },
+        "falcon_vectors::reject_blake_hint_salt_bit": {
+          "builtin.bitwise_builtin": 2,
+          "builtin.range_check_builtin": 18788,
+          "gas": 13032446,
+          "holes": 8199,
+          "steps": 106984
+        },
+        "falcon_vectors::reject_blake_hint_salt_oversized": {
+          "builtin.range_check_builtin": 4629,
+          "gas": 2065240,
+          "holes": 37,
+          "steps": 17324
+        },
+        "falcon_vectors::reject_blake_hint_sig_long": {
+          "builtin.range_check_builtin": 62,
+          "gas": 120320,
+          "holes": 14,
+          "steps": 1160
+        },
+        "falcon_vectors::reject_blake_hint_sig_short": {
+          "builtin.range_check_builtin": 61,
+          "gas": 118750,
+          "holes": 14,
+          "steps": 1145
+        },
+        "falcon_vectors::reject_ecdsa_msg": {
+          "builtin.bitwise_builtin": 2,
+          "builtin.ec_op_builtin": 3,
+          "builtin.range_check_builtin": 10,
+          "gas": 36921,
+          "holes": 1,
+          "steps": 228
+        },
+        "falcon_vectors::reject_ecdsa_r": {
+          "builtin.ec_op_builtin": 3,
+          "builtin.range_check_builtin": 6,
+          "gas": 31975,
+          "holes": 1,
+          "steps": 194
+        },
+        "falcon_vectors::reject_shake_direct_cross_track": {
+          "builtin.bitwise_builtin": 21816,
+          "builtin.range_check_builtin": 72823,
+          "gas": 60486268,
+          "holes": 6339,
+          "steps": 415017
+        },
+        "falcon_vectors::reject_shake_direct_msg_bit": {
+          "builtin.bitwise_builtin": 19394,
+          "builtin.range_check_builtin": 67383,
+          "gas": 56128722,
+          "holes": 5747,
+          "steps": 390125
+        },
+        "falcon_vectors::reject_shake_direct_pk_bit": {
+          "builtin.bitwise_builtin": 21818,
+          "builtin.range_check_builtin": 74839,
+          "gas": 61984434,
+          "holes": 6527,
+          "steps": 428528
+        },
+        "falcon_vectors::reject_shake_direct_pk_short": {
+          "builtin.range_check_builtin": 63,
+          "gas": 122460,
+          "holes": 6,
+          "steps": 1181
+        },
+        "falcon_vectors::reject_shake_direct_s1_bit": {
+          "builtin.bitwise_builtin": 21818,
+          "builtin.range_check_builtin": 74826,
+          "gas": 61983044,
+          "holes": 6599,
+          "steps": 428516
+        },
+        "falcon_vectors::reject_shake_direct_s1_noncanonical": {
+          "builtin.range_check_builtin": 1590,
+          "gas": 794640,
+          "holes": 815,
+          "steps": 6725
+        },
+        "falcon_vectors::reject_shake_direct_salt_bit": {
+          "builtin.bitwise_builtin": 19394,
+          "builtin.range_check_builtin": 67415,
+          "gas": 56209752,
+          "holes": 5766,
+          "steps": 390910
+        },
+        "falcon_vectors::reject_shake_direct_salt_oversized": {
+          "builtin.range_check_builtin": 3113,
+          "gas": 1420210,
+          "holes": 11,
+          "steps": 11965
+        },
+        "falcon_vectors::reject_shake_direct_sig_long": {
+          "builtin.range_check_builtin": 66,
+          "gas": 128070,
+          "holes": 6,
+          "steps": 1235
+        },
+        "falcon_vectors::reject_shake_direct_sig_short": {
+          "builtin.range_check_builtin": 65,
+          "gas": 126500,
+          "holes": 6,
+          "steps": 1220
+        },
+        "falcon_vectors::reject_shake_hint_cross_track": {
+          "builtin.bitwise_builtin": 21816,
+          "builtin.range_check_builtin": 66126,
+          "gas": 50251488,
+          "holes": 8814,
+          "steps": 313716
+        },
+        "falcon_vectors::reject_shake_hint_hint_bit": {
+          "builtin.bitwise_builtin": 21818,
+          "builtin.range_check_builtin": 62089,
+          "gas": 47912824,
+          "holes": 6150,
+          "steps": 293381
+        },
+        "falcon_vectors::reject_shake_hint_msg_bit": {
+          "builtin.bitwise_builtin": 19394,
+          "builtin.range_check_builtin": 60686,
+          "gas": 45894042,
+          "holes": 8222,
+          "steps": 288825
+        },
+        "falcon_vectors::reject_shake_hint_pk_bit": {
+          "builtin.bitwise_builtin": 21818,
+          "builtin.range_check_builtin": 62058,
+          "gas": 47836354,
+          "holes": 6150,
+          "steps": 292638
+        },
+        "falcon_vectors::reject_shake_hint_pk_short": {
+          "builtin.range_check_builtin": 30,
+          "gas": 69290,
+          "holes": 10,
+          "steps": 672
+        },
+        "falcon_vectors::reject_shake_hint_s1_bit": {
+          "builtin.bitwise_builtin": 21818,
+          "builtin.range_check_builtin": 62089,
+          "gas": 47912924,
+          "holes": 6150,
+          "steps": 293382
+        },
+        "falcon_vectors::reject_shake_hint_s1_noncanonical": {
+          "builtin.range_check_builtin": 1586,
+          "gas": 801300,
+          "holes": 819,
+          "steps": 6794
+        },
+        "falcon_vectors::reject_shake_hint_salt_bit": {
+          "builtin.bitwise_builtin": 19394,
+          "builtin.range_check_builtin": 60747,
+          "gas": 46046302,
+          "holes": 8241,
+          "steps": 290302
+        },
+        "falcon_vectors::reject_shake_hint_salt_oversized": {
+          "builtin.range_check_builtin": 4629,
+          "gas": 2065180,
+          "holes": 16,
+          "steps": 17325
+        },
+        "falcon_vectors::reject_shake_hint_sig_long": {
+          "builtin.range_check_builtin": 62,
+          "gas": 120230,
+          "holes": 10,
+          "steps": 1159
+        },
+        "falcon_vectors::reject_shake_hint_sig_short": {
+          "builtin.range_check_builtin": 61,
+          "gas": 118660,
+          "holes": 10,
+          "steps": 1144
+        },
+        "falcon_vectors::verify_blake_direct": {
+          "builtin.range_check_builtin": 25298,
+          "gas": 23056720,
+          "holes": 6169,
+          "steps": 206279
+        },
+        "falcon_vectors::verify_blake_hint": {
+          "builtin.range_check_builtin": 18601,
+          "gas": 12821940,
+          "holes": 8644,
+          "steps": 104978
+        },
+        "falcon_vectors::verify_blake_stage_direct_core": {
+          "builtin.range_check_builtin": 29365,
+          "gas": 26783210,
+          "holes": 6169,
+          "steps": 240697
+        },
+        "falcon_vectors::verify_blake_stage_hash": {
+          "builtin.range_check_builtin": 3823,
+          "gas": 2704550,
+          "holes": 337,
+          "steps": 23153
+        },
+        "falcon_vectors::verify_blake_stage_hint_core": {
+          "builtin.range_check_builtin": 24751,
+          "gas": 18492940,
+          "holes": 8644,
+          "steps": 157383
+        },
+        "falcon_vectors::verify_blake_stage_intt": {
+          "builtin.range_check_builtin": 22460,
+          "gas": 22393300,
+          "holes": 2661,
+          "steps": 203166
+        },
+        "falcon_vectors::verify_blake_stage_ntt": {
+          "builtin.range_check_builtin": 5619,
+          "gas": 4672460,
+          "holes": 2566,
+          "steps": 38463
+        },
+        "falcon_vectors::verify_blake_stage_unpack": {
+          "builtin.range_check_builtin": 4629,
+          "gas": 2066040,
+          "holes": 37,
+          "steps": 17332
+        },
+        "falcon_vectors::verify_blake_stage_unpack_direct": {
+          "builtin.range_check_builtin": 3113,
+          "gas": 1421670,
+          "holes": 32,
+          "steps": 11978
+        },
+        "falcon_vectors::verify_ecdsa": {
+          "builtin.ec_op_builtin": 3,
+          "builtin.range_check_builtin": 6,
+          "gas": 31775,
+          "holes": 1,
+          "steps": 191
+        },
+        "falcon_vectors::verify_shake_direct": {
+          "builtin.bitwise_builtin": 21816,
+          "builtin.range_check_builtin": 72649,
+          "gas": 60410848,
+          "holes": 7015,
+          "steps": 414317
+        },
+        "falcon_vectors::verify_shake_hint": {
+          "builtin.bitwise_builtin": 21816,
+          "builtin.range_check_builtin": 65952,
+          "gas": 50176068,
+          "holes": 9490,
+          "steps": 313016
+        },
+        "falcon_vectors::verify_shake_stage_direct_core": {
+          "builtin.bitwise_builtin": 21816,
+          "builtin.range_check_builtin": 76716,
+          "gas": 64136448,
+          "holes": 7016,
+          "steps": 448726
+        },
+        "falcon_vectors::verify_shake_stage_hash": {
+          "builtin.bitwise_builtin": 21816,
+          "builtin.range_check_builtin": 51218,
+          "gas": 40076738,
+          "holes": 1011,
+          "steps": 231358
+        },
+        "falcon_vectors::verify_shake_stage_hint_core": {
+          "builtin.bitwise_builtin": 21816,
+          "builtin.range_check_builtin": 72102,
+          "gas": 55846178,
+          "holes": 9491,
+          "steps": 365412
+        },
+        "falcon_vectors::verify_shake_stage_intt": {
+          "builtin.range_check_builtin": 22460,
+          "gas": 22393300,
+          "holes": 2661,
+          "steps": 203166
+        },
+        "falcon_vectors::verify_shake_stage_ntt": {
+          "builtin.range_check_builtin": 5619,
+          "gas": 4672460,
+          "holes": 2566,
+          "steps": 38463
+        },
+        "falcon_vectors::verify_shake_stage_unpack": {
+          "builtin.range_check_builtin": 4629,
+          "gas": 2065890,
+          "holes": 17,
+          "steps": 17332
+        },
+        "falcon_vectors::verify_shake_stage_unpack_direct": {
+          "builtin.range_check_builtin": 3113,
+          "gas": 1421420,
+          "holes": 12,
+          "steps": 11977
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "statements": 85069,
+      "vm": {
+        "falcon_vectors::baseline_blake_direct": {
+          "builtin.range_check_builtin": 33,
+          "gas": 72910,
+          "holes": 1,
+          "steps": 707
+        },
+        "falcon_vectors::baseline_blake_hint": {
+          "gas": 13400,
+          "holes": 1,
+          "steps": 135
+        },
+        "falcon_vectors::baseline_blake_stage_direct_core": {
+          "builtin.range_check_builtin": 7888,
+          "gas": 5588700,
+          "holes": 347,
+          "steps": 49092
+        },
+        "falcon_vectors::baseline_blake_stage_hash": {
+          "gas": 13400,
+          "holes": 1,
+          "steps": 135
+        },
+        "falcon_vectors::baseline_blake_stage_hint_core": {
+          "builtin.range_check_builtin": 9921,
+          "gas": 7028060,
+          "holes": 352,
+          "steps": 62034
+        },
+        "falcon_vectors::baseline_blake_stage_intt": {
+          "builtin.range_check_builtin": 10213,
+          "gas": 8502190,
+          "holes": 2571,
+          "steps": 73516
+        },
+        "falcon_vectors::baseline_blake_stage_ntt": {
+          "builtin.range_check_builtin": 3570,
+          "gas": 2535050,
+          "holes": 6,
+          "steps": 22824
+        },
+        "falcon_vectors::baseline_blake_stage_unpack": {
+          "builtin.range_check_builtin": 61,
+          "gas": 151670,
+          "holes": 1,
+          "steps": 1475
+        },
+        "falcon_vectors::baseline_blake_stage_unpack_direct": {
+          "builtin.range_check_builtin": 65,
+          "gas": 145350,
+          "holes": 1,
+          "steps": 1409
+        },
+        "falcon_vectors::baseline_ecdsa": {
+          "gas": 300,
+          "holes": 1,
+          "steps": 4
+        },
+        "falcon_vectors::baseline_shake_direct": {
+          "builtin.range_check_builtin": 33,
+          "gas": 72910,
+          "holes": 1,
+          "steps": 707
+        },
+        "falcon_vectors::baseline_shake_hint": {
+          "gas": 13400,
+          "holes": 1,
+          "steps": 135
+        },
+        "falcon_vectors::baseline_shake_stage_direct_core": {
+          "builtin.bitwise_builtin": 21816,
+          "builtin.range_check_builtin": 55283,
+          "gas": 42960788,
+          "holes": 1021,
+          "steps": 257296
+        },
+        "falcon_vectors::baseline_shake_stage_hash": {
+          "gas": 13400,
+          "holes": 1,
+          "steps": 135
+        },
+        "falcon_vectors::baseline_shake_stage_hint_core": {
+          "builtin.bitwise_builtin": 21816,
+          "builtin.range_check_builtin": 57316,
+          "gas": 44400148,
+          "holes": 1026,
+          "steps": 270238
+        },
+        "falcon_vectors::baseline_shake_stage_intt": {
+          "builtin.range_check_builtin": 10213,
+          "gas": 8502190,
+          "holes": 2571,
+          "steps": 73516
+        },
+        "falcon_vectors::baseline_shake_stage_ntt": {
+          "builtin.range_check_builtin": 3570,
+          "gas": 2535050,
+          "holes": 6,
+          "steps": 22824
+        },
+        "falcon_vectors::baseline_shake_stage_unpack": {
+          "builtin.range_check_builtin": 61,
+          "gas": 151670,
+          "holes": 1,
+          "steps": 1475
+        },
+        "falcon_vectors::baseline_shake_stage_unpack_direct": {
+          "builtin.range_check_builtin": 65,
+          "gas": 145350,
+          "holes": 1,
+          "steps": 1409
+        },
+        "falcon_vectors::reject_blake_direct_cross_track": {
+          "builtin.range_check_builtin": 25419,
+          "gas": 23144104,
+          "holes": 6007,
+          "steps": 207052
+        },
+        "falcon_vectors::reject_blake_direct_msg_bit": {
+          "builtin.bitwise_builtin": 2,
+          "builtin.range_check_builtin": 25466,
+          "gas": 23167860,
+          "holes": 5857,
+          "steps": 207260
+        },
+        "falcon_vectors::reject_blake_direct_pk_bit": {
+          "builtin.bitwise_builtin": 2,
+          "builtin.range_check_builtin": 27499,
+          "gas": 24635456,
+          "holes": 5659,
+          "steps": 220536
+        },
+        "falcon_vectors::reject_blake_direct_pk_short": {
+          "builtin.range_check_builtin": 63,
+          "gas": 122650,
+          "holes": 10,
+          "steps": 1183
+        },
+        "falcon_vectors::reject_blake_direct_s1_bit": {
+          "builtin.bitwise_builtin": 2,
+          "builtin.range_check_builtin": 27493,
+          "gas": 24636896,
+          "holes": 5685,
+          "steps": 220552
+        },
+        "falcon_vectors::reject_blake_direct_s1_noncanonical": {
+          "builtin.range_check_builtin": 1590,
+          "gas": 794830,
+          "holes": 819,
+          "steps": 6727
+        },
+        "falcon_vectors::reject_blake_direct_salt_bit": {
+          "builtin.bitwise_builtin": 2,
+          "builtin.range_check_builtin": 25456,
+          "gas": 23195896,
+          "holes": 5724,
+          "steps": 207592
+        },
+        "falcon_vectors::reject_blake_direct_salt_oversized": {
+          "builtin.range_check_builtin": 3113,
+          "gas": 1420370,
+          "holes": 32,
+          "steps": 11965
+        },
+        "falcon_vectors::reject_blake_direct_sig_long": {
+          "builtin.range_check_builtin": 66,
+          "gas": 128260,
+          "holes": 10,
+          "steps": 1237
+        },
+        "falcon_vectors::reject_blake_direct_sig_short": {
+          "builtin.range_check_builtin": 65,
+          "gas": 126690,
+          "holes": 10,
+          "steps": 1222
+        },
+        "falcon_vectors::reject_blake_hint_cross_track": {
+          "builtin.range_check_builtin": 18722,
+          "gas": 12909324,
+          "holes": 8482,
+          "steps": 105751
+        },
+        "falcon_vectors::reject_blake_hint_hint_bit": {
+          "builtin.bitwise_builtin": 2,
+          "builtin.range_check_builtin": 14694,
+          "gas": 10539946,
+          "holes": 5477,
+          "steps": 85169
+        },
+        "falcon_vectors::reject_blake_hint_msg_bit": {
+          "builtin.bitwise_builtin": 2,
+          "builtin.range_check_builtin": 18769,
+          "gas": 12933180,
+          "holes": 8332,
+          "steps": 105960
+        },
+        "falcon_vectors::reject_blake_hint_pk_bit": {
+          "builtin.bitwise_builtin": 2,
+          "builtin.range_check_builtin": 14663,
+          "gas": 10463476,
+          "holes": 5477,
+          "steps": 84426
+        },
+        "falcon_vectors::reject_blake_hint_pk_short": {
+          "builtin.range_check_builtin": 30,
+          "gas": 69480,
+          "holes": 14,
+          "steps": 674
+        },
+        "falcon_vectors::reject_blake_hint_s1_bit": {
+          "builtin.bitwise_builtin": 2,
+          "builtin.range_check_builtin": 14694,
+          "gas": 10540046,
+          "holes": 5477,
+          "steps": 85170
+        },
+        "falcon_vectors::reject_blake_hint_s1_noncanonical": {
+          "builtin.range_check_builtin": 1586,
+          "gas": 801390,
+          "holes": 823,
+          "steps": 6795
+        },
+        "falcon_vectors::reject_blake_hint_salt_bit": {
+          "builtin.bitwise_builtin": 2,
+          "builtin.range_check_builtin": 18788,
+          "gas": 13032446,
+          "holes": 8199,
+          "steps": 106984
+        },
+        "falcon_vectors::reject_blake_hint_salt_oversized": {
+          "builtin.range_check_builtin": 4629,
+          "gas": 2065240,
+          "holes": 37,
+          "steps": 17324
+        },
+        "falcon_vectors::reject_blake_hint_sig_long": {
+          "builtin.range_check_builtin": 62,
+          "gas": 120320,
+          "holes": 14,
+          "steps": 1160
+        },
+        "falcon_vectors::reject_blake_hint_sig_short": {
+          "builtin.range_check_builtin": 61,
+          "gas": 118750,
+          "holes": 14,
+          "steps": 1145
+        },
+        "falcon_vectors::reject_ecdsa_msg": {
+          "builtin.bitwise_builtin": 2,
+          "builtin.ec_op_builtin": 3,
+          "builtin.range_check_builtin": 10,
+          "gas": 36921,
+          "holes": 1,
+          "steps": 228
+        },
+        "falcon_vectors::reject_ecdsa_r": {
+          "builtin.ec_op_builtin": 3,
+          "builtin.range_check_builtin": 6,
+          "gas": 31975,
+          "holes": 1,
+          "steps": 194
+        },
+        "falcon_vectors::reject_shake_direct_cross_track": {
+          "builtin.bitwise_builtin": 21816,
+          "builtin.range_check_builtin": 72823,
+          "gas": 60486268,
+          "holes": 6339,
+          "steps": 415017
+        },
+        "falcon_vectors::reject_shake_direct_msg_bit": {
+          "builtin.bitwise_builtin": 19394,
+          "builtin.range_check_builtin": 67383,
+          "gas": 56128722,
+          "holes": 5747,
+          "steps": 390125
+        },
+        "falcon_vectors::reject_shake_direct_pk_bit": {
+          "builtin.bitwise_builtin": 21818,
+          "builtin.range_check_builtin": 74839,
+          "gas": 61984434,
+          "holes": 6527,
+          "steps": 428528
+        },
+        "falcon_vectors::reject_shake_direct_pk_short": {
+          "builtin.range_check_builtin": 63,
+          "gas": 122460,
+          "holes": 6,
+          "steps": 1181
+        },
+        "falcon_vectors::reject_shake_direct_s1_bit": {
+          "builtin.bitwise_builtin": 21818,
+          "builtin.range_check_builtin": 74826,
+          "gas": 61983044,
+          "holes": 6599,
+          "steps": 428516
+        },
+        "falcon_vectors::reject_shake_direct_s1_noncanonical": {
+          "builtin.range_check_builtin": 1590,
+          "gas": 794640,
+          "holes": 815,
+          "steps": 6725
+        },
+        "falcon_vectors::reject_shake_direct_salt_bit": {
+          "builtin.bitwise_builtin": 19394,
+          "builtin.range_check_builtin": 67415,
+          "gas": 56209752,
+          "holes": 5766,
+          "steps": 390910
+        },
+        "falcon_vectors::reject_shake_direct_salt_oversized": {
+          "builtin.range_check_builtin": 3113,
+          "gas": 1420210,
+          "holes": 11,
+          "steps": 11965
+        },
+        "falcon_vectors::reject_shake_direct_sig_long": {
+          "builtin.range_check_builtin": 66,
+          "gas": 128070,
+          "holes": 6,
+          "steps": 1235
+        },
+        "falcon_vectors::reject_shake_direct_sig_short": {
+          "builtin.range_check_builtin": 65,
+          "gas": 126500,
+          "holes": 6,
+          "steps": 1220
+        },
+        "falcon_vectors::reject_shake_hint_cross_track": {
+          "builtin.bitwise_builtin": 21816,
+          "builtin.range_check_builtin": 66126,
+          "gas": 50251488,
+          "holes": 8814,
+          "steps": 313716
+        },
+        "falcon_vectors::reject_shake_hint_hint_bit": {
+          "builtin.bitwise_builtin": 21818,
+          "builtin.range_check_builtin": 62089,
+          "gas": 47912824,
+          "holes": 6150,
+          "steps": 293381
+        },
+        "falcon_vectors::reject_shake_hint_msg_bit": {
+          "builtin.bitwise_builtin": 19394,
+          "builtin.range_check_builtin": 60686,
+          "gas": 45894042,
+          "holes": 8222,
+          "steps": 288825
+        },
+        "falcon_vectors::reject_shake_hint_pk_bit": {
+          "builtin.bitwise_builtin": 21818,
+          "builtin.range_check_builtin": 62058,
+          "gas": 47836354,
+          "holes": 6150,
+          "steps": 292638
+        },
+        "falcon_vectors::reject_shake_hint_pk_short": {
+          "builtin.range_check_builtin": 30,
+          "gas": 69290,
+          "holes": 10,
+          "steps": 672
+        },
+        "falcon_vectors::reject_shake_hint_s1_bit": {
+          "builtin.bitwise_builtin": 21818,
+          "builtin.range_check_builtin": 62089,
+          "gas": 47912924,
+          "holes": 6150,
+          "steps": 293382
+        },
+        "falcon_vectors::reject_shake_hint_s1_noncanonical": {
+          "builtin.range_check_builtin": 1586,
+          "gas": 801300,
+          "holes": 819,
+          "steps": 6794
+        },
+        "falcon_vectors::reject_shake_hint_salt_bit": {
+          "builtin.bitwise_builtin": 19394,
+          "builtin.range_check_builtin": 60747,
+          "gas": 46046302,
+          "holes": 8241,
+          "steps": 290302
+        },
+        "falcon_vectors::reject_shake_hint_salt_oversized": {
+          "builtin.range_check_builtin": 4629,
+          "gas": 2065180,
+          "holes": 16,
+          "steps": 17325
+        },
+        "falcon_vectors::reject_shake_hint_sig_long": {
+          "builtin.range_check_builtin": 62,
+          "gas": 120230,
+          "holes": 10,
+          "steps": 1159
+        },
+        "falcon_vectors::reject_shake_hint_sig_short": {
+          "builtin.range_check_builtin": 61,
+          "gas": 118660,
+          "holes": 10,
+          "steps": 1144
+        },
+        "falcon_vectors::verify_blake_direct": {
+          "builtin.range_check_builtin": 25298,
+          "gas": 23056720,
+          "holes": 6169,
+          "steps": 206279
+        },
+        "falcon_vectors::verify_blake_hint": {
+          "builtin.range_check_builtin": 18601,
+          "gas": 12821940,
+          "holes": 8644,
+          "steps": 104978
+        },
+        "falcon_vectors::verify_blake_stage_direct_core": {
+          "builtin.range_check_builtin": 29365,
+          "gas": 26783210,
+          "holes": 6169,
+          "steps": 240697
+        },
+        "falcon_vectors::verify_blake_stage_hash": {
+          "builtin.range_check_builtin": 3823,
+          "gas": 2704550,
+          "holes": 337,
+          "steps": 23153
+        },
+        "falcon_vectors::verify_blake_stage_hint_core": {
+          "builtin.range_check_builtin": 24751,
+          "gas": 18492940,
+          "holes": 8644,
+          "steps": 157383
+        },
+        "falcon_vectors::verify_blake_stage_intt": {
+          "builtin.range_check_builtin": 22460,
+          "gas": 22393300,
+          "holes": 2661,
+          "steps": 203166
+        },
+        "falcon_vectors::verify_blake_stage_ntt": {
+          "builtin.range_check_builtin": 5619,
+          "gas": 4672460,
+          "holes": 2566,
+          "steps": 38463
+        },
+        "falcon_vectors::verify_blake_stage_unpack": {
+          "builtin.range_check_builtin": 4629,
+          "gas": 2066040,
+          "holes": 37,
+          "steps": 17332
+        },
+        "falcon_vectors::verify_blake_stage_unpack_direct": {
+          "builtin.range_check_builtin": 3113,
+          "gas": 1421670,
+          "holes": 32,
+          "steps": 11978
+        },
+        "falcon_vectors::verify_ecdsa": {
+          "builtin.ec_op_builtin": 3,
+          "builtin.range_check_builtin": 6,
+          "gas": 31775,
+          "holes": 1,
+          "steps": 191
+        },
+        "falcon_vectors::verify_shake_direct": {
+          "builtin.bitwise_builtin": 21816,
+          "builtin.range_check_builtin": 72649,
+          "gas": 60410848,
+          "holes": 7015,
+          "steps": 414317
+        },
+        "falcon_vectors::verify_shake_hint": {
+          "builtin.bitwise_builtin": 21816,
+          "builtin.range_check_builtin": 65952,
+          "gas": 50176068,
+          "holes": 9490,
+          "steps": 313016
+        },
+        "falcon_vectors::verify_shake_stage_direct_core": {
+          "builtin.bitwise_builtin": 21816,
+          "builtin.range_check_builtin": 76716,
+          "gas": 64136448,
+          "holes": 7016,
+          "steps": 448726
+        },
+        "falcon_vectors::verify_shake_stage_hash": {
+          "builtin.bitwise_builtin": 21816,
+          "builtin.range_check_builtin": 51218,
+          "gas": 40076738,
+          "holes": 1011,
+          "steps": 231358
+        },
+        "falcon_vectors::verify_shake_stage_hint_core": {
+          "builtin.bitwise_builtin": 21816,
+          "builtin.range_check_builtin": 72102,
+          "gas": 55846178,
+          "holes": 9491,
+          "steps": 365412
+        },
+        "falcon_vectors::verify_shake_stage_intt": {
+          "builtin.range_check_builtin": 22460,
+          "gas": 22393300,
+          "holes": 2661,
+          "steps": 203166
+        },
+        "falcon_vectors::verify_shake_stage_ntt": {
+          "builtin.range_check_builtin": 5619,
+          "gas": 4672460,
+          "holes": 2566,
+          "steps": 38463
+        },
+        "falcon_vectors::verify_shake_stage_unpack": {
+          "builtin.range_check_builtin": 4629,
+          "gas": 2065890,
+          "holes": 17,
+          "steps": 17332
+        },
+        "falcon_vectors::verify_shake_stage_unpack_direct": {
+          "builtin.range_check_builtin": 3113,
+          "gas": 1421420,
+          "holes": 12,
+          "steps": 11977
+        }
+      }
+    }
+  ]
+}
