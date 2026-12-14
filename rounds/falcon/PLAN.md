@@ -1,6 +1,6 @@
 # Falcon-512 verification round: plan
 
-Status: proposed, before any run. Owner: TBD. Reviewer: TBD.
+Status: control recorded; baseline and cost breakdown in [README.md](README.md). Owner: TBD. Reviewer: TBD.
 
 ## Question
 
