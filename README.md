@@ -11,6 +11,16 @@ runner, incremental analysis and a Scarb consumer. The long-term target is 100×
 workloads. Each result needs a specific unit, workload and comparison boundary.
 [Two-sided integer ranges](rounds/partition/README.md) · [Guarded loop arithmetic](rounds/induction/README.md) · [Incremental class selection](rounds/dependencies/README.md) · [Class size limits](rounds/targets/README.md) · [Unsigned ranges through functions and loops](rounds/calls/README.md) · [Pedersen requirements by entry point](rounds/builtins/README.md) · [Cross-branch integer ranges](rounds/global/README.md) · [Verified bounded arithmetic and product fusion](rounds/proof/README.md) · [Application execution and compiler optimization](rounds/flow/RESULTS.md) · [Incremental compilation and verified scalar rewrites](rounds/incremental/README.md) · [Falcon-512 verification](rounds/falcon/README.md) · [First review and measured tradeoffs](receipts/README.md) · [Review and adoption rules](REVIEW.md) · [Research targets](TASK.md) · [Pins](challenge.json)
 
+## Signature verification experiments
+
+* [SHRiNCS opcode audit and account costs](rounds/blakechain/README.md)
+  separates results on today's VM from a proposed checked chain instruction.
+* [Falcon-512 accounts and differential tests](rounds/falcon512/README.md)
+  cover direct verification and the longer signatures that supply a product hint.
+  [Loop specialization](rounds/nttloops/README.md) checks the divisor invariant.
+* [Combined compiler](rounds/pqcombined/README.md) checks the class hashes and
+  the independent [82-case verification benchmark](rounds/falcon/README.md).
+
 ## Published compiler and results
 
 The [compiler’s main branch](https://github.com/starknet-innovation/cairo/tree/main)

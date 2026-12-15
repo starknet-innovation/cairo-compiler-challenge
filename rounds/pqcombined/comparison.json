@@ -1,0 +1,77 @@
+{
+  "falcon": {
+    "blake_direct": {
+      "compiled": "0x66b510faed38a900450346aad95dcddcf0e098c5dd4a798b39084f519d4b4f4",
+      "sierra": "0x46f8165f61d7e60495f9cacb1dd15d75e3764d82744f13894727809094e7182"
+    },
+    "blake_hint": {
+      "compiled": "0x420b68401fb28369df7268f106d024d11cb5cb82e3d84d4468dbaede28e9944",
+      "sierra": "0x2765fd09f9557d663c219fd6c91672882f9230e1508f47549921472a287805c"
+    },
+    "shake_direct": {
+      "compiled": "0x4984c4baeabd980bac00f0382cff427d994d073386b29322d3116674f544422",
+      "sierra": "0xe3fa5ada8255a043be9858086bb7b425936a89970461eb12a4acc6c444a2ef"
+    },
+    "shake_hint": {
+      "compiled": "0x5d7e58ae33d0d700d2f0ecdf87db342b8efe6d84cbe5bc258aaf87dc6fb3c54",
+      "sierra": "0x3e6e82657cacd88a6832551ba984447929736aa8dcc3a07982eef0a5f2bdc2b"
+    }
+  },
+  "shrincs": {
+    "chain": {
+      "compiled": "0x4922adebe0ec78d1d700918d63fcb8557b96464b57abdc17658b81f2bd7085f",
+      "files": {
+        "casm.json": "a365984b73739b2b0e2075bf391af0311689a5d068a995613ff5af1af42bb438",
+        "sierra.json": "d6b24a4e344686051345aeec77797b932777e37c3d564080044a1aefa664367f"
+      },
+      "identical": false,
+      "sierra": "0x746f0a52adfe90fed0eca1d8818b40a19d750d99f691da079acb8eec082d83a"
+    },
+    "decoded": {
+      "compiled": "0x2314174e895f6122d7c6c00feaefeebaed5e133f9a393fcb7317148e1c0e562",
+      "files": {
+        "casm.json": "1cd0b647ccfcd9b2c44b42dbfdb142edef2afb970e3a8f535db7253c6c2bdb71",
+        "sierra.json": "c30b9354ddda60c252a6bf51f76b17484d84a73d2d0f56a9dd08cc68f344bfb9"
+      },
+      "identical": true,
+      "sierra": "0x36bc7ab41f3828b2330ea30606b43cf3cecfefd53f293d92d57cc47ac86c32"
+    },
+    "integrated": {
+      "compiled": "0x10d05426c2875ad5ba48790de3df6470c12347c2e89de57345bb87331d097cd",
+      "files": {
+        "casm.json": "7fe37978a149afe8421b7f623a2a011245b84765c0842833839ddf5c729414bd",
+        "sierra.json": "7e3e69f006542ed077491d09f43383b1f1b19192b6e648ebb7620871a370dde0"
+      },
+      "identical": false,
+      "sierra": "0x5130262a142878e66d1b1b0e4f2f6377ecc07c6d2ae4394d4da50207033e5"
+    },
+    "paired": {
+      "compiled": "0x72c7a568937b31f92b67539cd1a58f2887aa2cd5409846071cad1e80e6e4737",
+      "files": {
+        "casm.json": "e7e537f9439aaa89fa4ffd6694bfcc515090451d05096243fa685f8fdda2478b",
+        "sierra.json": "fe8103f2691c1a5c07ba5a64c079a284765cd243621dceb542c4d32d96403288"
+      },
+      "identical": true,
+      "sierra": "0x26b9a1566b3bf1c90a2087b7b49c5086fcb5cd89597af8767c3f06b2b159125"
+    },
+    "portable": {
+      "compiled": "0x3f791308629061b2f534b25da05c084db23f469f03a9763bcf889f586b1e67f",
+      "files": {
+        "casm.json": "ace58313a84a9d18db76ca76dc8624f651093ab07e940a70da6e3fc9ae07bad0",
+        "sierra.json": "4aa76adfc94eaa94afce3bd271cda1971a80aae05149ddfde6a7381da2b99141"
+      },
+      "identical": true,
+      "sierra": "0x8361225b68db5903c4bfb7054cf04da4718d1da36abf24274a4cf626bc3f77"
+    },
+    "rank": {
+      "compiled": "0xe4c2e5b65f35b4f065cc573121ab15c34534d2ede227bf2444443b0b82651b",
+      "files": {
+        "casm.json": "d823233f32c3622e6714d382a3bc9554c545b06949ffcf7c28cc838424df0af6",
+        "sierra.json": "61abe6fa962b73ea0e0042137fa92c40e8c7d1cb5e6d44ea25d30ed1582ba9ae"
+      },
+      "identical": false,
+      "sierra": "0xdcebba7eeedf05bd0b375943f28b09946050182776070f4046a44f202ed736"
+    }
+  },
+  "tree": "d3078bb4fd62de0ad5dc6afd9ec44377bf4f45eb"
+}
