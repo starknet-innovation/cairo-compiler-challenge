@@ -1,0 +1,96 @@
+{
+  "classes": {
+    "default": {
+      "blake_direct": {
+        "casm_sha256": "ad36a2355945d46db4bbad76c30040f93f5f0da79d1c70cfd9e48b0f88820a2f",
+        "sierra_sha256": "a4bf8cc9d68442091c2925fb7c3ba4524e21fc83621f9cdceac6f769a1b2aabd"
+      },
+      "blake_hint": {
+        "casm_sha256": "7a43717c64d311b424cd2fc1484a2e075ed44869f50063b1c890e402c7f9c7c8",
+        "sierra_sha256": "fdaef8d537aecd285d18fb6dc5e321127a935158edfd2de3a91d3deb953a8d58"
+      },
+      "shake_direct": {
+        "casm_sha256": "0338cff5c3718bab5a334a93773fb2efc2e8995c3f31cd4e724a4dac1255b5ae",
+        "sierra_sha256": "9eaef3d6ddca13f8d9387989440862f2374c1fef1e18e1f0dfd173d7de66f3f3"
+      },
+      "shake_hint": {
+        "casm_sha256": "6b94cf28e2f753fcb368cb82009c138662217d8d4462cdea2156a314c7e4f393",
+        "sierra_sha256": "daf412e8776e0eb51fcd0addf315d5159a808cbf939e4094f17f4fd96f0e98ef"
+      }
+    },
+    "on": {
+      "blake_direct": {
+        "casm_sha256": "4d3994a671a1dcc7fce6fd64b4098a3b0cf5f942569c535e4655194d588d4e8f",
+        "sierra_sha256": "0c71f99643c1c347de02ec5409e3065f676ad0457768344edec75f83a1155128"
+      },
+      "blake_hint": {
+        "casm_sha256": "7a43717c64d311b424cd2fc1484a2e075ed44869f50063b1c890e402c7f9c7c8",
+        "sierra_sha256": "fdaef8d537aecd285d18fb6dc5e321127a935158edfd2de3a91d3deb953a8d58"
+      },
+      "shake_direct": {
+        "casm_sha256": "e9a902d08c08f88b124669c01a6e4b587514566293b52ac31d337d5c56cec3bf",
+        "sierra_sha256": "44f6d64a14a06a6c252ff2ca1227fa349b6f617b9f283e1d1af3083b5ec8b470"
+      },
+      "shake_hint": {
+        "casm_sha256": "6b94cf28e2f753fcb368cb82009c138662217d8d4462cdea2156a314c7e4f393",
+        "sierra_sha256": "daf412e8776e0eb51fcd0addf315d5159a808cbf939e4094f17f4fd96f0e98ef"
+      }
+    }
+  },
+  "gas": {
+    "default": "statements 455\nrunning 2 tests\ntest copy::sees_charge ... ok (gas usage est.: 41210)\n    steps: 397\n    memory holes: 1\n    builtins: (\"range_check_builtin\": 23)\ntest copy::insufficient ... ok (gas usage est.: 23130)\n    steps: 186\n    memory holes: 1\n    builtins: (\"range_check_builtin\": 8)\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 filtered out;\n",
+    "on": "statements 399\nrunning 2 tests\ntest copy::sees_charge ... fail (gas usage est.: 13920)\n    steps: 136\n    memory holes: 1\n    builtins: (\"range_check_builtin\": 6)\ntest copy::insufficient ... fail (gas usage est.: 12180)\n    steps: 120\n    memory holes: 1\n    builtins: (\"range_check_builtin\": 4)\nfailures:\n   copy::sees_charge - Panicked with 0x636f707920776173206e6f742063686172676564 ('copy was not charged').\n   copy::insufficient - expected panic but finished successfully.\n\n\n"
+  },
+  "host": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "cpu": "Apple M4 Max",
+    "lean": "Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+    "logical_cores": 14,
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "runs": [
+    [
+      "default",
+      "90e1652f035b9b53a7d3c9dd966ba531e2b6185091f80ff51b18fb110fcd48b4"
+    ],
+    [
+      "on",
+      "a5fdb37956d8e6e5ba2bae73d5701f7b0cb6b8a01c57215ea68547411323aad4"
+    ],
+    [
+      "on",
+      "a5fdb37956d8e6e5ba2bae73d5701f7b0cb6b8a01c57215ea68547411323aad4"
+    ],
+    [
+      "default",
+      "90e1652f035b9b53a7d3c9dd966ba531e2b6185091f80ff51b18fb110fcd48b4"
+    ],
+    [
+      "default",
+      "90e1652f035b9b53a7d3c9dd966ba531e2b6185091f80ff51b18fb110fcd48b4"
+    ],
+    [
+      "on",
+      "a5fdb37956d8e6e5ba2bae73d5701f7b0cb6b8a01c57215ea68547411323aad4"
+    ],
+    [
+      "on",
+      "a5fdb37956d8e6e5ba2bae73d5701f7b0cb6b8a01c57215ea68547411323aad4"
+    ],
+    [
+      "default",
+      "90e1652f035b9b53a7d3c9dd966ba531e2b6185091f80ff51b18fb110fcd48b4"
+    ]
+  ],
+  "sources": {
+    "capture.py": "b0723e8859c1c3e8344c636759b089a68962e6672f9db67d99aefe1cad41bc41",
+    "export.rs": "a65ceb45635deba925ddedb717237418fe78443a022c0ae5ea591ef0efa71049",
+    "fixtures/probe/lib.cairo": "d651d4850c7de753f7a48e37d614b2a490f8df2cb0a8a9de7e131d31a28cb59e"
+  },
+  "tools": {
+    "export": "14b58779a8db8b02115e9311243b7666fbeb1faab14666d04b51ad7343f1057f",
+    "test": "cbbf55f6f4c6b62d831729d13fc2004bd9314d29ddaf2f196e35c3059beb720e"
+  }
+}

@@ -1,0 +1,332 @@
+{
+  "default": {
+    "blake_direct": {
+      "abi_sha256": "478685a6cd39bfcc3d89f123ff55194ccc73ceb7b10902ea6bfd7b16ad06c5c0",
+      "casm_sha256": "bcf4319d9068f3e93082396f4c1ba1d44353e435bb2a17e170cf1afd867cf9e6",
+      "casm_words": 47507,
+      "class_hash": "0x46ec02ad3f04f015ca156cc657aad130a20b926f0e5c26127eee8cc5ec3401d",
+      "compiled_class_hash": "0x5a8a5ec1b42605c1da436120c0984f6ceb4b5c92ae4ee38e8d9266dee3e7a2e",
+      "legacy_compiled_class_hash": "0x5d0085bc2bd1c519667eafdf6d31992066eac05cb744f78b766932fff6e9f9f",
+      "path": "pq_accounts::accounts::falcon_512_direct::Falcon512DirectAccount",
+      "selectors": {
+        "CONSTRUCTOR": [
+          "0x28ffe4ff0f226a9107253e17a904099aa4f63a02a5621de0576e5aa71bc5194"
+        ],
+        "EXTERNAL": [
+          "0xfe80f537b66d12a00b6d3c072b44afbb716e78dde5c3f0ef116ee93d3e3283",
+          "0x15d40a3d6ca2ac30f4031e42be28da9b056fef9bb7357ac5e85627ee876e5ad",
+          "0x162da33a4585851fe8d3af3c2a9c60b557814e221e0d4f30ff0b2189d9c7775",
+          "0x1a35984e05126dbecb7c3bb9929e7dd9106d460c59b1633739a5c733a5fb13b",
+          "0x28420862938116cb3bbdbedee07451ccc54d4e9412dbef71142ad1980a30941",
+          "0x289da278a8dc833409cabfdad1581e8e7d40e42dcaed693fa4008dcdb4963b3",
+          "0x36fcbf06cd96843058359e1a75928beacfac10727dab22a3972f0af8aa92895"
+        ],
+        "L1_HANDLER": []
+      },
+      "sierra_sha256": "d2356edefef3371f138083c68108ad02ff6aed0b0db84340abcffe57c0ed5743",
+      "sierra_words": 49290,
+      "starknet_js": "10.8.0"
+    },
+    "blake_hint": {
+      "abi_sha256": "a10f1c036d30703c63690de4d8943671167aee2ed3b00e799f5616b41004484a",
+      "casm_sha256": "7a43717c64d311b424cd2fc1484a2e075ed44869f50063b1c890e402c7f9c7c8",
+      "casm_words": 41897,
+      "class_hash": "0x2765fd09f9557d663c219fd6c91672882f9230e1508f47549921472a287805c",
+      "compiled_class_hash": "0x420b68401fb28369df7268f106d024d11cb5cb82e3d84d4468dbaede28e9944",
+      "legacy_compiled_class_hash": "0x3a0b41390b994d73d36528d9312592b1f7061985234b208289a71d27ef7cda9",
+      "path": "pq_accounts::accounts::falcon_512::Falcon512Account",
+      "selectors": {
+        "CONSTRUCTOR": [
+          "0x28ffe4ff0f226a9107253e17a904099aa4f63a02a5621de0576e5aa71bc5194"
+        ],
+        "EXTERNAL": [
+          "0xfe80f537b66d12a00b6d3c072b44afbb716e78dde5c3f0ef116ee93d3e3283",
+          "0x15d40a3d6ca2ac30f4031e42be28da9b056fef9bb7357ac5e85627ee876e5ad",
+          "0x162da33a4585851fe8d3af3c2a9c60b557814e221e0d4f30ff0b2189d9c7775",
+          "0x1a35984e05126dbecb7c3bb9929e7dd9106d460c59b1633739a5c733a5fb13b",
+          "0x28420862938116cb3bbdbedee07451ccc54d4e9412dbef71142ad1980a30941",
+          "0x289da278a8dc833409cabfdad1581e8e7d40e42dcaed693fa4008dcdb4963b3",
+          "0x36fcbf06cd96843058359e1a75928beacfac10727dab22a3972f0af8aa92895"
+        ],
+        "L1_HANDLER": []
+      },
+      "sierra_sha256": "fdaef8d537aecd285d18fb6dc5e321127a935158edfd2de3a91d3deb953a8d58",
+      "sierra_words": 47016,
+      "starknet_js": "10.8.0"
+    },
+    "shake_direct": {
+      "abi_sha256": "b7a4dd3a9e537bebf1135f7767c58e2f23d2f2c701fc45b4a086581211a01766",
+      "casm_sha256": "edca2507016d4c49c5a89b9a69ced40951447b0218b7659a1fb8ac4adddeeb3a",
+      "casm_words": 50786,
+      "class_hash": "0x44bccc895f31ddddebaac5c945991136ccb463ab72b3f27174efeed5b0a1135",
+      "compiled_class_hash": "0x5df07dddb709939ab4cf85b9fdda0a9a462ad9a9c2fefd1a25905395a364435",
+      "legacy_compiled_class_hash": "0x3d906437a3a1f2b906ccc16928bf301c0f1a1e5dd51ce63750fe84b2e85f42e",
+      "path": "pq_accounts::accounts::falcon_512_shake_direct::Falcon512ShakeDirectAccount",
+      "selectors": {
+        "CONSTRUCTOR": [
+          "0x28ffe4ff0f226a9107253e17a904099aa4f63a02a5621de0576e5aa71bc5194"
+        ],
+        "EXTERNAL": [
+          "0xfe80f537b66d12a00b6d3c072b44afbb716e78dde5c3f0ef116ee93d3e3283",
+          "0x15d40a3d6ca2ac30f4031e42be28da9b056fef9bb7357ac5e85627ee876e5ad",
+          "0x162da33a4585851fe8d3af3c2a9c60b557814e221e0d4f30ff0b2189d9c7775",
+          "0x1a35984e05126dbecb7c3bb9929e7dd9106d460c59b1633739a5c733a5fb13b",
+          "0x28420862938116cb3bbdbedee07451ccc54d4e9412dbef71142ad1980a30941",
+          "0x289da278a8dc833409cabfdad1581e8e7d40e42dcaed693fa4008dcdb4963b3",
+          "0x36fcbf06cd96843058359e1a75928beacfac10727dab22a3972f0af8aa92895"
+        ],
+        "L1_HANDLER": []
+      },
+      "sierra_sha256": "aee01bf74aee3ed9d3bcc0f05b520e89b5bc4091f227c32f0586b594f425f9da",
+      "sierra_words": 51045,
+      "starknet_js": "10.8.0"
+    },
+    "shake_hint": {
+      "abi_sha256": "320ddbae4736c006b045df1fd907c331ff853720b0790e04c9aa3711e296b30e",
+      "casm_sha256": "6b94cf28e2f753fcb368cb82009c138662217d8d4462cdea2156a314c7e4f393",
+      "casm_words": 45159,
+      "class_hash": "0x3e6e82657cacd88a6832551ba984447929736aa8dcc3a07982eef0a5f2bdc2b",
+      "compiled_class_hash": "0x5d7e58ae33d0d700d2f0ecdf87db342b8efe6d84cbe5bc258aaf87dc6fb3c54",
+      "legacy_compiled_class_hash": "0x1edd308d57f1963b23f24901bd55610ed8404244e5e94c6a7b07560a47ecc2c",
+      "path": "pq_accounts::accounts::falcon_512_shake::Falcon512ShakeAccount",
+      "selectors": {
+        "CONSTRUCTOR": [
+          "0x28ffe4ff0f226a9107253e17a904099aa4f63a02a5621de0576e5aa71bc5194"
+        ],
+        "EXTERNAL": [
+          "0xfe80f537b66d12a00b6d3c072b44afbb716e78dde5c3f0ef116ee93d3e3283",
+          "0x15d40a3d6ca2ac30f4031e42be28da9b056fef9bb7357ac5e85627ee876e5ad",
+          "0x162da33a4585851fe8d3af3c2a9c60b557814e221e0d4f30ff0b2189d9c7775",
+          "0x1a35984e05126dbecb7c3bb9929e7dd9106d460c59b1633739a5c733a5fb13b",
+          "0x28420862938116cb3bbdbedee07451ccc54d4e9412dbef71142ad1980a30941",
+          "0x289da278a8dc833409cabfdad1581e8e7d40e42dcaed693fa4008dcdb4963b3",
+          "0x36fcbf06cd96843058359e1a75928beacfac10727dab22a3972f0af8aa92895"
+        ],
+        "L1_HANDLER": []
+      },
+      "sierra_sha256": "daf412e8776e0eb51fcd0addf315d5159a808cbf939e4094f17f4fd96f0e98ef",
+      "sierra_words": 48765,
+      "starknet_js": "10.8.0"
+    }
+  },
+  "on": {
+    "blake_direct": {
+      "abi_sha256": "478685a6cd39bfcc3d89f123ff55194ccc73ceb7b10902ea6bfd7b16ad06c5c0",
+      "casm_sha256": "b56196e4609378452025e8afff21ae19b24f4c80e9729fb8e0287668e786bd7c",
+      "casm_words": 47289,
+      "class_hash": "0x1d85b5cff3ae66f3ba5125984ff9020b5baad7bd9830b555113d4b7da9763bf",
+      "compiled_class_hash": "0x192ea56ad4d3517e24c89914864381dd3540ca1a645299635b61694e3a1f3e6",
+      "legacy_compiled_class_hash": "0x7d1ecbdd36e883430076fdfb59925b5bdbc72b5a587570914eb4e80fd8acffd",
+      "path": "pq_accounts::accounts::falcon_512_direct::Falcon512DirectAccount",
+      "selectors": {
+        "CONSTRUCTOR": [
+          "0x28ffe4ff0f226a9107253e17a904099aa4f63a02a5621de0576e5aa71bc5194"
+        ],
+        "EXTERNAL": [
+          "0xfe80f537b66d12a00b6d3c072b44afbb716e78dde5c3f0ef116ee93d3e3283",
+          "0x15d40a3d6ca2ac30f4031e42be28da9b056fef9bb7357ac5e85627ee876e5ad",
+          "0x162da33a4585851fe8d3af3c2a9c60b557814e221e0d4f30ff0b2189d9c7775",
+          "0x1a35984e05126dbecb7c3bb9929e7dd9106d460c59b1633739a5c733a5fb13b",
+          "0x28420862938116cb3bbdbedee07451ccc54d4e9412dbef71142ad1980a30941",
+          "0x289da278a8dc833409cabfdad1581e8e7d40e42dcaed693fa4008dcdb4963b3",
+          "0x36fcbf06cd96843058359e1a75928beacfac10727dab22a3972f0af8aa92895"
+        ],
+        "L1_HANDLER": []
+      },
+      "sierra_sha256": "ada6b01e89c56dfb0d7d7dcb1c7c3b5670313941e1a708baba935ca681c3568d",
+      "sierra_words": 49200,
+      "starknet_js": "10.8.0"
+    },
+    "blake_hint": {
+      "abi_sha256": "a10f1c036d30703c63690de4d8943671167aee2ed3b00e799f5616b41004484a",
+      "casm_sha256": "7a43717c64d311b424cd2fc1484a2e075ed44869f50063b1c890e402c7f9c7c8",
+      "casm_words": 41897,
+      "class_hash": "0x2765fd09f9557d663c219fd6c91672882f9230e1508f47549921472a287805c",
+      "compiled_class_hash": "0x420b68401fb28369df7268f106d024d11cb5cb82e3d84d4468dbaede28e9944",
+      "legacy_compiled_class_hash": "0x3a0b41390b994d73d36528d9312592b1f7061985234b208289a71d27ef7cda9",
+      "path": "pq_accounts::accounts::falcon_512::Falcon512Account",
+      "selectors": {
+        "CONSTRUCTOR": [
+          "0x28ffe4ff0f226a9107253e17a904099aa4f63a02a5621de0576e5aa71bc5194"
+        ],
+        "EXTERNAL": [
+          "0xfe80f537b66d12a00b6d3c072b44afbb716e78dde5c3f0ef116ee93d3e3283",
+          "0x15d40a3d6ca2ac30f4031e42be28da9b056fef9bb7357ac5e85627ee876e5ad",
+          "0x162da33a4585851fe8d3af3c2a9c60b557814e221e0d4f30ff0b2189d9c7775",
+          "0x1a35984e05126dbecb7c3bb9929e7dd9106d460c59b1633739a5c733a5fb13b",
+          "0x28420862938116cb3bbdbedee07451ccc54d4e9412dbef71142ad1980a30941",
+          "0x289da278a8dc833409cabfdad1581e8e7d40e42dcaed693fa4008dcdb4963b3",
+          "0x36fcbf06cd96843058359e1a75928beacfac10727dab22a3972f0af8aa92895"
+        ],
+        "L1_HANDLER": []
+      },
+      "sierra_sha256": "fdaef8d537aecd285d18fb6dc5e321127a935158edfd2de3a91d3deb953a8d58",
+      "sierra_words": 47016,
+      "starknet_js": "10.8.0"
+    },
+    "shake_direct": {
+      "abi_sha256": "b7a4dd3a9e537bebf1135f7767c58e2f23d2f2c701fc45b4a086581211a01766",
+      "casm_sha256": "32f55c0ff7183b88b2aaa5b1fee2815444afc6eb43d9cb3148e85e26148ea08d",
+      "casm_words": 50568,
+      "class_hash": "0x388f0059241718ddb3de017e462ed12b18d62ef8216f5b4b5c3867953601e27",
+      "compiled_class_hash": "0x18f4efbfdf64ceaee666e84a2e8bcedb271e0fb50e52545eb30331a2f870420",
+      "legacy_compiled_class_hash": "0x6582b7eddaea873f23c7ae2d35304162de96a49e66edaa8bf54818c7c0b4bfc",
+      "path": "pq_accounts::accounts::falcon_512_shake_direct::Falcon512ShakeDirectAccount",
+      "selectors": {
+        "CONSTRUCTOR": [
+          "0x28ffe4ff0f226a9107253e17a904099aa4f63a02a5621de0576e5aa71bc5194"
+        ],
+        "EXTERNAL": [
+          "0xfe80f537b66d12a00b6d3c072b44afbb716e78dde5c3f0ef116ee93d3e3283",
+          "0x15d40a3d6ca2ac30f4031e42be28da9b056fef9bb7357ac5e85627ee876e5ad",
+          "0x162da33a4585851fe8d3af3c2a9c60b557814e221e0d4f30ff0b2189d9c7775",
+          "0x1a35984e05126dbecb7c3bb9929e7dd9106d460c59b1633739a5c733a5fb13b",
+          "0x28420862938116cb3bbdbedee07451ccc54d4e9412dbef71142ad1980a30941",
+          "0x289da278a8dc833409cabfdad1581e8e7d40e42dcaed693fa4008dcdb4963b3",
+          "0x36fcbf06cd96843058359e1a75928beacfac10727dab22a3972f0af8aa92895"
+        ],
+        "L1_HANDLER": []
+      },
+      "sierra_sha256": "5209b93678d11f6420d844fc14515f2569b6a306cbdb2fbb98074fdc211c1859",
+      "sierra_words": 50955,
+      "starknet_js": "10.8.0"
+    },
+    "shake_hint": {
+      "abi_sha256": "320ddbae4736c006b045df1fd907c331ff853720b0790e04c9aa3711e296b30e",
+      "casm_sha256": "6b94cf28e2f753fcb368cb82009c138662217d8d4462cdea2156a314c7e4f393",
+      "casm_words": 45159,
+      "class_hash": "0x3e6e82657cacd88a6832551ba984447929736aa8dcc3a07982eef0a5f2bdc2b",
+      "compiled_class_hash": "0x5d7e58ae33d0d700d2f0ecdf87db342b8efe6d84cbe5bc258aaf87dc6fb3c54",
+      "legacy_compiled_class_hash": "0x1edd308d57f1963b23f24901bd55610ed8404244e5e94c6a7b07560a47ecc2c",
+      "path": "pq_accounts::accounts::falcon_512_shake::Falcon512ShakeAccount",
+      "selectors": {
+        "CONSTRUCTOR": [
+          "0x28ffe4ff0f226a9107253e17a904099aa4f63a02a5621de0576e5aa71bc5194"
+        ],
+        "EXTERNAL": [
+          "0xfe80f537b66d12a00b6d3c072b44afbb716e78dde5c3f0ef116ee93d3e3283",
+          "0x15d40a3d6ca2ac30f4031e42be28da9b056fef9bb7357ac5e85627ee876e5ad",
+          "0x162da33a4585851fe8d3af3c2a9c60b557814e221e0d4f30ff0b2189d9c7775",
+          "0x1a35984e05126dbecb7c3bb9929e7dd9106d460c59b1633739a5c733a5fb13b",
+          "0x28420862938116cb3bbdbedee07451ccc54d4e9412dbef71142ad1980a30941",
+          "0x289da278a8dc833409cabfdad1581e8e7d40e42dcaed693fa4008dcdb4963b3",
+          "0x36fcbf06cd96843058359e1a75928beacfac10727dab22a3972f0af8aa92895"
+        ],
+        "L1_HANDLER": []
+      },
+      "sierra_sha256": "daf412e8776e0eb51fcd0addf315d5159a808cbf939e4094f17f4fd96f0e98ef",
+      "sierra_words": 48765,
+      "starknet_js": "10.8.0"
+    }
+  },
+  "stock": {
+    "blake_direct": {
+      "abi_sha256": "478685a6cd39bfcc3d89f123ff55194ccc73ceb7b10902ea6bfd7b16ad06c5c0",
+      "casm_sha256": "d3722f5ea551b90c16ca009069ef4fadaa1e287d76caaa6cb3adecbba85638f2",
+      "casm_words": 47832,
+      "class_hash": "0x26665be2c0713342715a19b100794b8a5c06f444dce9cb0b2adb937fffb45b9",
+      "compiled_class_hash": "0x2e31528579521f76500d84598aab0348a0f3024332f8b126be651e283373b2d",
+      "legacy_compiled_class_hash": "0x1251a55e6e571f1d69416dd46611aaa9d94799725e7573e57beaf8d946c021e",
+      "path": "pq_accounts::accounts::falcon_512_direct::Falcon512DirectAccount",
+      "selectors": {
+        "CONSTRUCTOR": [
+          "0x28ffe4ff0f226a9107253e17a904099aa4f63a02a5621de0576e5aa71bc5194"
+        ],
+        "EXTERNAL": [
+          "0xfe80f537b66d12a00b6d3c072b44afbb716e78dde5c3f0ef116ee93d3e3283",
+          "0x15d40a3d6ca2ac30f4031e42be28da9b056fef9bb7357ac5e85627ee876e5ad",
+          "0x162da33a4585851fe8d3af3c2a9c60b557814e221e0d4f30ff0b2189d9c7775",
+          "0x1a35984e05126dbecb7c3bb9929e7dd9106d460c59b1633739a5c733a5fb13b",
+          "0x28420862938116cb3bbdbedee07451ccc54d4e9412dbef71142ad1980a30941",
+          "0x289da278a8dc833409cabfdad1581e8e7d40e42dcaed693fa4008dcdb4963b3",
+          "0x36fcbf06cd96843058359e1a75928beacfac10727dab22a3972f0af8aa92895"
+        ],
+        "L1_HANDLER": []
+      },
+      "sierra_sha256": "e597a745cd40a0f48e51fc71794f1464f70e3f941afb8e7d44208a9715cde380",
+      "sierra_words": 48706,
+      "starknet_js": "10.8.0"
+    },
+    "blake_hint": {
+      "abi_sha256": "a10f1c036d30703c63690de4d8943671167aee2ed3b00e799f5616b41004484a",
+      "casm_sha256": "4d9a14840bbdf8e91305e5c471e1cd4579a6448abdfe77954c9b10fb7d9142f4",
+      "casm_words": 47776,
+      "class_hash": "0x349eda1afa938edf57a39d7dd22cd228710f88de8c6aacd939ca161dc19dc81",
+      "compiled_class_hash": "0x4c65959e4bf47f60703165f5f6c2fa4c2a2e502c0d3b0e91553f527c40da00b",
+      "legacy_compiled_class_hash": "0x385af6df8c0e9afbbae8a976f9c468d8345f615efa5c35d7b62d106a668b5fc",
+      "path": "pq_accounts::accounts::falcon_512::Falcon512Account",
+      "selectors": {
+        "CONSTRUCTOR": [
+          "0x28ffe4ff0f226a9107253e17a904099aa4f63a02a5621de0576e5aa71bc5194"
+        ],
+        "EXTERNAL": [
+          "0xfe80f537b66d12a00b6d3c072b44afbb716e78dde5c3f0ef116ee93d3e3283",
+          "0x15d40a3d6ca2ac30f4031e42be28da9b056fef9bb7357ac5e85627ee876e5ad",
+          "0x162da33a4585851fe8d3af3c2a9c60b557814e221e0d4f30ff0b2189d9c7775",
+          "0x1a35984e05126dbecb7c3bb9929e7dd9106d460c59b1633739a5c733a5fb13b",
+          "0x28420862938116cb3bbdbedee07451ccc54d4e9412dbef71142ad1980a30941",
+          "0x289da278a8dc833409cabfdad1581e8e7d40e42dcaed693fa4008dcdb4963b3",
+          "0x36fcbf06cd96843058359e1a75928beacfac10727dab22a3972f0af8aa92895"
+        ],
+        "L1_HANDLER": []
+      },
+      "sierra_sha256": "59a87e9566a572e8e8543047f2cebf6789c5f2e597457626a2b457bc3c83a4bf",
+      "sierra_words": 50820,
+      "starknet_js": "10.8.0"
+    },
+    "shake_direct": {
+      "abi_sha256": "b7a4dd3a9e537bebf1135f7767c58e2f23d2f2c701fc45b4a086581211a01766",
+      "casm_sha256": "b159f9ed0ca406c22432deda9a33ae350c19f235f7c6fe2b2e8aae4957846c25",
+      "casm_words": 52383,
+      "class_hash": "0x40b0515d8eb8b41a33a69b21d101c0a5df0ad349d619726ff2735cf8ac03761",
+      "compiled_class_hash": "0x761e0a99e2734f1701e09676a44f54fef74952d89948752c7348d8110231286",
+      "legacy_compiled_class_hash": "0x3deb4843c8150e140bd290d4082c81251c0dceb0b4bea71851519092b84ec60",
+      "path": "pq_accounts::accounts::falcon_512_shake_direct::Falcon512ShakeDirectAccount",
+      "selectors": {
+        "CONSTRUCTOR": [
+          "0x28ffe4ff0f226a9107253e17a904099aa4f63a02a5621de0576e5aa71bc5194"
+        ],
+        "EXTERNAL": [
+          "0xfe80f537b66d12a00b6d3c072b44afbb716e78dde5c3f0ef116ee93d3e3283",
+          "0x15d40a3d6ca2ac30f4031e42be28da9b056fef9bb7357ac5e85627ee876e5ad",
+          "0x162da33a4585851fe8d3af3c2a9c60b557814e221e0d4f30ff0b2189d9c7775",
+          "0x1a35984e05126dbecb7c3bb9929e7dd9106d460c59b1633739a5c733a5fb13b",
+          "0x28420862938116cb3bbdbedee07451ccc54d4e9412dbef71142ad1980a30941",
+          "0x289da278a8dc833409cabfdad1581e8e7d40e42dcaed693fa4008dcdb4963b3",
+          "0x36fcbf06cd96843058359e1a75928beacfac10727dab22a3972f0af8aa92895"
+        ],
+        "L1_HANDLER": []
+      },
+      "sierra_sha256": "abb9624f68cf6ae365d8586631a4a7edf53bdcac9c400468710fa74c405e9702",
+      "sierra_words": 51042,
+      "starknet_js": "10.8.0"
+    },
+    "shake_hint": {
+      "abi_sha256": "320ddbae4736c006b045df1fd907c331ff853720b0790e04c9aa3711e296b30e",
+      "casm_sha256": "d4d61cf65b86c53896bf8a7e6dc1fd8d7254195ea2881d728e62f7776ce6893a",
+      "casm_words": 52315,
+      "class_hash": "0x7535779f7991b33954fd6460bddfd6c966306154c59bc4366b58aff79ac0e9",
+      "compiled_class_hash": "0x445076cf334b959e23cb9b23c677e4d755376a69da049090d4b45eb4a96f51c",
+      "legacy_compiled_class_hash": "0x24d7703f9ff4e4ef880488ffa752588145f1f93dbb95d1e35a63854557eccfe",
+      "path": "pq_accounts::accounts::falcon_512_shake::Falcon512ShakeAccount",
+      "selectors": {
+        "CONSTRUCTOR": [
+          "0x28ffe4ff0f226a9107253e17a904099aa4f63a02a5621de0576e5aa71bc5194"
+        ],
+        "EXTERNAL": [
+          "0xfe80f537b66d12a00b6d3c072b44afbb716e78dde5c3f0ef116ee93d3e3283",
+          "0x15d40a3d6ca2ac30f4031e42be28da9b056fef9bb7357ac5e85627ee876e5ad",
+          "0x162da33a4585851fe8d3af3c2a9c60b557814e221e0d4f30ff0b2189d9c7775",
+          "0x1a35984e05126dbecb7c3bb9929e7dd9106d460c59b1633739a5c733a5fb13b",
+          "0x28420862938116cb3bbdbedee07451ccc54d4e9412dbef71142ad1980a30941",
+          "0x289da278a8dc833409cabfdad1581e8e7d40e42dcaed693fa4008dcdb4963b3",
+          "0x36fcbf06cd96843058359e1a75928beacfac10727dab22a3972f0af8aa92895"
+        ],
+        "L1_HANDLER": []
+      },
+      "sierra_sha256": "0b16707aa2dbbfb12e656c95ca6c64c18f6c9fb18822b16e2899bbf66df31e69",
+      "sierra_words": 53153,
+      "starknet_js": "10.8.0"
+    }
+  }
+}

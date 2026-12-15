@@ -1,0 +1,216 @@
+{
+  "intervals": {
+    "final": {
+      "dividend_bits": 57,
+      "maximum_bound": 106354114451804164,
+      "minimum_bound": 0,
+      "quotient_bits": 43
+    },
+    "forward": {
+      "dividend_bits": 122,
+      "maximum_bound": 4610229656480558268426730215781171428,
+      "minimum_bound": 228,
+      "quotient_bits": 109
+    },
+    "interior": {
+      "dividend_bits": 114,
+      "maximum_bound": 17732414703016652597420406189588512,
+      "minimum_bound": 0,
+      "quotient_bits": 101
+    }
+  },
+  "lean_source_sha256": "3950d791d8e11bc8643107e08b9418f0efdcb9e86ff4cc7a634b392f4fc24b83",
+  "observed": {
+    "blake": {
+      "final": {
+        "observed_bits": 57,
+        "observed_max": 98008413920751539,
+        "observed_min": 6098746708360875,
+        "samples": 512
+      },
+      "forward": {
+        "observed_bits": 121,
+        "observed_max": 2323653687038722251511263921841358242,
+        "observed_min": 2286998727306268549768704263649853672,
+        "samples": 512
+      },
+      "hint": {
+        "observed_bits": 121,
+        "observed_max": 2645705973933270548571518008439505197,
+        "observed_min": 1964740910278087343991904288058000417,
+        "samples": 512
+      },
+      "interior": {
+        "observed_bits": 114,
+        "observed_max": 16724747229275238938213758883186892,
+        "observed_min": 103123243694858326153397994828125,
+        "samples": 512
+      }
+    },
+    "shake": {
+      "final": {
+        "observed_bits": 57,
+        "observed_max": 99074886170846939,
+        "observed_min": 7034570072315500,
+        "samples": 512
+      },
+      "forward": {
+        "observed_bits": 122,
+        "observed_max": 4604061195930442372740627803090041055,
+        "observed_min": 5764248818574796970910372614854415,
+        "samples": 512
+      },
+      "hint": {
+        "observed_bits": 122,
+        "observed_max": 2973747227391249618769789554800114890,
+        "observed_min": 1636328601354189666834170710875545800,
+        "samples": 512
+      },
+      "interior": {
+        "observed_bits": 114,
+        "observed_max": 16762445471438153067419393217056864,
+        "observed_min": 105782921781357862056547716062500,
+        "samples": 512
+      }
+    }
+  },
+  "perseverance": "5343a76c2c725b664b13525823ddb5e19190141b",
+  "schedules": {
+    "generic_forward": [
+      {
+        "bits": 28,
+        "exclusive": 151031810,
+        "h": 1,
+        "interval_max": 151031809,
+        "reset": false
+      },
+      {
+        "bits": 42,
+        "exclusive": 1856180944900,
+        "h": 2,
+        "interval_max": 1856048099330,
+        "reset": false
+      },
+      {
+        "bits": 56,
+        "exclusive": 22812463812821000,
+        "h": 4,
+        "interval_max": 22810681177030660,
+        "reset": false
+      },
+      {
+        "bits": 70,
+        "exclusive": 280365180259570090000,
+        "h": 8,
+        "interval_max": 280342789724308979720,
+        "reset": false
+      },
+      {
+        "bits": 84,
+        "exclusive": 3445688065390116406100000,
+        "h": 16,
+        "interval_max": 3445408395126181503565840,
+        "reset": false
+      },
+      {
+        "bits": 98,
+        "exclusive": 42347506323644530630969000000,
+        "h": 32,
+        "interval_max": 42344063826634903387979317280,
+        "reset": false
+      },
+      {
+        "bits": 112,
+        "exclusive": 520450852717591281454609010000000,
+        "h": 64,
+        "interval_max": 520408508405514455560267874697280,
+        "reset": false
+      },
+      {
+        "bits": 126,
+        "exclusive": 6396340979899196849077144732900000000,
+        "h": 128,
+        "interval_max": 6395820530787343773952468083255017600,
+        "reset": false
+      },
+      {
+        "bits": 28,
+        "exclusive": 151031810,
+        "h": 256,
+        "interval_max": 151031809,
+        "reset": true
+      }
+    ],
+    "inverse": [
+      {
+        "bits": 43,
+        "exclusive": 3711757787138,
+        "h": 256,
+        "interval_max": 3707227901953,
+        "reset": false
+      },
+      {
+        "bits": 58,
+        "exclusive": 91227582892277764,
+        "h": 128,
+        "interval_max": 81880384027066370,
+        "reset": false
+      },
+      {
+        "bits": 73,
+        "exclusive": 2242191532326402883592,
+        "h": 64,
+        "interval_max": 1677681565903714762756,
+        "reset": false
+      },
+      {
+        "bits": 88,
+        "exclusive": 55108583481518330072924176,
+        "h": 32,
+        "interval_max": 32589169240879829600501768,
+        "reset": false
+      },
+      {
+        "bits": 103,
+        "exclusive": 1354458764808757516532330397728,
+        "h": 16,
+        "interval_max": 737021181652272979315464142864,
+        "reset": false
+      },
+      {
+        "bits": 118,
+        "exclusive": 33289887521469642241331616515358784,
+        "h": 8,
+        "interval_max": 17732414703016652597420406189588512,
+        "reset": false
+      },
+      {
+        "bits": 29,
+        "exclusive": 302039042,
+        "h": 4,
+        "interval_max": 297590785,
+        "reset": true
+      },
+      {
+        "bits": 44,
+        "exclusive": 7423515574276,
+        "h": 2,
+        "interval_max": 5682811207682,
+        "reset": false
+      },
+      {
+        "bits": 59,
+        "exclusive": 182455165784555528,
+        "h": 1,
+        "interval_max": 106354114451804164,
+        "reset": false
+      }
+    ]
+  },
+  "traces_sha256": {
+    "integrated": "52e51533765208d82264842feb92224b83d5d4f380c9f061677a6984f90b5f90",
+    "ntt": "0c102726692714f9eafec6c76e23ba3f9707465161f0d09a77f3ff5f6526d6a3",
+    "stock": "2454b51b43f360b58f754ad3d3e2051a1a12446b0724f1a01fe147d572914330"
+  },
+  "verified_divmods": 15360
+}

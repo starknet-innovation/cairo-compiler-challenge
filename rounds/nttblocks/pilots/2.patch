@@ -1,0 +1,97 @@
+diff --git a/crates/cairo-lang-lowering/src/optimizations/unroll.rs b/crates/cairo-lang-lowering/src/optimizations/unroll.rs
+index 0ef5d575d..0defe282d 100644
+--- a/crates/cairo-lang-lowering/src/optimizations/unroll.rs
++++ b/crates/cairo-lang-lowering/src/optimizations/unroll.rs
+@@ -194,7 +194,11 @@ pub(super) fn pair<'db>(
+     // Splitting duplicates just the terminal call. Preserve the stricter
+     // whole-body duplication limit for storage loops.
+     if !storage || lowered.blocks.len() <= 20 {
+-        rewrite_tail(db, f, lowered, storage);
++        let cursor = append_cursor(db, lowered);
++        rewrite_tail(db, f, lowered, storage || cursor);
++        if cursor && lowered.blocks.len() <= 10 {
++            rewrite_tail(db, f, lowered, true);
++        }
+     }
+ }
+ 
+@@ -319,3 +323,33 @@ fn split_tail<'db>(db: &'db dyn Database, lowered: &mut Lowered<'db>, site: Bloc
+     dest.statements.extend(body.statements);
+     dest.end = body.end;
+ }
++
++/// A cursor zipper or block copy. This controls code growth and never
++/// substitutes for checking the exact tail edge and parameter types.
++fn append_cursor<'db>(db: &'db dyn Database, lowered: &Lowered<'db>) -> bool {
++    if lowered.blocks.len() > 10 || lowered.parameters.len() > 8 {return false;}
++    let Ok(root) = lowered.blocks.root_block() else {return false};
++    let BlockEnd::Match{ info: MatchInfo::Extern(meter) }=&root.end else {return false};
++    let [yes,_] = meter.arms.as_slice() else {return false};
++    let first = &lowered.blocks[yes.block_id];
++    let [Statement::StructDestructure(cursor)] = first.statements.as_slice() else {return false};
++    let BlockEnd::Match {info: MatchInfo::Extern(read)}=&first.end else {return false};
++    if !lowered.parameters.contains(&cursor.input.var_id)
++        || cursor.outputs.len()!=1 || !read.inputs.iter().any(|v|v.var_id==cursor.outputs[0]) {
++        return false;
++    }
++    let array=ModuleHelper::core(db).submodule("array");
++    let Some((op,_))=read.function.get_extern(db) else {return false};
++    if op!=array.extern_function_id("array_snapshot_pop_front") &&
++        op!=array.extern_function_id("array_snapshot_multi_pop_front") {return false;}
++    let reads = ["array_snapshot_pop_front", "array_snapshot_multi_pop_front"]
++        .map(|name| array.extern_function_id(name));
++    if lowered.blocks.iter().any(|(id, b)| id != BlockId::root() && matches!(&b.end,
++        BlockEnd::Match{ info } if !matches!(info, MatchInfo::Extern(m)
++            if m.function.get_extern(db).is_some_and(|(id,_)| reads.contains(&id))))) {
++        return false;
++    }
++    let append=array.extern_function_id("array_append");
++    lowered.blocks.iter().any(|(_,b)| b.statements.iter().any(|stmt|
++        matches!(stmt,Statement::Call(call) if call.function.get_extern(db).is_some_and(|(id,_)|id==append))))
++}
+diff --git a/crates/cairo-lang-lowering/src/specialization.rs b/crates/cairo-lang-lowering/src/specialization.rs
+index 2628b8aed..d201c0e54 100644
+--- a/crates/cairo-lang-lowering/src/specialization.rs
++++ b/crates/cairo-lang-lowering/src/specialization.rs
+@@ -388,19 +388,34 @@ pub fn priv_should_specialize<'db>(
+             return Ok(false);
+         }
+     }
++    // An empty initial accumulator is transient. Pairing can make a
++    // single first trip look smaller than the paired base, even though
++    // the specialized entry then calls the original loop unchanged.
++    let generated_loop = matches!(
++            base.long(db),
++            ids::ConcreteFunctionWithBodyLongId::Generated(ids::GeneratedFunction {
++                key: ids::GeneratedFunctionKey::Loop(_),
++                ..
++            })
++        );
++    if generated_loop
++        && specialized.long(db).args.iter().all(|arg| match arg {
++            SpecializationArg::NotSpecialized => true,
++            SpecializationArg::Array(_, values) => values.is_empty(),
++            _ => false,
++        })
++        && db.lowered_body(function_id, LoweringStage::Final)?.blocks.iter().any(|(_, b)|
++            b.statements.iter().any(|s| matches!(s, Statement::Call(c) if c.function.body(db) == Ok(Some(base)))))
++    {
++        return Ok(false);
++    }
+     // A split tail can make the first constant iteration look relatively
+     // cheap while still retaining the entire dynamic loop. Do not add a
+     // large entry-only copy with multiple direct transfers back to it.
+     // Both bodies remain live in this case. Use the smaller inlining
+     // budget for a copy that cannot replace its original.
+     if candidate >= (crate::inline::DEFAULT_INLINE_SMALL_FUNCTIONS_THRESHOLD / 2) as isize
+-        && matches!(
+-            base.long(db),
+-            ids::ConcreteFunctionWithBodyLongId::Generated(ids::GeneratedFunction {
+-                key: ids::GeneratedFunctionKey::Loop(_),
+-                ..
+-            })
+-        )
++        && generated_loop
+     {
+         let body = db.lowered_body(function_id, LoweringStage::Final)?;
+         let mut exits = 0;

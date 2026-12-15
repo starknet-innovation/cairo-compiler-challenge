@@ -1,0 +1,154 @@
+diff --git a/crates/cairo-lang-compiler/src/test.rs b/crates/cairo-lang-compiler/src/test.rs
+index 6a5a94441..ecc027345 100644
+--- a/crates/cairo-lang-compiler/src/test.rs
++++ b/crates/cairo-lang-compiler/src/test.rs
+@@ -1749,11 +1749,16 @@ fn specialize_only_loop_invariant_divisors() {
+ 
+ #[test]
+ fn bypass_only_an_unobserved_owned_copy() {
+-    let db = RootDatabase::builder().detect_corelib().build().unwrap();
+-    let compile = |src: &str| {
+-        let id = setup_test_crate(&db, src);
++    use cairo_lang_lowering::optimizations::config::{LoopMetering, Optimizations};
++    let opts = Optimizations::enabled_with_default_movable_functions(Default::default());
++    let make_db = |options| {
++        RootDatabase::builder().detect_corelib().with_optimizations(options).build().unwrap()
++    };
++    let db = make_db(opts.clone().with_unmetered_identity_copy_elision(true));
++    let compile = |db: &RootDatabase, src: &str| {
++        let id = setup_test_crate(db, src);
+         let config = CompilerConfig { replace_ids: true, ..Default::default() };
+-        crate::compile_prepared_db_program(&db, vec![id], config).unwrap().to_string()
++        crate::compile_prepared_db_program(db, vec![id], config).unwrap().to_string()
+     };
+     let src = indoc! {"
+         pub fn first(mut input: Span<felt252>) -> Array<felt252> {
+@@ -1769,7 +1774,16 @@ fn bypass_only_an_unobserved_owned_copy() {
+         }
+     "};
+     let copy = "first::{loop#0}";
+-    let pass = compile(src);
++    for policy in [
++        opts.clone(),
++        opts.clone().with_loop_metering(LoopMetering::Pair),
++        opts.clone().with_loop_metering(LoopMetering::Quad),
++        opts.with_unmetered_identity_copy_elision(true).with_unmetered_identity_copy_elision(false),
++    ] {
++        let keep = compile(&make_db(policy), src);
++        assert!(keep.contains(copy), "{keep}");
++    }
++    let pass = compile(&db, src);
+     assert!(!pass.contains(copy), "{pass}");
+     for other in [
+         src.replace("array![]", "array![9]"),
+@@ -1777,7 +1791,7 @@ fn bypass_only_an_unobserved_owned_copy() {
+         src.replace("cur = array![x + 1]", "cur.append(x + 1)"),
+         src.replace("cur.append(*v);", "assert(*v != 1, 'changed'); cur.append(*v);"),
+     ] {
+-        let keep = compile(&other);
++        let keep = compile(&db, &other);
+         assert!(keep.contains(copy), "{other}\n{keep}");
+     }
+ }
+diff --git a/crates/cairo-lang-lowering/src/lower/specialized_test.rs b/crates/cairo-lang-lowering/src/lower/specialized_test.rs
+index 24c4fe3f8..c5499585b 100644
+--- a/crates/cairo-lang-lowering/src/lower/specialized_test.rs
++++ b/crates/cairo-lang-lowering/src/lower/specialized_test.rs
+@@ -36,6 +36,7 @@ fn test_specialized_function(
+             skip_const_folding: false,
+             skip_parameter_ranges: false,
+             loop_metering: Default::default(),
++            unmetered_identity_copy_elision: false,
+         },
+     )));
+     let (test_function, semantic_diagnostics) = setup_test_function(db, inputs).split();
+diff --git a/crates/cairo-lang-lowering/src/optimizations/config.rs b/crates/cairo-lang-lowering/src/optimizations/config.rs
+index 1aedf263b..3d5023c25 100644
+--- a/crates/cairo-lang-lowering/src/optimizations/config.rs
++++ b/crates/cairo-lang-lowering/src/optimizations/config.rs
+@@ -30,6 +30,8 @@ pub enum LoopMetering {
+ #[derive(Default, Debug, Eq, PartialEq, Clone)]
+ pub struct OptimizationConfig {
+     pub(crate) loop_metering: LoopMetering,
++    /// Allow eliminating all automatic withdrawals of a proved identity copy.
++    pub(crate) unmetered_identity_copy_elision: bool,
+     /// A list of functions that can be moved during the reorder_statements optimization.
+     pub(crate) moveable_functions: Vec<String>,
+     /// Determines whether inlining is disabled.
+@@ -57,6 +59,22 @@ impl Optimizations {
+         self
+     }
+ 
++    /// Permit removing a non-escaping identity copy together with its gas withdrawals.
++    ///
++    /// Requires sufficient gas and programs that do not depend on the remaining gas.
++    /// This may change out-of-gas behavior, observable gas and class hashes.
++    /// Bounded loop metering alone does not authorize this transformation.
++    pub fn with_unmetered_identity_copy_elision(mut self, allow: bool) -> Self {
++        if let Self::Enabled(config) = &mut self {
++            config.unmetered_identity_copy_elision = allow;
++        }
++        self
++    }
++
++    pub(crate) fn unmetered_identity_copy_elision(&self) -> bool {
++        matches!(self, Self::Enabled(c) if c.unmetered_identity_copy_elision)
++    }
++
+     /// Disable only unsigned runtime parameter specialization. Constant
+     /// specialization, inlining and the local arithmetic passes are unchanged.
+     pub fn without_parameter_ranges(mut self) -> Self {
+@@ -79,6 +97,7 @@ impl Optimizations {
+             skip_const_folding: false,
+             skip_parameter_ranges: false,
+             loop_metering: LoopMetering::Single,
++            unmetered_identity_copy_elision: false,
+         })
+     }
+ 
+@@ -91,6 +110,7 @@ impl Optimizations {
+             skip_const_folding: false,
+             skip_parameter_ranges: false,
+             loop_metering: LoopMetering::Single,
++            unmetered_identity_copy_elision: false,
+         })
+     }
+ 
+diff --git a/crates/cairo-lang-lowering/src/optimizations/const_folding/span_copy.rs b/crates/cairo-lang-lowering/src/optimizations/const_folding/span_copy.rs
+index 4f85c604a..c01d1339e 100644
+--- a/crates/cairo-lang-lowering/src/optimizations/const_folding/span_copy.rs
++++ b/crates/cairo-lang-lowering/src/optimizations/const_folding/span_copy.rs
+@@ -242,7 +242,9 @@ pub(crate) fn fold<'db>(
+     caller: ConcreteFunctionWithBodyId<'db>,
+     body: &mut Lowered<'db>,
+ ) {
+-    if !matches!(db.optimizations().inlining_strategy(), InliningStrategy::Default) {
++    if !db.optimizations().unmetered_identity_copy_elision()
++        || !matches!(db.optimizations().inlining_strategy(), InliningStrategy::Default)
++    {
+         return;
+     }
+     let Some(Plan { entry, ok, call, callee }) =
+@@ -273,7 +275,9 @@ pub(crate) fn moved_weight<'db>(
+     db: &'db dyn Database,
+     caller: ConcreteFunctionWithBodyId<'db>,
+ ) -> Option<isize> {
+-    if !matches!(db.optimizations().inlining_strategy(), InliningStrategy::Default) {
++    if !db.optimizations().unmetered_identity_copy_elision()
++        || !matches!(db.optimizations().inlining_strategy(), InliningStrategy::Default)
++    {
+         return None;
+     }
+     let body = db.lowered_body(caller, LoweringStage::PostBaseline).ok()?;
+diff --git a/crates/cairo-lang-lowering/src/optimizations/trim_unused_params_test.rs b/crates/cairo-lang-lowering/src/optimizations/trim_unused_params_test.rs
+index e869a5367..845b059ec 100644
+--- a/crates/cairo-lang-lowering/src/optimizations/trim_unused_params_test.rs
++++ b/crates/cairo-lang-lowering/src/optimizations/trim_unused_params_test.rs
+@@ -44,6 +44,7 @@ fn test_trim_unused_params(
+             skip_const_folding: false,
+             skip_parameter_ranges: false,
+             loop_metering: Default::default(),
++            unmetered_identity_copy_elision: false,
+         }),
+         Some(|db, function_id| {
+             Ok(match function_id.long(db) {

@@ -1,0 +1,40 @@
+diff --git a/crates/cairo-lang-lowering/src/optimizations/unroll.rs b/crates/cairo-lang-lowering/src/optimizations/unroll.rs
+index 0ef5d575d..f7bf5eee4 100644
+--- a/crates/cairo-lang-lowering/src/optimizations/unroll.rs
++++ b/crates/cairo-lang-lowering/src/optimizations/unroll.rs
+@@ -194,7 +194,7 @@ pub(super) fn pair<'db>(
+     // Splitting duplicates just the terminal call. Preserve the stricter
+     // whole-body duplication limit for storage loops.
+     if !storage || lowered.blocks.len() <= 20 {
+-        rewrite_tail(db, f, lowered, storage);
++        rewrite_tail(db, f, lowered, storage || append_cursor(db, lowered));
+     }
+ }
+ 
+@@ -319,3 +319,26 @@ fn split_tail<'db>(db: &'db dyn Database, lowered: &mut Lowered<'db>, site: Bloc
+     dest.statements.extend(body.statements);
+     dest.end = body.end;
+ }
++
++/// A cursor zipper or block copy. This controls code growth and never
++/// substitutes for checking the exact tail edge and parameter types.
++fn append_cursor<'db>(db: &'db dyn Database, lowered: &Lowered<'db>) -> bool {
++    if lowered.blocks.len() > 10 || lowered.parameters.len() > 8 {return false;}
++    let Ok(root) = lowered.blocks.root_block() else {return false};
++    let BlockEnd::Match{ info: MatchInfo::Extern(meter) }=&root.end else {return false};
++    let [yes,_] = meter.arms.as_slice() else {return false};
++    let first = &lowered.blocks[yes.block_id];
++    let [Statement::StructDestructure(cursor)] = first.statements.as_slice() else {return false};
++    let BlockEnd::Match {info: MatchInfo::Extern(read)}=&first.end else {return false};
++    if !lowered.parameters.contains(&cursor.input.var_id)
++        || cursor.outputs.len()!=1 || !read.inputs.iter().any(|v|v.var_id==cursor.outputs[0]) {
++        return false;
++    }
++    let array=ModuleHelper::core(db).submodule("array");
++    let Some((op,_))=read.function.get_extern(db) else {return false};
++    if op!=array.extern_function_id("array_snapshot_pop_front") &&
++        op!=array.extern_function_id("array_snapshot_multi_pop_front") {return false;}
++    let append=array.extern_function_id("array_append");
++    lowered.blocks.iter().any(|(_,b)| b.statements.iter().any(|stmt|
++        matches!(stmt,Statement::Call(call) if call.function.get_extern(db).is_some_and(|(id,_)|id==append))))
++}
