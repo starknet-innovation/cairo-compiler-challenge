@@ -1,0 +1,199 @@
+{
+  "accepted": 13,
+  "rejected": 22,
+  "source": "fd0237e83b83df6bd1c553e569672e50c87cc66a86cff006fb3dc7baf9b94ebd",
+  "tests": {
+    "sdk_shrincs_golf::hash::blake2s::chain_controls::invalid_0_header": {
+      "gas": 1800,
+      "holes": 1,
+      "steps": 19
+    },
+    "sdk_shrincs_golf::hash::blake2s::chain_controls::invalid_10_wots": {
+      "gas": 1800,
+      "holes": 1,
+      "steps": 19
+    },
+    "sdk_shrincs_golf::hash::blake2s::chain_controls::invalid_11_wots": {
+      "gas": 1800,
+      "holes": 1,
+      "steps": 19
+    },
+    "sdk_shrincs_golf::hash::blake2s::chain_controls::invalid_12_limit": {
+      "gas": 1800,
+      "holes": 1,
+      "steps": 19
+    },
+    "sdk_shrincs_golf::hash::blake2s::chain_controls::invalid_13_pairs": {
+      "gas": 1800,
+      "holes": 1,
+      "steps": 19
+    },
+    "sdk_shrincs_golf::hash::blake2s::chain_controls::invalid_14_pairs": {
+      "gas": 1800,
+      "holes": 1,
+      "steps": 19
+    },
+    "sdk_shrincs_golf::hash::blake2s::chain_controls::invalid_15_pairs": {
+      "gas": 1800,
+      "holes": 1,
+      "steps": 19
+    },
+    "sdk_shrincs_golf::hash::blake2s::chain_controls::invalid_16_length": {
+      "gas": 1800,
+      "holes": 1,
+      "steps": 19
+    },
+    "sdk_shrincs_golf::hash::blake2s::chain_controls::invalid_17_length": {
+      "gas": 1800,
+      "holes": 1,
+      "steps": 19
+    },
+    "sdk_shrincs_golf::hash::blake2s::chain_controls::invalid_18_row": {
+      "builtin.range_check_builtin": 26,
+      "gas": 42020,
+      "holes": 1,
+      "steps": 400
+    },
+    "sdk_shrincs_golf::hash::blake2s::chain_controls::invalid_19_row": {
+      "builtin.range_check_builtin": 26,
+      "gas": 48450,
+      "holes": 6,
+      "steps": 403
+    },
+    "sdk_shrincs_golf::hash::blake2s::chain_controls::invalid_1_header": {
+      "gas": 1800,
+      "holes": 1,
+      "steps": 19
+    },
+    "sdk_shrincs_golf::hash::blake2s::chain_controls::invalid_20_row": {
+      "builtin.range_check_builtin": 27,
+      "gas": 42690,
+      "holes": 1,
+      "steps": 406
+    },
+    "sdk_shrincs_golf::hash::blake2s::chain_controls::invalid_21_row": {
+      "builtin.range_check_builtin": 27,
+      "gas": 49120,
+      "holes": 6,
+      "steps": 409
+    },
+    "sdk_shrincs_golf::hash::blake2s::chain_controls::invalid_2_header": {
+      "gas": 1800,
+      "holes": 1,
+      "steps": 19
+    },
+    "sdk_shrincs_golf::hash::blake2s::chain_controls::invalid_3_range": {
+      "gas": 1800,
+      "holes": 1,
+      "steps": 19
+    },
+    "sdk_shrincs_golf::hash::blake2s::chain_controls::invalid_4_range": {
+      "gas": 1800,
+      "holes": 1,
+      "steps": 19
+    },
+    "sdk_shrincs_golf::hash::blake2s::chain_controls::invalid_5_guard": {
+      "gas": 1800,
+      "holes": 1,
+      "steps": 19
+    },
+    "sdk_shrincs_golf::hash::blake2s::chain_controls::invalid_6_guard": {
+      "gas": 1800,
+      "holes": 1,
+      "steps": 19
+    },
+    "sdk_shrincs_golf::hash::blake2s::chain_controls::invalid_7_guard": {
+      "gas": 1800,
+      "holes": 1,
+      "steps": 19
+    },
+    "sdk_shrincs_golf::hash::blake2s::chain_controls::invalid_8_guard": {
+      "gas": 1800,
+      "holes": 1,
+      "steps": 19
+    },
+    "sdk_shrincs_golf::hash::blake2s::chain_controls::invalid_9_wots": {
+      "gas": 1800,
+      "holes": 1,
+      "steps": 19
+    },
+    "sdk_shrincs_golf::hash::blake2s::chain_controls::valid_0": {
+      "builtin.range_check_builtin": 246,
+      "gas": 244196,
+      "holes": 29,
+      "steps": 1654
+    },
+    "sdk_shrincs_golf::hash::blake2s::chain_controls::valid_1": {
+      "builtin.range_check_builtin": 689,
+      "gas": 661062,
+      "holes": 29,
+      "steps": 4413
+    },
+    "sdk_shrincs_golf::hash::blake2s::chain_controls::valid_10": {
+      "builtin.range_check_builtin": 31,
+      "gas": 49470,
+      "holes": 1,
+      "steps": 474
+    },
+    "sdk_shrincs_golf::hash::blake2s::chain_controls::valid_11": {
+      "builtin.range_check_builtin": 46,
+      "gas": 70114,
+      "holes": 22,
+      "steps": 636
+    },
+    "sdk_shrincs_golf::hash::blake2s::chain_controls::valid_12": {
+      "builtin.range_check_builtin": 12,
+      "gas": 16224,
+      "holes": 16,
+      "steps": 121
+    },
+    "sdk_shrincs_golf::hash::blake2s::chain_controls::valid_2": {
+      "builtin.range_check_builtin": 771,
+      "gas": 831532,
+      "holes": 22,
+      "steps": 6061
+    },
+    "sdk_shrincs_golf::hash::blake2s::chain_controls::valid_3": {
+      "builtin.range_check_builtin": 620,
+      "gas": 673788,
+      "holes": 22,
+      "steps": 4945
+    },
+    "sdk_shrincs_golf::hash::blake2s::chain_controls::valid_4": {
+      "builtin.range_check_builtin": 2,
+      "gas": 8490,
+      "holes": 16,
+      "steps": 83
+    },
+    "sdk_shrincs_golf::hash::blake2s::chain_controls::valid_5": {
+      "builtin.range_check_builtin": 13,
+      "gas": 19174,
+      "holes": 29,
+      "steps": 149
+    },
+    "sdk_shrincs_golf::hash::blake2s::chain_controls::valid_6": {
+      "builtin.range_check_builtin": 2,
+      "gas": 8490,
+      "holes": 16,
+      "steps": 83
+    },
+    "sdk_shrincs_golf::hash::blake2s::chain_controls::valid_7": {
+      "builtin.range_check_builtin": 13,
+      "gas": 19174,
+      "holes": 29,
+      "steps": 149
+    },
+    "sdk_shrincs_golf::hash::blake2s::chain_controls::valid_8": {
+      "builtin.range_check_builtin": 28,
+      "gas": 45160,
+      "holes": 1,
+      "steps": 433
+    },
+    "sdk_shrincs_golf::hash::blake2s::chain_controls::valid_9": {
+      "builtin.range_check_builtin": 43,
+      "gas": 65804,
+      "holes": 22,
+      "steps": 595
+    }
+  }
+}
