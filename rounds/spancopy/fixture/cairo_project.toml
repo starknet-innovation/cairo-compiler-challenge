@@ -1,0 +1,4 @@
+[crate_roots]
+copy = "probe"
+[config.global]
+edition = "2024_07"
