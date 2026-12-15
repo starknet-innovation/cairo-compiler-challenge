@@ -1,0 +1,12 @@
+{
+  "empty_bad_high": "invalid instruction",
+  "high_depth": "invalid instruction",
+  "identity": "accepted",
+  "reserved": "invalid instruction",
+  "reverse": "invalid instruction",
+  "short_table": "invalid instruction",
+  "too_long": "invalid instruction",
+  "unused_row_high": "invalid instruction",
+  "wrong_count": "invalid instruction",
+  "wrong_kind": "invalid instruction"
+}

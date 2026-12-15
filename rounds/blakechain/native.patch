@@ -1,0 +1,169 @@
+diff --git a/source/src/fts.cairo b/native/src/fts.cairo
+index 8ba1906..536e9ba 100644
+--- a/source/src/fts.cairo
++++ b/native/src/fts.cairo
+@@ -2,7 +2,7 @@
+ use core::num::traits::DivRem;
+ use crate::codec::{ParsedSig, Position, sibling};
+ use crate::hash::{
+-    ChainStep, chain_frame, chain_node, chain_state, chain_value, circuit, extend_one, merkle_node,
++    chain_frame, chain_node, chain_state, chain_value, circuit, checked_chain, merkle_node,
+ };
+ 
+ const GUARD: u32 = 3;
+@@ -139,20 +139,8 @@ fn ordered(parity: u32, current: u256, other: u256) -> [u256; 2] {
+ fn extend_chain(
+     round: u32, word1: u64, index: u32, depth: u32, start: u32, end: u32, value: u256,
+ ) -> u256 {
+-    let mut node = chain_state(value);
+-    let mut step: ChainStep = start.into();
+-    let limit: ChainStep = end.into();
+     let frame = chain_frame(GUARD, round, word1, index, depth);
+-    // Only the guard's first step uses radix 143.
+-    if round == 14 && depth == 2 && step == 0 && limit != 0 {
+-        node = extend_one(frame, 0, node, true);
+-        step = 1;
+-    }
+-    while step != limit {
+-        node = extend_one(frame, step, node, false);
+-        step += 1;
+-    }
+-    chain_value(node)
++    chain_value(checked_chain(frame, start, end, chain_state(value), @array![]))
+ }
+ 
+ fn verify_round(
+diff --git a/source/src/hash/blake2s.cairo b/native/src/hash/blake2s.cairo
+index 55d1958..73e9f59 100644
+--- a/source/src/hash/blake2s.cairo
++++ b/native/src/hash/blake2s.cairo
+@@ -183,3 +183,23 @@ mod tests {
+         );
+     }
+ }
++
++// Experimental target boundary. Only checked SHRiNCS callers below construct descriptors.
++#[allow(extern_outside_corelib)]
++extern fn blake2s_chain(input: Box<[u32; 12]>, ends: @Array<[u32; 10]>) -> Box<[u32; 5]> nopanic;
++
++pub(crate) fn pair_words(left: ChainState, right: ChainState) -> [u32; 10] {
++    [left.a, left.b, left.c, left.d, left.high, right.a, right.b, right.c, right.d, right.high]
++}
++
++pub(crate) fn checked_chain(
++    frame: ChainFrame, start: u32, end: u32, node: ChainState, ends: @Array<[u32; 10]>,
++) -> ChainState {
++    let count = ends.len();
++    let descriptor = BoxTrait::new([
++        frame.header_low, frame.header_high, frame.address_low, frame.address_high, start, end,
++        count, node.a, node.b, node.c, node.d, node.high,
++    ]);
++    let [a, b, c, d, high] = blake2s_chain(descriptor, ends).unbox();
++    ChainState { a, b, c, d, high }
++}
+diff --git a/source/src/hash.cairo b/native/src/hash.cairo
+index d134e8c..8466b3a 100644
+--- a/source/src/hash.cairo
++++ b/native/src/hash.cairo
+@@ -11,17 +11,10 @@ mod sha256;
+ use blake2s as oracle;
+ use oracle::digest_frame;
+ 
+-pub use oracle::{ChainState, chain_frame, chain_state, chain_value, extend_one, extend_three};
++pub use oracle::{ChainState, chain_frame, chain_state, chain_value, checked_chain, pair_words};
+ #[cfg(not(feature: "blake2s"))]
+ use sha256 as oracle;
+ 
+-// Chain bounds are checked by the decoder. FTS and WOTS use counters bounded
+-// by their public chain lengths, so the BLAKE2s counter fits in the field.
+-#[cfg(feature: "blake2s")]
+-pub(crate) type ChainStep = felt252;
+-#[cfg(not(feature: "blake2s"))]
+-pub(crate) type ChainStep = u32;
+-
+ pub const WORD_BASE: u128 = 0x10000000000000000;
+ 
+ const CHAIN_LOW: u128 = 0x2000000000000000000000000000000;
+diff --git a/source/src/hypertree.cairo b/native/src/hypertree.cairo
+index 03480e4..071f1f4 100644
+--- a/source/src/hypertree.cairo
++++ b/native/src/hypertree.cairo
+@@ -2,7 +2,7 @@
+ 
+ use crate::codec::{ParsedSig, Position, auth0, layer_slot, leaf_idx, path_len, shallow, sibling};
+ use crate::hash::{
+-    ChainState, ChainStep, chain_frame, chain_state, chain_value, circuit, extend_one, extend_three,
++    ChainState, chain_frame, chain_state, chain_value, circuit, checked_chain, pair_words,
+     merkle_node, wots,
+ };
+ use crate::wots::decode_wots;
+@@ -30,44 +30,23 @@ struct Layer {
+ }
+ 
+ fn ordinary_chain(layer: Layer, chain: u32, digit: u32, node: u256) -> ChainState {
+-    let mut step: ChainStep = (layer.max_step - digit).into();
+-    let limit: ChainStep = layer.max_step.into();
+     let frame = chain_frame(0, layer.number, layer.tree, layer.leaf, chain);
+-    let mut state = chain_state(node);
+-    while step != limit {
+-        state = extend_one(frame, step, state, false);
+-        step += 1;
+-    }
+-    state
++    checked_chain(frame, layer.max_step - digit, layer.max_step, chain_state(node), @array![])
+ }
+ 
+ fn absorbing_chain(
+-    layer: Layer, chain: u32, digit: u32, ends: Span<(ChainState, ChainState)>, node: u256,
++    layer: Layer, chain: u32, digit: u32, ends: @Array<[u32; 10]>, node: u256,
+ ) -> u256 {
+     if digit == 0 {
+         return node;
+     }
+-    let mut step: ChainStep = (layer.max_step - digit).into();
+-    let limit: ChainStep = layer.max_step.into();
+-    let mut pair = (3 * (chain - layer.ordinary) + digit - 1) % layer.pairs;
+-    let mut state = chain_state(node);
+     let frame = chain_frame(0, layer.number, layer.tree, layer.leaf, chain);
+-    while step != limit {
+-        let (left, right) = *ends.at(pair);
+-        state = extend_three(frame, step, state, left, right);
+-        pair = if pair == 0 {
+-            layer.pairs - 1
+-        } else {
+-            pair - 1
+-        };
+-        step += 1;
+-    }
+-    chain_value(state)
++    chain_value(checked_chain(frame, layer.max_step - digit, layer.max_step, chain_state(node), ends))
+ }
+ 
+ fn folded_leaf(layer: Layer, mut columns: Span<u32>, sig: @ParsedSig) -> u256 {
+     let mut starts = sig.chains.span().slice(layer.chain_offset, layer.ordinary + 3);
+-    let mut ends: Array<(ChainState, ChainState)> = array![];
++    let mut ends: Array<[u32; 10]> = array![];
+     let ordinary_pairs = layer.ordinary / 2;
+     let mut pair = 0;
+     while pair != ordinary_pairs {
+@@ -77,17 +56,17 @@ fn folded_leaf(layer: Layer, mut columns: Span<u32>, sig: @ParsedSig) -> u256 {
+         let right = ordinary_chain(
+             layer, 2 * pair + 1, *columns.pop_front().unwrap(), *starts.pop_front().unwrap(),
+         );
+-        ends.append((left, right));
++        ends.append(pair_words(left, right));
+         pair += 1;
+     }
+     if layer.ordinary % 2 != 0 {
+         let last = ordinary_chain(
+             layer, layer.ordinary - 1, *columns.pop_front().unwrap(), *starts.pop_front().unwrap(),
+         );
+-        ends.append((last, chain_state(0)));
++        ends.append(pair_words(last, chain_state(0)));
+     }
+     let mut absorbing = array![];
+-    let ends = ends.span();
++    let ends = @ends;
+     let mut chain = layer.ordinary;
+     while chain != layer.ordinary + 3 {
+         absorbing

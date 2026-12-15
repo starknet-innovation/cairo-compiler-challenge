@@ -1,0 +1,1108 @@
+--- a/contracts/shrincs_golf/src/codec.cairo
++++ b/contracts/shrincs_golf/src/codec.cairo
+@@ -4,95 +4,158 @@
+ use core::num::traits::{DivRem, WideMul};
+ 
+ const WIRE_FELTS: usize = 89;
+-const WIRE_BITS: u32 = 22064;
+-const OFF_STREAM: u32 = 15960;
+-const OFF_CARRY: u32 = 20080;
+-const OFF_TOP: u32 = 20496;
+-const OFF_SALT: u32 = 20576;
+-const OFF_MID: u32 = 20664;
+-const OFF_SMALL: u32 = 20792;
+ const STREAM_BITS: u32 = 4120;
+-const N_CHAIN_LIKE: u32 = 133;
+ const N_MERKLE: u32 = 36;
+-const SMALL_RADIX_COUNT: u32 = 185;
+-const WORD_RADIX: u128 = 0x10000000000000000;
+ const MERKLE_UNIT: u128 = 0x1000000000000000000000000000000;
+ const MERKLE_RADIX: u256 = 135 * 0x1000000000000000000000000000000;
+ 
+-const SMALL_RADICES: [u128; 17] = [
+-    1, 1, 1, 1, 11, 10, 10, 12, 114, 2624, 194, 167, 194, 164, 32, 512, 143,
+-];
+-const POWERS_OF_TWO: [u128; 128] = [
+-    0x1, 0x2, 0x4, 0x8, 0x10, 0x20, 0x40, 0x80, 0x100, 0x200, 0x400, 0x800, 0x1000, 0x2000, 0x4000,
+-    0x8000, 0x10000, 0x20000, 0x40000, 0x80000, 0x100000, 0x200000, 0x400000, 0x800000, 0x1000000,
+-    0x2000000, 0x4000000, 0x8000000, 0x10000000, 0x20000000, 0x40000000, 0x80000000, 0x100000000,
+-    0x200000000, 0x400000000, 0x800000000, 0x1000000000, 0x2000000000, 0x4000000000, 0x8000000000,
+-    0x10000000000, 0x20000000000, 0x40000000000, 0x80000000000, 0x100000000000, 0x200000000000,
+-    0x400000000000, 0x800000000000, 0x1000000000000, 0x2000000000000, 0x4000000000000,
+-    0x8000000000000, 0x10000000000000, 0x20000000000000, 0x40000000000000, 0x80000000000000,
+-    0x100000000000000, 0x200000000000000, 0x400000000000000, 0x800000000000000, 0x1000000000000000,
+-    0x2000000000000000, 0x4000000000000000, 0x8000000000000000, 0x10000000000000000,
+-    0x20000000000000000, 0x40000000000000000, 0x80000000000000000, 0x100000000000000000,
+-    0x200000000000000000, 0x400000000000000000, 0x800000000000000000, 0x1000000000000000000,
+-    0x2000000000000000000, 0x4000000000000000000, 0x8000000000000000000, 0x10000000000000000000,
+-    0x20000000000000000000, 0x40000000000000000000, 0x80000000000000000000, 0x100000000000000000000,
+-    0x200000000000000000000, 0x400000000000000000000, 0x800000000000000000000,
+-    0x1000000000000000000000, 0x2000000000000000000000, 0x4000000000000000000000,
+-    0x8000000000000000000000, 0x10000000000000000000000, 0x20000000000000000000000,
+-    0x40000000000000000000000, 0x80000000000000000000000, 0x100000000000000000000000,
+-    0x200000000000000000000000, 0x400000000000000000000000, 0x800000000000000000000000,
+-    0x1000000000000000000000000, 0x2000000000000000000000000, 0x4000000000000000000000000,
+-    0x8000000000000000000000000, 0x10000000000000000000000000, 0x20000000000000000000000000,
+-    0x40000000000000000000000000, 0x80000000000000000000000000, 0x100000000000000000000000000,
+-    0x200000000000000000000000000, 0x400000000000000000000000000, 0x800000000000000000000000000,
+-    0x1000000000000000000000000000, 0x2000000000000000000000000000, 0x4000000000000000000000000000,
+-    0x8000000000000000000000000000, 0x10000000000000000000000000000,
+-    0x20000000000000000000000000000, 0x40000000000000000000000000000,
+-    0x80000000000000000000000000000, 0x100000000000000000000000000000,
+-    0x200000000000000000000000000000, 0x400000000000000000000000000000,
+-    0x800000000000000000000000000000, 0x1000000000000000000000000000000,
+-    0x2000000000000000000000000000000, 0x4000000000000000000000000000000,
+-    0x8000000000000000000000000000000, 0x10000000000000000000000000000000,
+-    0x20000000000000000000000000000000, 0x40000000000000000000000000000000,
+-    0x80000000000000000000000000000000,
+-];
+-
+-// A chain's 120 low bits start at bit 120*i. Every 31 chains advance 15
+-// wire groups, or 30 lanes. Each row gives the starting lane, its shift
+-// divisor and mask, then the next lane's mask and multiplier. The masks
+-// retain exactly the portions of the 120-bit window in those two lanes.
+-const CHAIN_READ: [(u32, NonZero<u128>, u128, u128, u128); 31] = [
+-    (0, 0x1, 0xffffffffffffffffffffffffffffff, 0x0, 0x0),
+-    (1, 0x1, 0xffffffffffffffffffffffffffffff, 0x0, 0x0),
+-    (1, 0x1000000000000000000000000000000, 0xff, 0xffffffffffffffffffffffffffff, 0x100),
+-    (2, 0x10000000000000000000000000000, 0xff, 0xffffffffffffffffffffffffffff, 0x100),
+-    (3, 0x10000000000000000000000000000, 0xffff, 0xffffffffffffffffffffffffff, 0x10000),
+-    (4, 0x100000000000000000000000000, 0xffff, 0xffffffffffffffffffffffffff, 0x10000),
+-    (5, 0x100000000000000000000000000, 0xffffff, 0xffffffffffffffffffffffff, 0x1000000),
+-    (6, 0x1000000000000000000000000, 0xffffff, 0xffffffffffffffffffffffff, 0x1000000),
+-    (7, 0x1000000000000000000000000, 0xffffffff, 0xffffffffffffffffffffff, 0x100000000),
+-    (8, 0x10000000000000000000000, 0xffffffff, 0xffffffffffffffffffffff, 0x100000000),
+-    (9, 0x10000000000000000000000, 0xffffffffff, 0xffffffffffffffffffff, 0x10000000000),
+-    (10, 0x100000000000000000000, 0xffffffffff, 0xffffffffffffffffffff, 0x10000000000),
+-    (11, 0x100000000000000000000, 0xffffffffffff, 0xffffffffffffffffff, 0x1000000000000),
+-    (12, 0x1000000000000000000, 0xffffffffffff, 0xffffffffffffffffff, 0x1000000000000),
+-    (13, 0x1000000000000000000, 0xffffffffffffff, 0xffffffffffffffff, 0x100000000000000),
+-    (14, 0x10000000000000000, 0xffffffffffffff, 0xffffffffffffffff, 0x100000000000000),
+-    (15, 0x10000000000000000, 0xffffffffffffffff, 0xffffffffffffff, 0x10000000000000000),
+-    (16, 0x100000000000000, 0xffffffffffffffff, 0xffffffffffffff, 0x10000000000000000),
+-    (17, 0x100000000000000, 0xffffffffffffffffff, 0xffffffffffff, 0x1000000000000000000),
+-    (18, 0x1000000000000, 0xffffffffffffffffff, 0xffffffffffff, 0x1000000000000000000),
+-    (19, 0x1000000000000, 0xffffffffffffffffffff, 0xffffffffff, 0x100000000000000000000),
+-    (20, 0x10000000000, 0xffffffffffffffffffff, 0xffffffffff, 0x100000000000000000000),
+-    (21, 0x10000000000, 0xffffffffffffffffffffff, 0xffffffff, 0x10000000000000000000000),
+-    (22, 0x100000000, 0xffffffffffffffffffffff, 0xffffffff, 0x10000000000000000000000),
+-    (23, 0x100000000, 0xffffffffffffffffffffffff, 0xffffff, 0x1000000000000000000000000),
+-    (24, 0x1000000, 0xffffffffffffffffffffffff, 0xffffff, 0x1000000000000000000000000),
+-    (25, 0x1000000, 0xffffffffffffffffffffffffff, 0xffff, 0x100000000000000000000000000),
+-    (26, 0x10000, 0xffffffffffffffffffffffffff, 0xffff, 0x100000000000000000000000000),
+-    (27, 0x10000, 0xffffffffffffffffffffffffffff, 0xff, 0x10000000000000000000000000000),
+-    (28, 0x100, 0xffffffffffffffffffffffffffff, 0xff, 0x10000000000000000000000000000),
+-    (29, 0x100, 0xffffffffffffffffffffffffffffff, 0x0, 0x0),
++// Precomputed two-lane projections for each of the four possible path shapes.
++// (lane, divisor, first_mask, second_mask, first_scale, second_scale, matched_mask)
++const PROJECTIONS: [(u32, NonZero<u128>, u128, u128, felt252, felt252, u128); 144] = [
++    (128, 0x10000000000000000000000, 0xffffffff, 0x1fffffffffffffffffffff, 0x8, 0x800000000, 0x7),
++    (129, 0x2000000000000000000000, 0x7ffffffffff, 0xfffffffffffffffff, 0x200, 0x10000000000000, 0x1ff),
++    (130, 0x100000000000000000, 0xfffffffffffff, 0x7ffffffffffffff, 0x200, 0x2000000000000000, 0x1ff),
++    (131, 0x800000000000000, 0x1fffffffffffffffff, 0x1fffffffffff, 0x40, 0x8000000000000000000, 0x3f),
++    (132, 0x200000000000, 0x7ffffffffffffffffff, 0x1fffffffffff, 0x1, 0x8000000000000000000, 0x0),
++    (133, 0x200000000000, 0x7ffffffffffffffffffff, 0xffffffff, 0x20, 0x10000000000000000000000, 0x1f),
++    (134, 0x100000000, 0xffffffffffffffffffffff, 0x7ffffff, 0x20, 0x200000000000000000000000, 0x1f),
++    (135, 0x8000000, 0x1fffffffffffffffffffffffff, 0x1fff, 0x40, 0x800000000000000000000000000, 0x3f),
++    (136, 0x2000, 0x7ffffffffffffffffffffffffff, 0x3f, 0x80, 0x40000000000000000000000000000, 0x7f),
++    (137, 0x40, 0x7fffffffffffffffffffffffffff, 0x0, 0x200, 0x1000000000000000000000000000000, 0x1ff),
++    (137, 0x200000000000000000000000000000, 0x7ff, 0x1fffffffffffffffffffffffff, 0x100, 0x80000, 0xff),
++    (138, 0x20000000000000000000000000, 0x7ffff, 0x7fffffffffffffffffffffff, 0x40, 0x2000000, 0x3f),
++    (139, 0x800000000000000000000000, 0x1ffffffff, 0x7fffffffffffffffffffff, 0x1, 0x200000000, 0x0),
++    (140, 0x8000000000000000000000, 0x1ffffffff, 0x7ffffffffffffffffffff, 0x10, 0x2000000000, 0xf),
++    (141, 0x800000000000000000000, 0x1fffffffffff, 0x7fffffffffffffffff, 0x10, 0x2000000000000, 0xf),
++    (142, 0x800000000000000000, 0x1ffffffffffff, 0x3ffffffffffffffff, 0x20, 0x40000000000000, 0x1f),
++    (143, 0x40000000000000000, 0x3fffffffffffffff, 0xfffffffffffff, 0x40, 0x100000000000000000, 0x3f),
++    (144, 0x10000000000000, 0xfffffffffffffffff, 0x1fffffffffff, 0x80, 0x8000000000000000000, 0x7f),
++    (145, 0x200000000000, 0x7ffffffffffffffffffff, 0xfffffff, 0x200, 0x100000000000000000000000, 0x1ff),
++    (146, 0x10000000, 0xfffffffffffffffffffffff, 0xfffff, 0x100, 0x10000000000000000000000000, 0xff),
++    (147, 0x100000, 0xfffffffffffffffffffffffffff, 0x3f, 0x40, 0x40000000000000000000000000000, 0x3f),
++    (148, 0x40, 0x3ffffffffffffffffffffffffffff, 0x3f, 0x1, 0x40000000000000000000000000000, 0x0),
++    (149, 0x40, 0xfffffffffffffffffffffffffffff, 0x0, 0x10, 0x1000000000000000000000000000000, 0xf),
++    (149, 0x4000000000000000000000000000000, 0x3f, 0x1fffffffffffffffffffffffffff, 0x20, 0x800, 0x1f),
++    (150, 0x2000000000000000000000000000, 0x7ff, 0x7fffffffffffffffffffffffff, 0x40, 0x20000, 0x3f),
++    (151, 0x80000000000000000000000000, 0x1ffffff, 0xffffffffffffffffffffff, 0x80, 0x100000000, 0x7f),
++    (152, 0x10000000000000000000000, 0xffffffff, 0x7fffffffffffffffffff, 0x200, 0x20000000000, 0x1ff),
++    (153, 0x80000000000000000000, 0x1ffffffffffff, 0x3fffffffffffffff, 0x200, 0x400000000000000, 0x1ff),
++    (154, 0x4000000000000000, 0x3ffffffffffffff, 0x1ffffffffffffff, 0x20, 0x8000000000000000, 0x1f),
++    (155, 0x200000000000000, 0x7fffffffffffffffff, 0x1ffffffffffff, 0x1, 0x800000000000000000, 0x0),
++    (156, 0x2000000000000, 0x7fffffffffffffffff, 0x1fffffffffff, 0x10, 0x8000000000000000000, 0xf),
++    (157, 0x200000000000, 0x7ffffffffffffffffffff, 0x1ffffffff, 0x10, 0x8000000000000000000000, 0xf),
++    (158, 0x200000000, 0x7fffffffffffffffffffff, 0x1fffffff, 0x10, 0x80000000000000000000000, 0xf),
++    (159, 0x20000000, 0x7ffffffffffffffffffffffff, 0x7fff, 0x40, 0x200000000000000000000000000, 0x3f),
++    (160, 0x8000, 0x1ffffffffffffffffffffffffff, 0xff, 0x80, 0x10000000000000000000000000000, 0x7f),
++    (161, 0x100, 0xffffffffffffffffffffffffffff, 0x0, 0x100, 0x1000000000000000000000000000000, 0xff),
++    (128, 0x10000000000000000000000, 0xffffffff, 0x1fffffffffffffffffffff, 0x8, 0x800000000, 0x7),
++    (129, 0x2000000000000000000000, 0x7ffffffffff, 0x1ffffffffffffffffff, 0x10, 0x800000000000, 0xf),
++    (130, 0x2000000000000000000, 0x7fffffffffff, 0xffffffffffffffff, 0x200, 0x100000000000000, 0x1ff),
++    (131, 0x10000000000000000, 0xffffffffffffffff, 0x7fffffffffff, 0x200, 0x2000000000000000000, 0x1ff),
++    (132, 0x800000000000, 0x1ffffffffffffffffff, 0x1ffffffffff, 0x40, 0x80000000000000000000, 0x3f),
++    (133, 0x20000000000, 0x7fffffffffffffffffffff, 0x1ffffffff, 0x1, 0x8000000000000000000000, 0x0),
++    (134, 0x200000000, 0x7fffffffffffffffffffff, 0xfffffff, 0x20, 0x100000000000000000000000, 0x1f),
++    (135, 0x10000000, 0xfffffffffffffffffffffffff, 0x7fff, 0x20, 0x200000000000000000000000000, 0x1f),
++    (136, 0x8000, 0x1ffffffffffffffffffffffffff, 0x1ff, 0x40, 0x8000000000000000000000000000, 0x3f),
++    (137, 0x200, 0x1ffffffffffffffffffffffffffff, 0x0, 0x80, 0x1000000000000000000000000000000, 0x7f),
++    (137, 0x4000000000000000000000000000000, 0x3f, 0x1ffffffffffffffffffffffffff, 0x200, 0x8000, 0x1ff),
++    (138, 0x200000000000000000000000000, 0x7fff, 0x1ffffffffffffffffffffffff, 0x100, 0x800000, 0xff),
++    (139, 0x2000000000000000000000000, 0x7fffffff, 0x7ffffffffffffffffffff, 0x40, 0x2000000000, 0x3f),
++    (140, 0x800000000000000000000, 0x1fffffffff, 0x7ffffffffffffffffffff, 0x1, 0x2000000000, 0x0),
++    (141, 0x800000000000000000000, 0x1fffffffffff, 0x7fffffffffffffffff, 0x10, 0x2000000000000, 0xf),
++    (142, 0x800000000000000000, 0x1ffffffffffff, 0x7ffffffffffffffff, 0x10, 0x20000000000000, 0xf),
++    (143, 0x80000000000000000, 0x1fffffffffffffff, 0x3fffffffffffff, 0x20, 0x40000000000000000, 0x1f),
++    (144, 0x40000000000000, 0x3ffffffffffffffff, 0xffffffffffff, 0x40, 0x1000000000000000000, 0x3f),
++    (145, 0x1000000000000, 0xffffffffffffffffffff, 0x1ffffffff, 0x80, 0x8000000000000000000000, 0x7f),
++    (146, 0x200000000, 0x7fffffffffffffffffffff, 0xffffff, 0x200, 0x1000000000000000000000000, 0x1ff),
++    (147, 0x1000000, 0xffffffffffffffffffffffffff, 0xff, 0x100, 0x10000000000000000000000000000, 0xff),
++    (148, 0x100, 0xffffffffffffffffffffffffffff, 0x3, 0x40, 0x400000000000000000000000000000, 0x3f),
++    (149, 0x4, 0xffffffffffffffffffffffffffffff, 0x0, 0x1, 0x1000000000000000000000000000000, 0x0),
++    (149, 0x4000000000000000000000000000000, 0x3f, 0x3fffffffffffffffffffffffffff, 0x10, 0x400, 0xf),
++    (150, 0x4000000000000000000000000000, 0x3ff, 0x1ffffffffffffffffffffffffff, 0x20, 0x8000, 0x1f),
++    (151, 0x200000000000000000000000000, 0x7fffff, 0x7ffffffffffffffffffffff, 0x40, 0x20000000, 0x3f),
++    (152, 0x80000000000000000000000, 0x1fffffff, 0xfffffffffffffffffffff, 0x80, 0x1000000000, 0x7f),
++    (153, 0x1000000000000000000000, 0xfffffffffff, 0x7ffffffffffffffff, 0x200, 0x20000000000000, 0x1ff),
++    (154, 0x80000000000000000, 0x1fffffffffffff, 0x3ffffffffffffff, 0x200, 0x4000000000000000, 0x1ff),
++    (155, 0x400000000000000, 0x3fffffffffffffffff, 0x1fffffffffff, 0x20, 0x8000000000000000000, 0x1f),
++    (156, 0x200000000000, 0x7ffffffffffffffffff, 0x1fffffffffff, 0x1, 0x8000000000000000000, 0x0),
++    (157, 0x200000000000, 0x7ffffffffffffffffffff, 0x1ffffffff, 0x10, 0x8000000000000000000000, 0xf),
++    (158, 0x200000000, 0x7fffffffffffffffffffff, 0x1fffffff, 0x10, 0x80000000000000000000000, 0xf),
++    (159, 0x20000000, 0x7ffffffffffffffffffffffff, 0x7fff, 0x40, 0x200000000000000000000000000, 0x3f),
++    (160, 0x8000, 0x1ffffffffffffffffffffffffff, 0xff, 0x80, 0x10000000000000000000000000000, 0x7f),
++    (161, 0x100, 0xffffffffffffffffffffffffffff, 0x0, 0x100, 0x1000000000000000000000000000000, 0xff),
++    (128, 0x10000000000000000000000, 0xffffffff, 0x1fffffffffffffffffffff, 0x8, 0x800000000, 0x7),
++    (129, 0x2000000000000000000000, 0x7ffffffffff, 0x1ffffffffffffffffff, 0x10, 0x800000000000, 0xf),
++    (130, 0x2000000000000000000, 0x7fffffffffff, 0xffffffffffffffff, 0x200, 0x100000000000000, 0x1ff),
++    (131, 0x10000000000000000, 0xffffffffffffffff, 0x7fffffffffff, 0x200, 0x2000000000000000000, 0x1ff),
++    (132, 0x800000000000, 0x1ffffffffffffffffff, 0x1ffffffffff, 0x40, 0x80000000000000000000, 0x3f),
++    (133, 0x20000000000, 0x7fffffffffffffffffffff, 0x1ffffffff, 0x1, 0x8000000000000000000000, 0x0),
++    (134, 0x200000000, 0x7fffffffffffffffffffff, 0xfffffff, 0x20, 0x100000000000000000000000, 0x1f),
++    (135, 0x10000000, 0xfffffffffffffffffffffffff, 0x7fff, 0x20, 0x200000000000000000000000000, 0x1f),
++    (136, 0x8000, 0x1ffffffffffffffffffffffffff, 0x1ff, 0x40, 0x8000000000000000000000000000, 0x3f),
++    (137, 0x200, 0x1ffffffffffffffffffffffffffff, 0x0, 0x80, 0x1000000000000000000000000000000, 0x7f),
++    (137, 0x4000000000000000000000000000000, 0x3f, 0x1ffffffffffffffffffffffffff, 0x200, 0x8000, 0x1ff),
++    (138, 0x200000000000000000000000000, 0x7fff, 0x1ffffffffffffffffffffffff, 0x100, 0x800000, 0xff),
++    (139, 0x2000000000000000000000000, 0x7fffffff, 0x7ffffffffffffffffffff, 0x40, 0x2000000000, 0x3f),
++    (140, 0x800000000000000000000, 0x1fffffffff, 0x7ffffffffffffffffffff, 0x1, 0x2000000000, 0x0),
++    (141, 0x800000000000000000000, 0x1fffffffffff, 0x7fffffffffffffffff, 0x10, 0x2000000000000, 0xf),
++    (142, 0x800000000000000000, 0x1ffffffffffff, 0x3ffffffffffffffff, 0x20, 0x40000000000000, 0x1f),
++    (143, 0x40000000000000000, 0x3fffffffffffffff, 0xfffffffffffff, 0x40, 0x100000000000000000, 0x3f),
++    (144, 0x10000000000000, 0xfffffffffffffffff, 0x1fffffffffff, 0x80, 0x8000000000000000000, 0x7f),
++    (145, 0x200000000000, 0x7ffffffffffffffffffff, 0xfffffff, 0x200, 0x100000000000000000000000, 0x1ff),
++    (146, 0x10000000, 0xfffffffffffffffffffffff, 0xfffff, 0x100, 0x10000000000000000000000000, 0xff),
++    (147, 0x100000, 0xfffffffffffffffffffffffffff, 0x3f, 0x40, 0x40000000000000000000000000000, 0x3f),
++    (148, 0x40, 0x3ffffffffffffffffffffffffffff, 0x3f, 0x1, 0x40000000000000000000000000000, 0x0),
++    (149, 0x40, 0xfffffffffffffffffffffffffffff, 0x0, 0x10, 0x1000000000000000000000000000000, 0xf),
++    (149, 0x4000000000000000000000000000000, 0x3f, 0x1fffffffffffffffffffffffffff, 0x20, 0x800, 0x1f),
++    (150, 0x2000000000000000000000000000, 0x7ff, 0x7fffffffffffffffffffffffff, 0x40, 0x20000, 0x3f),
++    (151, 0x80000000000000000000000000, 0x1ffffff, 0xffffffffffffffffffffff, 0x80, 0x100000000, 0x7f),
++    (152, 0x10000000000000000000000, 0xffffffff, 0x7fffffffffffffffffff, 0x200, 0x20000000000, 0x1ff),
++    (153, 0x80000000000000000000, 0x1ffffffffffff, 0x3fffffffffffffff, 0x200, 0x400000000000000, 0x1ff),
++    (154, 0x4000000000000000, 0x3ffffffffffffff, 0x1ffffffffffffff, 0x20, 0x8000000000000000, 0x1f),
++    (155, 0x200000000000000, 0x7fffffffffffffffff, 0x1ffffffffffff, 0x1, 0x800000000000000000, 0x0),
++    (156, 0x2000000000000, 0x7fffffffffffffffff, 0x1fffffffffff, 0x10, 0x8000000000000000000, 0xf),
++    (157, 0x200000000000, 0x7ffffffffffffffffffff, 0x1ffffffff, 0x10, 0x8000000000000000000000, 0xf),
++    (158, 0x200000000, 0x7fffffffffffffffffffff, 0x1fffffff, 0x10, 0x80000000000000000000000, 0xf),
++    (159, 0x20000000, 0x7ffffffffffffffffffffffff, 0x7fff, 0x40, 0x200000000000000000000000000, 0x3f),
++    (160, 0x8000, 0x1ffffffffffffffffffffffffff, 0xff, 0x80, 0x10000000000000000000000000000, 0x7f),
++    (161, 0x100, 0xffffffffffffffffffffffffffff, 0x0, 0x100, 0x1000000000000000000000000000000, 0xff),
++    (128, 0x10000000000000000000000, 0xffffffff, 0x1fffffffffffffffffffff, 0x8, 0x800000000, 0x7),
++    (129, 0x2000000000000000000000, 0x7ffffffffff, 0x1ffffffffffffffffff, 0x10, 0x800000000000, 0xf),
++    (130, 0x2000000000000000000, 0x7fffffffffff, 0x1fffffffffffffffff, 0x10, 0x8000000000000, 0xf),
++    (131, 0x200000000000000000, 0x7ffffffffffffff, 0xfffffffffffff, 0x200, 0x100000000000000000, 0x1ff),
++    (132, 0x10000000000000, 0xfffffffffffffffff, 0x7ffffffffff, 0x200, 0x20000000000000000000, 0x1ff),
++    (133, 0x80000000000, 0x1fffffffffffffffffffff, 0x1fffffff, 0x40, 0x80000000000000000000000, 0x3f),
++    (134, 0x20000000, 0x7ffffffffffffffffffffff, 0x1fffffff, 0x1, 0x80000000000000000000000, 0x0),
++    (135, 0x20000000, 0x7ffffffffffffffffffffffff, 0xffff, 0x20, 0x100000000000000000000000000, 0x1f),
++    (136, 0x10000, 0xffffffffffffffffffffffffff, 0x7ff, 0x20, 0x2000000000000000000000000000, 0x1f),
++    (137, 0x800, 0x3ffffffffffffffffffffffffffff, 0x0, 0x40, 0x1000000000000000000000000000000, 0x3f),
++    (137, 0x20000000000000000000000000000000, 0x7, 0x3fffffffffffffffffffffffffff, 0x80, 0x400, 0x7f),
++    (138, 0x4000000000000000000000000000, 0x3ff, 0x1fffffffffffffffffffffffff, 0x200, 0x80000, 0x1ff),
++    (139, 0x20000000000000000000000000, 0x7ffffff, 0x1fffffffffffffffffffff, 0x100, 0x800000000, 0xff),
++    (140, 0x2000000000000000000000, 0x7ffffffff, 0x7fffffffffffffffffff, 0x40, 0x20000000000, 0x3f),
++    (141, 0x80000000000000000000, 0x1ffffffffffff, 0x7fffffffffffffffff, 0x1, 0x2000000000000, 0x0),
++    (142, 0x800000000000000000, 0x1ffffffffffff, 0x7ffffffffffffffff, 0x10, 0x20000000000000, 0xf),
++    (143, 0x80000000000000000, 0x1fffffffffffffff, 0x3fffffffffffff, 0x20, 0x40000000000000000, 0x1f),
++    (144, 0x40000000000000, 0x3ffffffffffffffff, 0xffffffffffff, 0x40, 0x1000000000000000000, 0x3f),
++    (145, 0x1000000000000, 0xffffffffffffffffffff, 0x1ffffffff, 0x80, 0x8000000000000000000000, 0x7f),
++    (146, 0x200000000, 0x7fffffffffffffffffffff, 0xffffff, 0x200, 0x1000000000000000000000000, 0x1ff),
++    (147, 0x1000000, 0xffffffffffffffffffffffffff, 0xff, 0x100, 0x10000000000000000000000000000, 0xff),
++    (148, 0x100, 0xffffffffffffffffffffffffffff, 0x3, 0x40, 0x400000000000000000000000000000, 0x3f),
++    (149, 0x4, 0xffffffffffffffffffffffffffffff, 0x0, 0x1, 0x1000000000000000000000000000000, 0x0),
++    (149, 0x4000000000000000000000000000000, 0x3f, 0x3fffffffffffffffffffffffffff, 0x10, 0x400, 0xf),
++    (150, 0x4000000000000000000000000000, 0x3ff, 0x1ffffffffffffffffffffffffff, 0x20, 0x8000, 0x1f),
++    (151, 0x200000000000000000000000000, 0x7fffff, 0x7ffffffffffffffffffffff, 0x40, 0x20000000, 0x3f),
++    (152, 0x80000000000000000000000, 0x1fffffff, 0xfffffffffffffffffffff, 0x80, 0x1000000000, 0x7f),
++    (153, 0x1000000000000000000000, 0xfffffffffff, 0x7ffffffffffffffff, 0x200, 0x20000000000000, 0x1ff),
++    (154, 0x80000000000000000, 0x1fffffffffffff, 0x3ffffffffffffff, 0x200, 0x4000000000000000, 0x1ff),
++    (155, 0x400000000000000, 0x3fffffffffffffffff, 0x1fffffffffff, 0x20, 0x8000000000000000000, 0x1f),
++    (156, 0x200000000000, 0x7ffffffffffffffffff, 0x1fffffffffff, 0x1, 0x8000000000000000000, 0x0),
++    (157, 0x200000000000, 0x7ffffffffffffffffffff, 0x1ffffffff, 0x10, 0x8000000000000000000000, 0xf),
++    (158, 0x200000000, 0x7fffffffffffffffffffff, 0x1fffffff, 0x10, 0x80000000000000000000000, 0xf),
++    (159, 0x20000000, 0x7ffffffffffffffffffffffff, 0x7fff, 0x40, 0x200000000000000000000000000, 0x3f),
++    (160, 0x8000, 0x1ffffffffffffffffffffffffff, 0xff, 0x80, 0x10000000000000000000000000000, 0x7f),
++    (161, 0x100, 0xffffffffffffffffffffffffffff, 0x0, 0x100, 0x1000000000000000000000000000000, 0xff),
+ ];
+ 
+ // Rows are indexed by the shallow flags of layers 1 and 3. A slot stores
+@@ -131,192 +194,677 @@
+     pub u_log: u32,
+ }
+ 
+-fn pow2(bits: u32) -> u128 {
+-    let powers = POWERS_OF_TWO;
+-    *powers.span().at(bits)
+-}
+-
+-fn mask(bits: u32) -> u128 {
+-    if bits == 128 {
+-        0xffffffffffffffffffffffffffffffff
+-    } else {
+-        pow2(bits) - 1
+-    }
+-}
+-
+-// Store the little-endian [15-byte, 16-byte] groups directly.
++// High-lane scaling shifts the padding check into the narrowing itself.
++#[inline(always)]
++fn append_group(ref words: Array<u128>, word: felt252) -> Option<()> {
++    let group: u256 = word.into();
++    let high: u128 = (Into::<u128, felt252>::into(group.high) * 256).try_into()?;
++    words.append(u128_byte_reverse(high));
++    words.append(u128_byte_reverse(group.low));
++    Some(())
++}
++
+ fn unpack_groups(mut signature: Span<felt252>) -> Option<Array<u128>> {
+     if signature.len() != WIRE_FELTS {
+         return None;
+     }
+     let mut words = array![];
+     let tail: u256 = (*signature.pop_back().unwrap()).into();
+-    for group in signature {
+-        let group: u256 = (*group).into();
+-        if group.high >= MERKLE_UNIT {
+-            return None;
+-        }
+-        words.append(u128_byte_reverse(group.high) / 256);
+-        words.append(u128_byte_reverse(group.low));
+-    }
+-    if tail.high >= MERKLE_UNIT / 256 {
+-        return None;
+-    }
+-    words.append(u128_byte_reverse(tail.high) / 65536);
++    while !signature.is_empty() {
++        let [g0, g1, g2, g3, g4, g5, g6, g7] = (*signature.multi_pop_front::<8>()?).unbox();
++        append_group(ref words, g0)?;
++        append_group(ref words, g1)?;
++        append_group(ref words, g2)?;
++        append_group(ref words, g3)?;
++        append_group(ref words, g4)?;
++        append_group(ref words, g5)?;
++        append_group(ref words, g6)?;
++        append_group(ref words, g7)?;
++    }
++    let high: u128 = (Into::<u128,felt252>::into(tail.high) * 65536).try_into()?;
++    words.append(u128_byte_reverse(high));
+     words.append(u128_byte_reverse(tail.low));
+     Some(words)
+ }
+ 
+-// Read at most 120 bits from the alternating 15- and 16-byte lanes.
+-fn read(words: Span<u128>, offset: u32, width: u32) -> u128 {
+-    let (group, in_group) = DivRem::div_rem(offset, 248);
+-    let (index, shift, available) = if group == 88 {
+-        if in_group < 112 {
+-            (176, in_group, 112 - in_group)
+-        } else {
+-            (177, in_group - 112, 240 - in_group)
+-        }
+-    } else if in_group < 120 {
+-        (2 * group, in_group, 120 - in_group)
+-    } else {
+-        (2 * group + 1, in_group - 120, 248 - in_group)
+-    };
+-    let first = *words.at(index) / pow2(shift);
+-    if width <= available {
+-        first & mask(width)
+-    } else {
+-        first | ((*words.at(index + 1) & mask(width - available)) * pow2(available))
+-    }
+-}
+-
+-fn radix(index: u32) -> u128 {
+-    if index < 17 {
+-        let radices = SMALL_RADICES;
+-        *radices.span().at(index)
+-    } else {
+-        135
+-    }
++#[inline(always)]
++fn advance(m: u128, limb: u128, divisor: NonZero<u128>) -> (u128, u128) {
++    let x: felt252 = Into::<u128, felt252>::into(m) * 0x10000000000000000 + Into::<u128, felt252>::into(limb);
++    let x: u128 = x.try_into().unwrap();
++    DivRem::div_rem(x, divisor)
++}
++
++#[inline(never)]
++fn nine(ref digits: Array<u32>, r: u128) {
++    let (r, d) = DivRem::div_rem(r, 135);
++    digits.append(d.try_into().unwrap());
++    let (r, d) = DivRem::div_rem(r, 135);
++    digits.append(d.try_into().unwrap());
++    let (r, d) = DivRem::div_rem(r, 135);
++    digits.append(d.try_into().unwrap());
++    let (r, d) = DivRem::div_rem(r, 135);
++    digits.append(d.try_into().unwrap());
++    let (r, d) = DivRem::div_rem(r, 135);
++    digits.append(d.try_into().unwrap());
++    let (r, d) = DivRem::div_rem(r, 135);
++    digits.append(d.try_into().unwrap());
++    let (r, d) = DivRem::div_rem(r, 135);
++    digits.append(d.try_into().unwrap());
++    let (r, d) = DivRem::div_rem(r, 135);
++    digits.append(d.try_into().unwrap());
++    digits.append(r.try_into().unwrap());
+ }
+ 
+ fn decode_small(words: Span<u128>) -> Option<Array<u32>> {
+-    let mut limbs = array![];
+-    // Use a uniformly 64-bit limb radix with a shorter leading limb.
+-    let leading_width = (WIRE_BITS - OFF_SMALL) % 64;
+-    let mut offset = WIRE_BITS - leading_width;
+-    limbs.append(read(words, offset, leading_width));
+-    while offset > OFF_SMALL {
+-        offset -= 64;
+-        limbs.append(read(words, offset, 64));
+-    }
+-
++    let mut hi_words = words.slice(167, 11);
++    let [w0, w1, w2, w3, w4, w5, w6, w7, w8, w9, w10] = (*hi_words.multi_pop_front::<11>().unwrap()).unbox();
++    let carry = w0 / 0x10000000000000000000000;
++    let (x, y) = DivRem::div_rem(w1, 0x1000000);
++    let u0: u128 = (Into::<u128, felt252>::into(carry) + Into::<u128, felt252>::into(y) * 0x10000000000).try_into().unwrap();
++    let (carry, u1) = DivRem::div_rem(x, 0x10000000000000000);
++    let (x, y) = DivRem::div_rem(w2, 0x100000000);
++    let u2: u128 = (Into::<u128, felt252>::into(carry) + Into::<u128, felt252>::into(y) * 0x100000000).try_into().unwrap();
++    let (carry, u3) = DivRem::div_rem(x, 0x10000000000000000);
++    let (x, y) = DivRem::div_rem(w3, 0x100000000);
++    let u4: u128 = (Into::<u128, felt252>::into(carry) + Into::<u128, felt252>::into(y) * 0x100000000).try_into().unwrap();
++    let (carry, u5) = DivRem::div_rem(x, 0x10000000000000000);
++    let (x, y) = DivRem::div_rem(w4, 0x10000000000);
++    let u6: u128 = (Into::<u128, felt252>::into(carry) + Into::<u128, felt252>::into(y) * 0x1000000).try_into().unwrap();
++    let (carry, u7) = DivRem::div_rem(x, 0x10000000000000000);
++    let (x, y) = DivRem::div_rem(w5, 0x10000000000);
++    let u8: u128 = (Into::<u128, felt252>::into(carry) + Into::<u128, felt252>::into(y) * 0x1000000).try_into().unwrap();
++    let (carry, u9) = DivRem::div_rem(x, 0x10000000000000000);
++    let (x, y) = DivRem::div_rem(w6, 0x1000000000000);
++    let u10: u128 = (Into::<u128, felt252>::into(carry) + Into::<u128, felt252>::into(y) * 0x10000).try_into().unwrap();
++    let (carry, u11) = DivRem::div_rem(x, 0x10000000000000000);
++    let (x, y) = DivRem::div_rem(w7, 0x1000000000000);
++    let u12: u128 = (Into::<u128, felt252>::into(carry) + Into::<u128, felt252>::into(y) * 0x10000).try_into().unwrap();
++    let (carry, u13) = DivRem::div_rem(x, 0x10000000000000000);
++    let (x, y) = DivRem::div_rem(w8, 0x100000000000000);
++    let u14: u128 = (Into::<u128, felt252>::into(carry) + Into::<u128, felt252>::into(y) * 0x100).try_into().unwrap();
++    let (carry, u15) = DivRem::div_rem(x, 0x10000000000000000);
++    let (x, y) = DivRem::div_rem(w9, 0x100000000000000);
++    let u16: u128 = (Into::<u128, felt252>::into(carry) + Into::<u128, felt252>::into(y) * 0x100).try_into().unwrap();
++    let carry = x;
++    let (x, y) = DivRem::div_rem(w10, 0x100);
++    let u17: u128 = (Into::<u128, felt252>::into(carry) + Into::<u128, felt252>::into(y) * 0x100000000000000).try_into().unwrap();
++    let (carry, u18) = DivRem::div_rem(x, 0x10000000000000000);
++    let u19 = carry;
+     let mut digits = array![];
+-    let mut index = 0;
+-    while index < SMALL_RADIX_COUNT {
+-        // Peel eight mixed-radix digits per division. Each divisor is the
+-        // product of the radices in its batch, including the shorter tail.
+-        let (divisor, end): (NonZero<u128>, u32) = match index {
+-            0 => (13200, 8),
+-            8 => (5051872722951340032, 16),
+-            16 => (116861758439765625, 24),
+-            184 => (135, 185),
+-            _ => (110324037687890625, index + 8),
+-        };
+-        let mut quotient = array![];
+-        let mut remainder: u128 = 0;
+-        for limb in limbs.span() {
+-            let (q, r) = DivRem::div_rem(remainder * WORD_RADIX + *limb, divisor);
+-            if q != 0 || !quotient.is_empty() {
+-                quotient.append(q);
+-            }
+-            remainder = r;
+-        }
+-        limbs = quotient;
+-        while index < end {
+-            let divisor = if index < 17 {
+-                radix(index).try_into().unwrap()
+-            } else {
+-                135
+-            };
+-            let (q, r) = DivRem::div_rem(remainder, divisor);
+-            digits.append(r.try_into().unwrap());
+-            remainder = q;
+-            index += 1;
+-        }
+-    }
+-    // Remaining quotient means the wire integer is at least the product of its radices.
+-    if !limbs.is_empty() {
+-        return None;
+-    }
++
++    let r = u19;
++    let (u18, r) = advance(r, u18, 4070112301205913600);
++    let (u17, r) = advance(r, u17, 4070112301205913600);
++    let (u16, r) = advance(r, u16, 4070112301205913600);
++    let (u15, r) = advance(r, u15, 4070112301205913600);
++    let (u14, r) = advance(r, u14, 4070112301205913600);
++    let (u13, r) = advance(r, u13, 4070112301205913600);
++    let (u12, r) = advance(r, u12, 4070112301205913600);
++    let (u11, r) = advance(r, u11, 4070112301205913600);
++    let (u10, r) = advance(r, u10, 4070112301205913600);
++    let (u9, r) = advance(r, u9, 4070112301205913600);
++    let (u8, r) = advance(r, u8, 4070112301205913600);
++    let (u7, r) = advance(r, u7, 4070112301205913600);
++    let (u6, r) = advance(r, u6, 4070112301205913600);
++    let (u5, r) = advance(r, u5, 4070112301205913600);
++    let (u4, r) = advance(r, u4, 4070112301205913600);
++    let (u3, r) = advance(r, u3, 4070112301205913600);
++    let (u2, r) = advance(r, u2, 4070112301205913600);
++    let (u1, r) = advance(r, u1, 4070112301205913600);
++    let (u0, r) = advance(r, u0, 4070112301205913600);
++    digits.append(0);
++    digits.append(0);
++    digits.append(0);
++    digits.append(0);
++    let (r, d) = DivRem::div_rem(r, 11);
++    digits.append(d.try_into().unwrap());
++    let (r, d) = DivRem::div_rem(r, 10);
++    digits.append(d.try_into().unwrap());
++    let (r, d) = DivRem::div_rem(r, 10);
++    digits.append(d.try_into().unwrap());
++    let (r, d) = DivRem::div_rem(r, 12);
++    digits.append(d.try_into().unwrap());
++    let (r, d) = DivRem::div_rem(r, 114);
++    digits.append(d.try_into().unwrap());
++    let (r, d) = DivRem::div_rem(r, 2624);
++    digits.append(d.try_into().unwrap());
++    let (r, d) = DivRem::div_rem(r, 194);
++    digits.append(d.try_into().unwrap());
++    let (r, d) = DivRem::div_rem(r, 167);
++    digits.append(d.try_into().unwrap());
++    let (r, d) = DivRem::div_rem(r, 194);
++    digits.append(d.try_into().unwrap());
++    digits.append(r.try_into().unwrap());
++
++    let r = u18;
++    let (u17, r) = advance(r, u17, 14182689261312000000);
++    let (u16, r) = advance(r, u16, 14182689261312000000);
++    let (u15, r) = advance(r, u15, 14182689261312000000);
++    let (u14, r) = advance(r, u14, 14182689261312000000);
++    let (u13, r) = advance(r, u13, 14182689261312000000);
++    let (u12, r) = advance(r, u12, 14182689261312000000);
++    let (u11, r) = advance(r, u11, 14182689261312000000);
++    let (u10, r) = advance(r, u10, 14182689261312000000);
++    let (u9, r) = advance(r, u9, 14182689261312000000);
++    let (u8, r) = advance(r, u8, 14182689261312000000);
++    let (u7, r) = advance(r, u7, 14182689261312000000);
++    let (u6, r) = advance(r, u6, 14182689261312000000);
++    let (u5, r) = advance(r, u5, 14182689261312000000);
++    let (u4, r) = advance(r, u4, 14182689261312000000);
++    let (u3, r) = advance(r, u3, 14182689261312000000);
++    let (u2, r) = advance(r, u2, 14182689261312000000);
++    let (u1, r) = advance(r, u1, 14182689261312000000);
++    let (u0, r) = advance(r, u0, 14182689261312000000);
++    let (r, d) = DivRem::div_rem(r, 32);
++    digits.append(d.try_into().unwrap());
++    let (r, d) = DivRem::div_rem(r, 512);
++    digits.append(d.try_into().unwrap());
++    let (r, d) = DivRem::div_rem(r, 143);
++    digits.append(d.try_into().unwrap());
++    let (r, d) = DivRem::div_rem(r, 135);
++    digits.append(d.try_into().unwrap());
++    let (r, d) = DivRem::div_rem(r, 135);
++    digits.append(d.try_into().unwrap());
++    let (r, d) = DivRem::div_rem(r, 135);
++    digits.append(d.try_into().unwrap());
++    let (r, d) = DivRem::div_rem(r, 135);
++    digits.append(d.try_into().unwrap());
++    let (r, d) = DivRem::div_rem(r, 135);
++    digits.append(d.try_into().unwrap());
++    digits.append(r.try_into().unwrap());
++
++    let r = u17;
++    let (u16, r) = advance(r, u16, 14893745087865234375);
++    let (u15, r) = advance(r, u15, 14893745087865234375);
++    let (u14, r) = advance(r, u14, 14893745087865234375);
++    let (u13, r) = advance(r, u13, 14893745087865234375);
++    let (u12, r) = advance(r, u12, 14893745087865234375);
++    let (u11, r) = advance(r, u11, 14893745087865234375);
++    let (u10, r) = advance(r, u10, 14893745087865234375);
++    let (u9, r) = advance(r, u9, 14893745087865234375);
++    let (u8, r) = advance(r, u8, 14893745087865234375);
++    let (u7, r) = advance(r, u7, 14893745087865234375);
++    let (u6, r) = advance(r, u6, 14893745087865234375);
++    let (u5, r) = advance(r, u5, 14893745087865234375);
++    let (u4, r) = advance(r, u4, 14893745087865234375);
++    let (u3, r) = advance(r, u3, 14893745087865234375);
++    let (u2, r) = advance(r, u2, 14893745087865234375);
++    let (u1, r) = advance(r, u1, 14893745087865234375);
++    let (u0, r) = advance(r, u0, 14893745087865234375);
++    nine(ref digits, r);
++
++    let r = u16;
++    let (u15, r) = advance(r, u15, 14893745087865234375);
++    let (u14, r) = advance(r, u14, 14893745087865234375);
++    let (u13, r) = advance(r, u13, 14893745087865234375);
++    let (u12, r) = advance(r, u12, 14893745087865234375);
++    let (u11, r) = advance(r, u11, 14893745087865234375);
++    let (u10, r) = advance(r, u10, 14893745087865234375);
++    let (u9, r) = advance(r, u9, 14893745087865234375);
++    let (u8, r) = advance(r, u8, 14893745087865234375);
++    let (u7, r) = advance(r, u7, 14893745087865234375);
++    let (u6, r) = advance(r, u6, 14893745087865234375);
++    let (u5, r) = advance(r, u5, 14893745087865234375);
++    let (u4, r) = advance(r, u4, 14893745087865234375);
++    let (u3, r) = advance(r, u3, 14893745087865234375);
++    let (u2, r) = advance(r, u2, 14893745087865234375);
++    let (u1, r) = advance(r, u1, 14893745087865234375);
++    let (u0, r) = advance(r, u0, 14893745087865234375);
++    nine(ref digits, r);
++
++    let r = u15;
++    let (u14, r) = advance(r, u14, 14893745087865234375);
++    let (u13, r) = advance(r, u13, 14893745087865234375);
++    let (u12, r) = advance(r, u12, 14893745087865234375);
++    let (u11, r) = advance(r, u11, 14893745087865234375);
++    let (u10, r) = advance(r, u10, 14893745087865234375);
++    let (u9, r) = advance(r, u9, 14893745087865234375);
++    let (u8, r) = advance(r, u8, 14893745087865234375);
++    let (u7, r) = advance(r, u7, 14893745087865234375);
++    let (u6, r) = advance(r, u6, 14893745087865234375);
++    let (u5, r) = advance(r, u5, 14893745087865234375);
++    let (u4, r) = advance(r, u4, 14893745087865234375);
++    let (u3, r) = advance(r, u3, 14893745087865234375);
++    let (u2, r) = advance(r, u2, 14893745087865234375);
++    let (u1, r) = advance(r, u1, 14893745087865234375);
++    let (u0, r) = advance(r, u0, 14893745087865234375);
++    nine(ref digits, r);
++
++    let r = u14;
++    let (u13, r) = advance(r, u13, 14893745087865234375);
++    let (u12, r) = advance(r, u12, 14893745087865234375);
++    let (u11, r) = advance(r, u11, 14893745087865234375);
++    let (u10, r) = advance(r, u10, 14893745087865234375);
++    let (u9, r) = advance(r, u9, 14893745087865234375);
++    let (u8, r) = advance(r, u8, 14893745087865234375);
++    let (u7, r) = advance(r, u7, 14893745087865234375);
++    let (u6, r) = advance(r, u6, 14893745087865234375);
++    let (u5, r) = advance(r, u5, 14893745087865234375);
++    let (u4, r) = advance(r, u4, 14893745087865234375);
++    let (u3, r) = advance(r, u3, 14893745087865234375);
++    let (u2, r) = advance(r, u2, 14893745087865234375);
++    let (u1, r) = advance(r, u1, 14893745087865234375);
++    let (u0, r) = advance(r, u0, 14893745087865234375);
++    nine(ref digits, r);
++
++    let r = u13;
++    let (u12, r) = advance(r, u12, 14893745087865234375);
++    let (u11, r) = advance(r, u11, 14893745087865234375);
++    let (u10, r) = advance(r, u10, 14893745087865234375);
++    let (u9, r) = advance(r, u9, 14893745087865234375);
++    let (u8, r) = advance(r, u8, 14893745087865234375);
++    let (u7, r) = advance(r, u7, 14893745087865234375);
++    let (u6, r) = advance(r, u6, 14893745087865234375);
++    let (u5, r) = advance(r, u5, 14893745087865234375);
++    let (u4, r) = advance(r, u4, 14893745087865234375);
++    let (u3, r) = advance(r, u3, 14893745087865234375);
++    let (u2, r) = advance(r, u2, 14893745087865234375);
++    let (u1, r) = advance(r, u1, 14893745087865234375);
++    let (u0, r) = advance(r, u0, 14893745087865234375);
++    nine(ref digits, r);
++
++    let r = u12;
++    let (u11, r) = advance(r, u11, 14893745087865234375);
++    let (u10, r) = advance(r, u10, 14893745087865234375);
++    let (u9, r) = advance(r, u9, 14893745087865234375);
++    let (u8, r) = advance(r, u8, 14893745087865234375);
++    let (u7, r) = advance(r, u7, 14893745087865234375);
++    let (u6, r) = advance(r, u6, 14893745087865234375);
++    let (u5, r) = advance(r, u5, 14893745087865234375);
++    let (u4, r) = advance(r, u4, 14893745087865234375);
++    let (u3, r) = advance(r, u3, 14893745087865234375);
++    let (u2, r) = advance(r, u2, 14893745087865234375);
++    let (u1, r) = advance(r, u1, 14893745087865234375);
++    let (u0, r) = advance(r, u0, 14893745087865234375);
++    nine(ref digits, r);
++
++    let r = u11;
++    let (u10, r) = advance(r, u10, 14893745087865234375);
++    let (u9, r) = advance(r, u9, 14893745087865234375);
++    let (u8, r) = advance(r, u8, 14893745087865234375);
++    let (u7, r) = advance(r, u7, 14893745087865234375);
++    let (u6, r) = advance(r, u6, 14893745087865234375);
++    let (u5, r) = advance(r, u5, 14893745087865234375);
++    let (u4, r) = advance(r, u4, 14893745087865234375);
++    let (u3, r) = advance(r, u3, 14893745087865234375);
++    let (u2, r) = advance(r, u2, 14893745087865234375);
++    let (u1, r) = advance(r, u1, 14893745087865234375);
++    let (u0, r) = advance(r, u0, 14893745087865234375);
++    nine(ref digits, r);
++
++    let r = u10;
++    let (u9, r) = advance(r, u9, 14893745087865234375);
++    let (u8, r) = advance(r, u8, 14893745087865234375);
++    let (u7, r) = advance(r, u7, 14893745087865234375);
++    let (u6, r) = advance(r, u6, 14893745087865234375);
++    let (u5, r) = advance(r, u5, 14893745087865234375);
++    let (u4, r) = advance(r, u4, 14893745087865234375);
++    let (u3, r) = advance(r, u3, 14893745087865234375);
++    let (u2, r) = advance(r, u2, 14893745087865234375);
++    let (u1, r) = advance(r, u1, 14893745087865234375);
++    let (u0, r) = advance(r, u0, 14893745087865234375);
++    nine(ref digits, r);
++
++    let r = u9;
++    let (u8, r) = advance(r, u8, 14893745087865234375);
++    let (u7, r) = advance(r, u7, 14893745087865234375);
++    let (u6, r) = advance(r, u6, 14893745087865234375);
++    let (u5, r) = advance(r, u5, 14893745087865234375);
++    let (u4, r) = advance(r, u4, 14893745087865234375);
++    let (u3, r) = advance(r, u3, 14893745087865234375);
++    let (u2, r) = advance(r, u2, 14893745087865234375);
++    let (u1, r) = advance(r, u1, 14893745087865234375);
++    let (u0, r) = advance(r, u0, 14893745087865234375);
++    nine(ref digits, r);
++
++    let r = u8;
++    let (u7, r) = advance(r, u7, 14893745087865234375);
++    let (u6, r) = advance(r, u6, 14893745087865234375);
++    let (u5, r) = advance(r, u5, 14893745087865234375);
++    let (u4, r) = advance(r, u4, 14893745087865234375);
++    let (u3, r) = advance(r, u3, 14893745087865234375);
++    let (u2, r) = advance(r, u2, 14893745087865234375);
++    let (u1, r) = advance(r, u1, 14893745087865234375);
++    let (u0, r) = advance(r, u0, 14893745087865234375);
++    nine(ref digits, r);
++
++    let r = u7;
++    let (u6, r) = advance(r, u6, 14893745087865234375);
++    let (u5, r) = advance(r, u5, 14893745087865234375);
++    let (u4, r) = advance(r, u4, 14893745087865234375);
++    let (u3, r) = advance(r, u3, 14893745087865234375);
++    let (u2, r) = advance(r, u2, 14893745087865234375);
++    let (u1, r) = advance(r, u1, 14893745087865234375);
++    let (u0, r) = advance(r, u0, 14893745087865234375);
++    nine(ref digits, r);
++
++    let r = u6;
++    let (u5, r) = advance(r, u5, 14893745087865234375);
++    let (u4, r) = advance(r, u4, 14893745087865234375);
++    let (u3, r) = advance(r, u3, 14893745087865234375);
++    let (u2, r) = advance(r, u2, 14893745087865234375);
++    let (u1, r) = advance(r, u1, 14893745087865234375);
++    let (u0, r) = advance(r, u0, 14893745087865234375);
++    nine(ref digits, r);
++
++    let r = u5;
++    let (u4, r) = advance(r, u4, 14893745087865234375);
++    let (u3, r) = advance(r, u3, 14893745087865234375);
++    let (u2, r) = advance(r, u2, 14893745087865234375);
++    let (u1, r) = advance(r, u1, 14893745087865234375);
++    let (u0, r) = advance(r, u0, 14893745087865234375);
++    nine(ref digits, r);
++
++    let r = u4;
++    let (u3, r) = advance(r, u3, 14893745087865234375);
++    let (u2, r) = advance(r, u2, 14893745087865234375);
++    let (u1, r) = advance(r, u1, 14893745087865234375);
++    let (u0, r) = advance(r, u0, 14893745087865234375);
++    nine(ref digits, r);
++
++    let r = u3;
++    let (u2, r) = advance(r, u2, 14893745087865234375);
++    let (u1, r) = advance(r, u1, 14893745087865234375);
++    let (u0, r) = advance(r, u0, 14893745087865234375);
++    nine(ref digits, r);
++
++    let r = u2;
++    let (u1, r) = advance(r, u1, 14893745087865234375);
++    let (u0, r) = advance(r, u0, 14893745087865234375);
++    nine(ref digits, r);
++
++    let r = u1;
++    let (u0, r) = advance(r, u0, 14893745087865234375);
++    nine(ref digits, r);
++    if u0 >= 14893745087865234375 { return None; }
++    nine(ref digits, u0);
+     Some(digits)
++}
++
++#[inline(never)]
++fn unpack31(ref chains: Array<u256>, ref bits: Span<u128>, ref digits: Span<u32>, mid: u128) {
++    let [w0, w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20, w21, w22, w23, w24, w25, w26, w27, w28, w29] = (*bits.multi_pop_front::<30>().unwrap()).unbox();
++    let [z0, z1, z2, z3, z4, z5, z6, z7, z8, z9, z10, z11, z12, z13, z14, z15, z16, z17, z18, z19, z20, z21, z22, z23, z24, z25, z26, z27, z28, z29, z30] = (*digits.multi_pop_front::<31>().unwrap()).unbox();
++    let (next, chunk) = DivRem::div_rem(w0, 0x1000000000000000000000000000000);
++    let (mid, bit) = DivRem::div_rem(mid, 2);
++    let (hi, coefficient) = DivRem::div_rem(z0, 128);
++    let lo = Into::<u128, felt252>::into(chunk) + (Into::<u128, felt252>::into(bit) + 2 * Into::<u32, felt252>::into(coefficient)) * 0x1000000000000000000000000000000;
++    chains.append(u256 { low: lo.try_into().unwrap(), high: hi.into() });
++    let _ = next;
++    let (next, chunk) = DivRem::div_rem(w1, 0x1000000000000000000000000000000);
++    let (mid, bit) = DivRem::div_rem(mid, 2);
++    let (hi, coefficient) = DivRem::div_rem(z1, 128);
++    let lo = Into::<u128, felt252>::into(chunk) + (Into::<u128, felt252>::into(bit) + 2 * Into::<u32, felt252>::into(coefficient)) * 0x1000000000000000000000000000000;
++    chains.append(u256 { low: lo.try_into().unwrap(), high: hi.into() });
++    let carry = next;
++    let (next, chunk) = DivRem::div_rem(w2, 0x10000000000000000000000000000);
++    let (mid, bit) = DivRem::div_rem(mid, 2);
++    let (hi, coefficient) = DivRem::div_rem(z2, 128);
++    let lo = Into::<u128, felt252>::into(chunk) * 0x100 + Into::<u128, felt252>::into(carry) + (Into::<u128, felt252>::into(bit) + 2 * Into::<u32, felt252>::into(coefficient)) * 0x1000000000000000000000000000000;
++    chains.append(u256 { low: lo.try_into().unwrap(), high: hi.into() });
++    let carry = next;
++    let (next, chunk) = DivRem::div_rem(w3, 0x10000000000000000000000000000);
++    let (mid, bit) = DivRem::div_rem(mid, 2);
++    let (hi, coefficient) = DivRem::div_rem(z3, 128);
++    let lo = Into::<u128, felt252>::into(chunk) * 0x100 + Into::<u128, felt252>::into(carry) + (Into::<u128, felt252>::into(bit) + 2 * Into::<u32, felt252>::into(coefficient)) * 0x1000000000000000000000000000000;
++    chains.append(u256 { low: lo.try_into().unwrap(), high: hi.into() });
++    let carry = next;
++    let (next, chunk) = DivRem::div_rem(w4, 0x100000000000000000000000000);
++    let (mid, bit) = DivRem::div_rem(mid, 2);
++    let (hi, coefficient) = DivRem::div_rem(z4, 128);
++    let lo = Into::<u128, felt252>::into(chunk) * 0x10000 + Into::<u128, felt252>::into(carry) + (Into::<u128, felt252>::into(bit) + 2 * Into::<u32, felt252>::into(coefficient)) * 0x1000000000000000000000000000000;
++    chains.append(u256 { low: lo.try_into().unwrap(), high: hi.into() });
++    let carry = next;
++    let (next, chunk) = DivRem::div_rem(w5, 0x100000000000000000000000000);
++    let (mid, bit) = DivRem::div_rem(mid, 2);
++    let (hi, coefficient) = DivRem::div_rem(z5, 128);
++    let lo = Into::<u128, felt252>::into(chunk) * 0x10000 + Into::<u128, felt252>::into(carry) + (Into::<u128, felt252>::into(bit) + 2 * Into::<u32, felt252>::into(coefficient)) * 0x1000000000000000000000000000000;
++    chains.append(u256 { low: lo.try_into().unwrap(), high: hi.into() });
++    let carry = next;
++    let (next, chunk) = DivRem::div_rem(w6, 0x1000000000000000000000000);
++    let (mid, bit) = DivRem::div_rem(mid, 2);
++    let (hi, coefficient) = DivRem::div_rem(z6, 128);
++    let lo = Into::<u128, felt252>::into(chunk) * 0x1000000 + Into::<u128, felt252>::into(carry) + (Into::<u128, felt252>::into(bit) + 2 * Into::<u32, felt252>::into(coefficient)) * 0x1000000000000000000000000000000;
++    chains.append(u256 { low: lo.try_into().unwrap(), high: hi.into() });
++    let carry = next;
++    let (next, chunk) = DivRem::div_rem(w7, 0x1000000000000000000000000);
++    let (mid, bit) = DivRem::div_rem(mid, 2);
++    let (hi, coefficient) = DivRem::div_rem(z7, 128);
++    let lo = Into::<u128, felt252>::into(chunk) * 0x1000000 + Into::<u128, felt252>::into(carry) + (Into::<u128, felt252>::into(bit) + 2 * Into::<u32, felt252>::into(coefficient)) * 0x1000000000000000000000000000000;
++    chains.append(u256 { low: lo.try_into().unwrap(), high: hi.into() });
++    let carry = next;
++    let (next, chunk) = DivRem::div_rem(w8, 0x10000000000000000000000);
++    let (mid, bit) = DivRem::div_rem(mid, 2);
++    let (hi, coefficient) = DivRem::div_rem(z8, 128);
++    let lo = Into::<u128, felt252>::into(chunk) * 0x100000000 + Into::<u128, felt252>::into(carry) + (Into::<u128, felt252>::into(bit) + 2 * Into::<u32, felt252>::into(coefficient)) * 0x1000000000000000000000000000000;
++    chains.append(u256 { low: lo.try_into().unwrap(), high: hi.into() });
++    let carry = next;
++    let (next, chunk) = DivRem::div_rem(w9, 0x10000000000000000000000);
++    let (mid, bit) = DivRem::div_rem(mid, 2);
++    let (hi, coefficient) = DivRem::div_rem(z9, 128);
++    let lo = Into::<u128, felt252>::into(chunk) * 0x100000000 + Into::<u128, felt252>::into(carry) + (Into::<u128, felt252>::into(bit) + 2 * Into::<u32, felt252>::into(coefficient)) * 0x1000000000000000000000000000000;
++    chains.append(u256 { low: lo.try_into().unwrap(), high: hi.into() });
++    let carry = next;
++    let (next, chunk) = DivRem::div_rem(w10, 0x100000000000000000000);
++    let (mid, bit) = DivRem::div_rem(mid, 2);
++    let (hi, coefficient) = DivRem::div_rem(z10, 128);
++    let lo = Into::<u128, felt252>::into(chunk) * 0x10000000000 + Into::<u128, felt252>::into(carry) + (Into::<u128, felt252>::into(bit) + 2 * Into::<u32, felt252>::into(coefficient)) * 0x1000000000000000000000000000000;
++    chains.append(u256 { low: lo.try_into().unwrap(), high: hi.into() });
++    let carry = next;
++    let (next, chunk) = DivRem::div_rem(w11, 0x100000000000000000000);
++    let (mid, bit) = DivRem::div_rem(mid, 2);
++    let (hi, coefficient) = DivRem::div_rem(z11, 128);
++    let lo = Into::<u128, felt252>::into(chunk) * 0x10000000000 + Into::<u128, felt252>::into(carry) + (Into::<u128, felt252>::into(bit) + 2 * Into::<u32, felt252>::into(coefficient)) * 0x1000000000000000000000000000000;
++    chains.append(u256 { low: lo.try_into().unwrap(), high: hi.into() });
++    let carry = next;
++    let (next, chunk) = DivRem::div_rem(w12, 0x1000000000000000000);
++    let (mid, bit) = DivRem::div_rem(mid, 2);
++    let (hi, coefficient) = DivRem::div_rem(z12, 128);
++    let lo = Into::<u128, felt252>::into(chunk) * 0x1000000000000 + Into::<u128, felt252>::into(carry) + (Into::<u128, felt252>::into(bit) + 2 * Into::<u32, felt252>::into(coefficient)) * 0x1000000000000000000000000000000;
++    chains.append(u256 { low: lo.try_into().unwrap(), high: hi.into() });
++    let carry = next;
++    let (next, chunk) = DivRem::div_rem(w13, 0x1000000000000000000);
++    let (mid, bit) = DivRem::div_rem(mid, 2);
++    let (hi, coefficient) = DivRem::div_rem(z13, 128);
++    let lo = Into::<u128, felt252>::into(chunk) * 0x1000000000000 + Into::<u128, felt252>::into(carry) + (Into::<u128, felt252>::into(bit) + 2 * Into::<u32, felt252>::into(coefficient)) * 0x1000000000000000000000000000000;
++    chains.append(u256 { low: lo.try_into().unwrap(), high: hi.into() });
++    let carry = next;
++    let (next, chunk) = DivRem::div_rem(w14, 0x10000000000000000);
++    let (mid, bit) = DivRem::div_rem(mid, 2);
++    let (hi, coefficient) = DivRem::div_rem(z14, 128);
++    let lo = Into::<u128, felt252>::into(chunk) * 0x100000000000000 + Into::<u128, felt252>::into(carry) + (Into::<u128, felt252>::into(bit) + 2 * Into::<u32, felt252>::into(coefficient)) * 0x1000000000000000000000000000000;
++    chains.append(u256 { low: lo.try_into().unwrap(), high: hi.into() });
++    let carry = next;
++    let (next, chunk) = DivRem::div_rem(w15, 0x10000000000000000);
++    let (mid, bit) = DivRem::div_rem(mid, 2);
++    let (hi, coefficient) = DivRem::div_rem(z15, 128);
++    let lo = Into::<u128, felt252>::into(chunk) * 0x100000000000000 + Into::<u128, felt252>::into(carry) + (Into::<u128, felt252>::into(bit) + 2 * Into::<u32, felt252>::into(coefficient)) * 0x1000000000000000000000000000000;
++    chains.append(u256 { low: lo.try_into().unwrap(), high: hi.into() });
++    let carry = next;
++    let (next, chunk) = DivRem::div_rem(w16, 0x100000000000000);
++    let (mid, bit) = DivRem::div_rem(mid, 2);
++    let (hi, coefficient) = DivRem::div_rem(z16, 128);
++    let lo = Into::<u128, felt252>::into(chunk) * 0x10000000000000000 + Into::<u128, felt252>::into(carry) + (Into::<u128, felt252>::into(bit) + 2 * Into::<u32, felt252>::into(coefficient)) * 0x1000000000000000000000000000000;
++    chains.append(u256 { low: lo.try_into().unwrap(), high: hi.into() });
++    let carry = next;
++    let (next, chunk) = DivRem::div_rem(w17, 0x100000000000000);
++    let (mid, bit) = DivRem::div_rem(mid, 2);
++    let (hi, coefficient) = DivRem::div_rem(z17, 128);
++    let lo = Into::<u128, felt252>::into(chunk) * 0x10000000000000000 + Into::<u128, felt252>::into(carry) + (Into::<u128, felt252>::into(bit) + 2 * Into::<u32, felt252>::into(coefficient)) * 0x1000000000000000000000000000000;
++    chains.append(u256 { low: lo.try_into().unwrap(), high: hi.into() });
++    let carry = next;
++    let (next, chunk) = DivRem::div_rem(w18, 0x1000000000000);
++    let (mid, bit) = DivRem::div_rem(mid, 2);
++    let (hi, coefficient) = DivRem::div_rem(z18, 128);
++    let lo = Into::<u128, felt252>::into(chunk) * 0x1000000000000000000 + Into::<u128, felt252>::into(carry) + (Into::<u128, felt252>::into(bit) + 2 * Into::<u32, felt252>::into(coefficient)) * 0x1000000000000000000000000000000;
++    chains.append(u256 { low: lo.try_into().unwrap(), high: hi.into() });
++    let carry = next;
++    let (next, chunk) = DivRem::div_rem(w19, 0x1000000000000);
++    let (mid, bit) = DivRem::div_rem(mid, 2);
++    let (hi, coefficient) = DivRem::div_rem(z19, 128);
++    let lo = Into::<u128, felt252>::into(chunk) * 0x1000000000000000000 + Into::<u128, felt252>::into(carry) + (Into::<u128, felt252>::into(bit) + 2 * Into::<u32, felt252>::into(coefficient)) * 0x1000000000000000000000000000000;
++    chains.append(u256 { low: lo.try_into().unwrap(), high: hi.into() });
++    let carry = next;
++    let (next, chunk) = DivRem::div_rem(w20, 0x10000000000);
++    let (mid, bit) = DivRem::div_rem(mid, 2);
++    let (hi, coefficient) = DivRem::div_rem(z20, 128);
++    let lo = Into::<u128, felt252>::into(chunk) * 0x100000000000000000000 + Into::<u128, felt252>::into(carry) + (Into::<u128, felt252>::into(bit) + 2 * Into::<u32, felt252>::into(coefficient)) * 0x1000000000000000000000000000000;
++    chains.append(u256 { low: lo.try_into().unwrap(), high: hi.into() });
++    let carry = next;
++    let (next, chunk) = DivRem::div_rem(w21, 0x10000000000);
++    let (mid, bit) = DivRem::div_rem(mid, 2);
++    let (hi, coefficient) = DivRem::div_rem(z21, 128);
++    let lo = Into::<u128, felt252>::into(chunk) * 0x100000000000000000000 + Into::<u128, felt252>::into(carry) + (Into::<u128, felt252>::into(bit) + 2 * Into::<u32, felt252>::into(coefficient)) * 0x1000000000000000000000000000000;
++    chains.append(u256 { low: lo.try_into().unwrap(), high: hi.into() });
++    let carry = next;
++    let (next, chunk) = DivRem::div_rem(w22, 0x100000000);
++    let (mid, bit) = DivRem::div_rem(mid, 2);
++    let (hi, coefficient) = DivRem::div_rem(z22, 128);
++    let lo = Into::<u128, felt252>::into(chunk) * 0x10000000000000000000000 + Into::<u128, felt252>::into(carry) + (Into::<u128, felt252>::into(bit) + 2 * Into::<u32, felt252>::into(coefficient)) * 0x1000000000000000000000000000000;
++    chains.append(u256 { low: lo.try_into().unwrap(), high: hi.into() });
++    let carry = next;
++    let (next, chunk) = DivRem::div_rem(w23, 0x100000000);
++    let (mid, bit) = DivRem::div_rem(mid, 2);
++    let (hi, coefficient) = DivRem::div_rem(z23, 128);
++    let lo = Into::<u128, felt252>::into(chunk) * 0x10000000000000000000000 + Into::<u128, felt252>::into(carry) + (Into::<u128, felt252>::into(bit) + 2 * Into::<u32, felt252>::into(coefficient)) * 0x1000000000000000000000000000000;
++    chains.append(u256 { low: lo.try_into().unwrap(), high: hi.into() });
++    let carry = next;
++    let (next, chunk) = DivRem::div_rem(w24, 0x1000000);
++    let (mid, bit) = DivRem::div_rem(mid, 2);
++    let (hi, coefficient) = DivRem::div_rem(z24, 128);
++    let lo = Into::<u128, felt252>::into(chunk) * 0x1000000000000000000000000 + Into::<u128, felt252>::into(carry) + (Into::<u128, felt252>::into(bit) + 2 * Into::<u32, felt252>::into(coefficient)) * 0x1000000000000000000000000000000;
++    chains.append(u256 { low: lo.try_into().unwrap(), high: hi.into() });
++    let carry = next;
++    let (next, chunk) = DivRem::div_rem(w25, 0x1000000);
++    let (mid, bit) = DivRem::div_rem(mid, 2);
++    let (hi, coefficient) = DivRem::div_rem(z25, 128);
++    let lo = Into::<u128, felt252>::into(chunk) * 0x1000000000000000000000000 + Into::<u128, felt252>::into(carry) + (Into::<u128, felt252>::into(bit) + 2 * Into::<u32, felt252>::into(coefficient)) * 0x1000000000000000000000000000000;
++    chains.append(u256 { low: lo.try_into().unwrap(), high: hi.into() });
++    let carry = next;
++    let (next, chunk) = DivRem::div_rem(w26, 0x10000);
++    let (mid, bit) = DivRem::div_rem(mid, 2);
++    let (hi, coefficient) = DivRem::div_rem(z26, 128);
++    let lo = Into::<u128, felt252>::into(chunk) * 0x100000000000000000000000000 + Into::<u128, felt252>::into(carry) + (Into::<u128, felt252>::into(bit) + 2 * Into::<u32, felt252>::into(coefficient)) * 0x1000000000000000000000000000000;
++    chains.append(u256 { low: lo.try_into().unwrap(), high: hi.into() });
++    let carry = next;
++    let (next, chunk) = DivRem::div_rem(w27, 0x10000);
++    let (mid, bit) = DivRem::div_rem(mid, 2);
++    let (hi, coefficient) = DivRem::div_rem(z27, 128);
++    let lo = Into::<u128, felt252>::into(chunk) * 0x100000000000000000000000000 + Into::<u128, felt252>::into(carry) + (Into::<u128, felt252>::into(bit) + 2 * Into::<u32, felt252>::into(coefficient)) * 0x1000000000000000000000000000000;
++    chains.append(u256 { low: lo.try_into().unwrap(), high: hi.into() });
++    let carry = next;
++    let (next, chunk) = DivRem::div_rem(w28, 0x100);
++    let (mid, bit) = DivRem::div_rem(mid, 2);
++    let (hi, coefficient) = DivRem::div_rem(z28, 128);
++    let lo = Into::<u128, felt252>::into(chunk) * 0x10000000000000000000000000000 + Into::<u128, felt252>::into(carry) + (Into::<u128, felt252>::into(bit) + 2 * Into::<u32, felt252>::into(coefficient)) * 0x1000000000000000000000000000000;
++    chains.append(u256 { low: lo.try_into().unwrap(), high: hi.into() });
++    let carry = next;
++    let (next, chunk) = DivRem::div_rem(w29, 0x100);
++    let (mid, bit) = DivRem::div_rem(mid, 2);
++    let (hi, coefficient) = DivRem::div_rem(z29, 128);
++    let lo = Into::<u128, felt252>::into(chunk) * 0x10000000000000000000000000000 + Into::<u128, felt252>::into(carry) + (Into::<u128, felt252>::into(bit) + 2 * Into::<u32, felt252>::into(coefficient)) * 0x1000000000000000000000000000000;
++    chains.append(u256 { low: lo.try_into().unwrap(), high: hi.into() });
++    let carry = next;
++    let bit = mid;
++    let (hi, coefficient) = DivRem::div_rem(z30, 128);
++    let lo = Into::<u128, felt252>::into(carry) + (Into::<u128, felt252>::into(bit) + 2 * Into::<u32, felt252>::into(coefficient)) * 0x1000000000000000000000000000000;
++    chains.append(u256 { low: lo.try_into().unwrap(), high: hi.into() });
++}
++
++#[inline(never)]
++fn unpack9(ref chains: Array<u256>, ref bits: Span<u128>, ref digits: Span<u32>, mid: u128) {
++    let [w0, w1, w2, w3, w4, w5, w6, w7, w8] = (*bits.multi_pop_front::<9>().unwrap()).unbox();
++    let [z0, z1, z2, z3, z4, z5, z6, z7, z8] = (*digits.multi_pop_front::<9>().unwrap()).unbox();
++    let (next, chunk) = DivRem::div_rem(w0, 0x1000000000000000000000000000000);
++    let (mid, bit) = DivRem::div_rem(mid, 2);
++    let (hi, coefficient) = DivRem::div_rem(z0, 128);
++    let lo = Into::<u128, felt252>::into(chunk) + (Into::<u128, felt252>::into(bit) + 2 * Into::<u32, felt252>::into(coefficient)) * 0x1000000000000000000000000000000;
++    chains.append(u256 { low: lo.try_into().unwrap(), high: hi.into() });
++    let _ = next;
++    let (next, chunk) = DivRem::div_rem(w1, 0x1000000000000000000000000000000);
++    let (mid, bit) = DivRem::div_rem(mid, 2);
++    let (hi, coefficient) = DivRem::div_rem(z1, 128);
++    let lo = Into::<u128, felt252>::into(chunk) + (Into::<u128, felt252>::into(bit) + 2 * Into::<u32, felt252>::into(coefficient)) * 0x1000000000000000000000000000000;
++    chains.append(u256 { low: lo.try_into().unwrap(), high: hi.into() });
++    let carry = next;
++    let (next, chunk) = DivRem::div_rem(w2, 0x10000000000000000000000000000);
++    let (mid, bit) = DivRem::div_rem(mid, 2);
++    let (hi, coefficient) = DivRem::div_rem(z2, 128);
++    let lo = Into::<u128, felt252>::into(chunk) * 0x100 + Into::<u128, felt252>::into(carry) + (Into::<u128, felt252>::into(bit) + 2 * Into::<u32, felt252>::into(coefficient)) * 0x1000000000000000000000000000000;
++    chains.append(u256 { low: lo.try_into().unwrap(), high: hi.into() });
++    let carry = next;
++    let (next, chunk) = DivRem::div_rem(w3, 0x10000000000000000000000000000);
++    let (mid, bit) = DivRem::div_rem(mid, 2);
++    let (hi, coefficient) = DivRem::div_rem(z3, 128);
++    let lo = Into::<u128, felt252>::into(chunk) * 0x100 + Into::<u128, felt252>::into(carry) + (Into::<u128, felt252>::into(bit) + 2 * Into::<u32, felt252>::into(coefficient)) * 0x1000000000000000000000000000000;
++    chains.append(u256 { low: lo.try_into().unwrap(), high: hi.into() });
++    let carry = next;
++    let (next, chunk) = DivRem::div_rem(w4, 0x100000000000000000000000000);
++    let (mid, bit) = DivRem::div_rem(mid, 2);
++    let (hi, coefficient) = DivRem::div_rem(z4, 128);
++    let lo = Into::<u128, felt252>::into(chunk) * 0x10000 + Into::<u128, felt252>::into(carry) + (Into::<u128, felt252>::into(bit) + 2 * Into::<u32, felt252>::into(coefficient)) * 0x1000000000000000000000000000000;
++    chains.append(u256 { low: lo.try_into().unwrap(), high: hi.into() });
++    let carry = next;
++    let (next, chunk) = DivRem::div_rem(w5, 0x100000000000000000000000000);
++    let (mid, bit) = DivRem::div_rem(mid, 2);
++    let (hi, coefficient) = DivRem::div_rem(z5, 128);
++    let lo = Into::<u128, felt252>::into(chunk) * 0x10000 + Into::<u128, felt252>::into(carry) + (Into::<u128, felt252>::into(bit) + 2 * Into::<u32, felt252>::into(coefficient)) * 0x1000000000000000000000000000000;
++    chains.append(u256 { low: lo.try_into().unwrap(), high: hi.into() });
++    let carry = next;
++    let (next, chunk) = DivRem::div_rem(w6, 0x1000000000000000000000000);
++    let (mid, bit) = DivRem::div_rem(mid, 2);
++    let (hi, coefficient) = DivRem::div_rem(z6, 128);
++    let lo = Into::<u128, felt252>::into(chunk) * 0x1000000 + Into::<u128, felt252>::into(carry) + (Into::<u128, felt252>::into(bit) + 2 * Into::<u32, felt252>::into(coefficient)) * 0x1000000000000000000000000000000;
++    chains.append(u256 { low: lo.try_into().unwrap(), high: hi.into() });
++    let carry = next;
++    let (next, chunk) = DivRem::div_rem(w7, 0x1000000000000000000000000);
++    let (mid, bit) = DivRem::div_rem(mid, 2);
++    let (hi, coefficient) = DivRem::div_rem(z7, 128);
++    let lo = Into::<u128, felt252>::into(chunk) * 0x1000000 + Into::<u128, felt252>::into(carry) + (Into::<u128, felt252>::into(bit) + 2 * Into::<u32, felt252>::into(coefficient)) * 0x1000000000000000000000000000000;
++    chains.append(u256 { low: lo.try_into().unwrap(), high: hi.into() });
++    let carry = next;
++    let (next, chunk) = DivRem::div_rem(w8, 0x10000000000000000000000);
++    let bit = mid;
++    let (hi, coefficient) = DivRem::div_rem(z8, 128);
++    let lo = Into::<u128, felt252>::into(chunk) * 0x100000000 + Into::<u128, felt252>::into(carry) + (Into::<u128, felt252>::into(bit) + 2 * Into::<u32, felt252>::into(coefficient)) * 0x1000000000000000000000000000000;
++    chains.append(u256 { low: lo.try_into().unwrap(), high: hi.into() });
++    let _ = next;
+ }
+ 
+ pub fn decode(signature: Span<felt252>) -> Option<ParsedSig> {
+     let words = unpack_groups(signature)?;
+     let bits = words.span();
+     let digits = decode_small(bits)?;
+-    let top = read(bits, OFF_TOP, 80) | (Into::<u32, u128>::into(*digits.at(9)) * pow2(80));
+-    let r = read(bits, OFF_SALT, 88) | (Into::<u32, u128>::into(*digits.at(15)) * pow2(88));
+-
+-    let mut ctr = array![];
+-    let mut nonce = array![];
+-    let mut auth0_rem = array![];
+-    let mut layer = 0;
+-    while layer < 4 {
+-        ctr.append(*digits.at(layer));
+-        nonce.append(*digits.at(4 + layer));
+-        let high: u128 = (*digits.at(10 + layer)).into();
+-        auth0_rem.append(read(bits, OFF_CARRY + 104 * layer, 104) | (high * pow2(104)));
+-        layer += 1;
+-    }
+-    nonce.append(*digits.at(8));
++    let digits = digits.span();
++    let mut lanes = bits.slice(161, 7);
++    let [m0, m1, m2, m3, m4, m5, m6] = (*lanes.multi_pop_front::<7>().unwrap()).unbox();
++    let top: u128 = (Into::<u128, felt252>::into(((m4 / 0x10000000000) % 0x100000000000000000000)) + Into::<u32, felt252>::into(*digits.at(9)) * 0x100000000000000000000).try_into().unwrap();
++    let r: u128 = (Into::<u128, felt252>::into((m4 / 0x1000000000000000000000000000000)) + Into::<u128, felt252>::into((m5 % 0x100000000000000000000)) * 0x100 + Into::<u32, felt252>::into(*digits.at(15)) * 0x10000000000000000000000).try_into().unwrap();
++    let auth0: u128 = (Into::<u128, felt252>::into((m0 / 0x1000000000000000000000000000000)) + Into::<u128, felt252>::into((m1 % 0x1000000000000000000000000)) * 0x100 + Into::<u32, felt252>::into(*digits.at(10)) * 0x100000000000000000000000000).try_into().unwrap();
++    let auth1: u128 = (Into::<u128, felt252>::into((m1 / 0x1000000000000000000000000)) + Into::<u128, felt252>::into((m2 % 0x100000000000000000000)) * 0x1000000 + Into::<u32, felt252>::into(*digits.at(11)) * 0x100000000000000000000000000).try_into().unwrap();
++    let auth2: u128 = (Into::<u128, felt252>::into((m2 / 0x100000000000000000000)) + Into::<u128, felt252>::into((m3 % 0x100000000000000)) * 0x1000000000000 + Into::<u32, felt252>::into(*digits.at(12)) * 0x100000000000000000000000000).try_into().unwrap();
++    let auth3: u128 = (Into::<u128, felt252>::into((m3 / 0x100000000000000)) + Into::<u128, felt252>::into((m4 % 0x10000000000)) * 0x10000000000000000 + Into::<u32, felt252>::into(*digits.at(13)) * 0x100000000000000000000000000).try_into().unwrap();
++    let ctr = array![*digits.at(0), *digits.at(1), *digits.at(2), *digits.at(3)];
++    let nonce = array![*digits.at(4), *digits.at(5), *digits.at(6), *digits.at(7), *digits.at(8)];
++    let auth0_rem = array![auth0, auth1, auth2, auth3];
+ 
+     let mut chains = array![];
+-    let locations = CHAIN_READ;
+-    let locations = locations.span();
+-    let mut start = 0;
+-    let mut cursor = 0;
+-    let mut mid_low = read(bits, OFF_MID, 64);
+-    let mut mid_high = read(bits, OFF_MID + 64, 64);
+-    let mut extra: u32 = *digits.at(14);
+-    let mut index = 0;
+-    while index < N_CHAIN_LIKE {
+-        let (lane, divisor, head, tail, scale) = *locations.at(cursor);
+-        let offset = start + lane;
+-        let (first, _) = DivRem::div_rem(*bits.at(offset), divisor);
+-        let low = (first & head) | ((*bits.at(offset + 1) & tail) * scale);
+-        cursor += 1;
+-        if cursor == 31 {
+-            cursor = 0;
+-            start += 30;
+-        }
+-        let bit = if index < 64 {
+-            let (q, r) = DivRem::div_rem(mid_low, 2);
+-            mid_low = q;
+-            r
+-        } else if index < 128 {
+-            let (q, r) = DivRem::div_rem(mid_high, 2);
+-            mid_high = q;
+-            r
+-        } else {
+-            let (q, r) = DivRem::div_rem(extra, 2);
+-            extra = q;
+-            r.into()
+-        };
+-        let high: u128 = (*digits.at(16 + index)).into();
+-        let (carry, high) = DivRem::div_rem(high, 128);
+-        chains
+-            .append(
+-                u256 { low: low | (bit * MERKLE_UNIT) | (high * (2 * MERKLE_UNIT)), high: carry },
+-            );
+-        index += 1;
+-    }
+-
+-    let mut hi = array![];
+-    let mut slot = 0;
+-    while slot < N_MERKLE {
+-        hi.append(*digits.at(16 + N_CHAIN_LIKE + slot));
+-        slot += 1;
+-    }
++    let mut stream = bits;
++    let mut chain_digits = digits.slice(16, 133);
++    let mid: u128 = (Into::<u128, felt252>::into((m5 / 0x100000000000000000000)) + Into::<u128, felt252>::into((m6 % 0x1000000000000000000000)) * 0x10000000000).try_into().unwrap();
++    let (mid, part) = DivRem::div_rem(mid, 0x80000000);
++    unpack31(ref chains, ref stream, ref chain_digits, part);
++    let (mid, part) = DivRem::div_rem(mid, 0x80000000);
++    unpack31(ref chains, ref stream, ref chain_digits, part);
++    let (mid, part) = DivRem::div_rem(mid, 0x80000000);
++    unpack31(ref chains, ref stream, ref chain_digits, part);
++    unpack31(ref chains, ref stream, ref chain_digits, mid);
++    let tail = (Into::<u128, felt252>::into(((m6 / 0x1000000000000000000000) % 0x10)) + Into::<u32,felt252>::into(*digits.at(14)) * 16).try_into().unwrap();
++    unpack9(ref chains, ref stream, ref chain_digits, tail);
++
++    let mut last = digits.slice(149, 36);
++    let [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21, x22, x23, x24, x25, x26, x27, x28, x29, x30, x31, x32, x33, x34, x35] = (*last.multi_pop_front::<36>().unwrap()).unbox();
++    let hi = array![x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21, x22, x23, x24, x25, x26, x27, x28, x29, x30, x31, x32, x33, x34, x35];
+ 
+     Some(ParsedSig { r, ctr, nonce, auth_top_rem: top, auth0_rem, chains, hi, words })
+ }
+@@ -389,10 +937,17 @@
+ }
+ 
+ pub fn sibling(position: Position, sig: @ParsedSig, slot: u32, node: u256) -> u256 {
+-    let (offset, matched) = slot_layout(position, slot);
+-    let sent = read(sig.words.span(), OFF_STREAM + offset, 120 - matched);
+-    let high: u128 = (*sig.hi.at(slot)).into();
+-    u256 { low: high * MERKLE_UNIT | (sent * pow2(matched)) | (node.low & mask(matched)), high: 0 }
++    let slots = PROJECTIONS;
++    let (lane, divisor, head, tail, first_scale, second_scale, matched) =
++        *slots.span().at(shape(position) * N_MERKLE + slot);
++    let (first, _) = DivRem::div_rem(*sig.words.at(lane), divisor);
++    let second = *sig.words.at(lane + 1);
++    let high: felt252 = (*sig.hi.at(slot)).into();
++    let low: felt252 = high * 0x1000000000000000000000000000000
++        + Into::<u128, felt252>::into(first & head) * first_scale
++        + Into::<u128, felt252>::into(second & tail) * second_scale
++        + Into::<u128, felt252>::into(node.low & matched);
++    u256 { low: low.try_into().unwrap(), high: 0 }
+ }
+ 
+ pub fn layer_slot(position: Position, layer: u32) -> u32 {

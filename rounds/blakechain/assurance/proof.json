@@ -1,0 +1,87 @@
+{
+  "accepted": {
+    "blake2s": {
+      "chains": {
+        "absorb": 10,
+        "guard": 87,
+        "single": 73
+      },
+      "other": 92,
+      "steps": {
+        "absorb": 176,
+        "guard": 483,
+        "single": 1511
+      }
+    },
+    "blake2s-message-1": {
+      "chains": {
+        "absorb": 11,
+        "guard": 85,
+        "single": 70
+      },
+      "other": 92,
+      "steps": {
+        "absorb": 281,
+        "guard": 483,
+        "single": 1406
+      }
+    },
+    "blake2s-message-5": {
+      "chains": {
+        "absorb": 12,
+        "guard": 89,
+        "single": 73
+      },
+      "other": 92,
+      "steps": {
+        "absorb": 238,
+        "guard": 483,
+        "single": 1449
+      }
+    },
+    "blake2s-message-8": {
+      "chains": {
+        "absorb": 10,
+        "guard": 84,
+        "single": 71
+      },
+      "other": 92,
+      "steps": {
+        "absorb": 238,
+        "guard": 483,
+        "single": 1449
+      }
+    }
+  },
+  "lean": [
+    "'BlakeChain.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'BlakeChain.packed' depends on axioms: [propext, Quot.sound]",
+    "'BlakeChain.binding' depends on axioms: [propext, Quot.sound]",
+    "'BlakeChain.Call.header_value' depends on axioms: [propext, Quot.sound]",
+    "'BlakeChain.Call.decrement' depends on axioms: [propext, Quot.sound]",
+    "'BlakeChain.Call.read_checked' depends on axioms: [propext, Quot.sound]",
+    "'BlakeChain.chain' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'BlakeChain.sound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "rejected": {
+    "address": 675,
+    "after": 3375,
+    "counter": 675,
+    "digest": 5400,
+    "extension": 675,
+    "field-wrap": 675,
+    "frame": 10800,
+    "malformed-call": 40,
+    "output": 675,
+    "pointer": 675,
+    "remainder-range": 675,
+    "residue": 1350,
+    "special": 3,
+    "split": 1350,
+    "stale-input": 5400,
+    "stale-pair": 43,
+    "trunc": 1350,
+    "truncation": 675
+  },
+  "total": 34511
+}

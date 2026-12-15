@@ -1,0 +1,22 @@
+{
+  "main": {
+    "bytecode": 35588,
+    "compiled_hash": "0x6bd2f0ba95e5a316d3da09f11be18a7bc44673c90d5cf80365d33a4c04834e",
+    "sierra": 32109
+  },
+  "patched": {
+    "bytecode": 38534,
+    "compiled_hash": "0x1b4ae82eccf92665a55feb34ac980077196a7adacc2028b32bc3f707e01c68e",
+    "sierra": 34157
+  },
+  "stock": {
+    "bytecode": 45074,
+    "compiled_hash": "0x3c841f041e25ac03f7aa748cabb8bc09f47ff114176475797f2088c3aca1d74",
+    "sierra": 35055
+  },
+  "stock_patched": {
+    "bytecode": 56959,
+    "compiled_hash": "0x4f72001ca140777601876df335af1a8041ac241b91cea28e5775a0f73c7d860",
+    "sierra": 39900
+  }
+}

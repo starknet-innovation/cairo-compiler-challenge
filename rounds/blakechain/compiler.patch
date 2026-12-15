@@ -1,0 +1,323 @@
+diff --git a/crates/cairo-lang-casm/src/assembler.rs b/crates/cairo-lang-casm/src/assembler.rs
+index 038ddf2a6..ba9c4096d 100644
+--- a/crates/cairo-lang-casm/src/assembler.rs
++++ b/crates/cairo-lang-casm/src/assembler.rs
+@@ -62,6 +62,7 @@ pub enum OpcodeExtension {
+     Stone,
+     Blake2s,
+     Blake2sFinalize,
++    Blake2sChain,
+     QM31,
+ }
+ 
+@@ -231,6 +232,24 @@ impl Instruction {
+                     opcode_extension: OpcodeExtension::Stone,
+                 }
+             }
++            InstructionBody::Blake2sChain { descriptor, start, end } => {
++                assert!(self.inc_ap);
++                InstructionRepr {
++                    off0: descriptor.offset,
++                    off1: start.offset,
++                    off2: end.offset,
++                    imm: None,
++                    dst_register: descriptor.register,
++                    op0_register: start.register,
++                    op1_addr: end.register.to_op1_addr(),
++                    res: Res::Op1,
++                    pc_update: PcUpdate::Regular,
++                    ap_update: ApUpdate::Add1,
++                    fp_update: FpUpdate::Regular,
++                    opcode: Opcode::Nop,
++                    opcode_extension: OpcodeExtension::Blake2sChain,
++                }
++            }
+             InstructionBody::Blake2sCompress(insn) => {
+                 assert!(self.inc_ap);
+                 InstructionRepr {
+diff --git a/crates/cairo-lang-casm/src/encoder.rs b/crates/cairo-lang-casm/src/encoder.rs
+index b0354fb8f..f18b84530 100644
+--- a/crates/cairo-lang-casm/src/encoder.rs
++++ b/crates/cairo-lang-casm/src/encoder.rs
+@@ -124,6 +124,9 @@ impl InstructionRepr {
+             OpcodeExtension::Blake2sFinalize => {
+                 bigint_encoding |= BigInt::from(2) << OPCODE_EXT_OFFSET
+             }
++            OpcodeExtension::Blake2sChain => {
++                bigint_encoding |= BigInt::from(4) << OPCODE_EXT_OFFSET
++            }
+             OpcodeExtension::QM31 => bigint_encoding |= BigInt::from(3) << OPCODE_EXT_OFFSET,
+         };
+         if let Some(imm) = self.imm { vec![bigint_encoding, imm] } else { vec![bigint_encoding] }
+diff --git a/crates/cairo-lang-casm/src/encoder_test.rs b/crates/cairo-lang-casm/src/encoder_test.rs
+index db3f30980..55d0c9b07 100644
+--- a/crates/cairo-lang-casm/src/encoder_test.rs
++++ b/crates/cairo-lang-casm/src/encoder_test.rs
+@@ -115,6 +115,19 @@ fn test_encode_multiple(casm: CasmContext, expected: Vec<i128>) {
+     assert_eq!(enc, exp);
+ }
+ 
++#[test_case(
++    Instruction::new(
++        InstructionBody::Blake2sChain {
++            descriptor: cell_ref!([fp + -1]),
++            start: cell_ref!([fp + 0]),
++            end: cell_ref!([ap + 0]),
++        },
++        true,
++    ),
++    0x2_0813_8000_8000_7fff,
++    None;
++    "blake2s_chain descriptor fp minus one, start fp, end ap"
++)]
+ #[test_case(
+     Instruction::new(
+         InstructionBody::Blake2sCompress(Blake2sCompressInstruction {
+diff --git a/crates/cairo-lang-casm/src/instructions.rs b/crates/cairo-lang-casm/src/instructions.rs
+index 8c05e1c82..42c5316e7 100644
+--- a/crates/cairo-lang-casm/src/instructions.rs
++++ b/crates/cairo-lang-casm/src/instructions.rs
+@@ -20,6 +20,12 @@ pub enum InstructionBody {
+     Jump(JumpInstruction),
+     Ret(RetInstruction),
+     Blake2sCompress(Blake2sCompressInstruction),
++    /// Experimental Perseverance opcode. Output pointer in [ap].
++    Blake2sChain {
++        descriptor: CellRef,
++        start: CellRef,
++        end: CellRef,
++    },
+ }
+ impl InstructionBody {
+     pub fn op_size(&self) -> usize {
+@@ -31,6 +37,7 @@ impl InstructionBody {
+             InstructionBody::Jnz(insn) => insn.op_size(),
+             InstructionBody::Ret(insn) => insn.op_size(),
+             InstructionBody::Blake2sCompress(insn) => insn.op_size(),
++            InstructionBody::Blake2sChain { .. } => 1,
+         }
+     }
+ }
+@@ -45,6 +52,9 @@ impl Display for InstructionBody {
+             InstructionBody::Jump(insn) => write!(f, "{insn}",),
+             InstructionBody::Ret(insn) => write!(f, "{insn}",),
+             InstructionBody::Blake2sCompress(insn) => write!(f, "{insn}",),
++            InstructionBody::Blake2sChain { descriptor, start, end } => {
++                write!(f, "blake2s_chain {descriptor}, {start}, {end}")
++            }
+         }
+     }
+ }
+diff --git a/crates/cairo-lang-sierra-ap-change/src/core_libfunc_ap_change.rs b/crates/cairo-lang-sierra-ap-change/src/core_libfunc_ap_change.rs
+index 6b7f79a7f..226b2fc8b 100644
+--- a/crates/cairo-lang-sierra-ap-change/src/core_libfunc_ap_change.rs
++++ b/crates/cairo-lang-sierra-ap-change/src/core_libfunc_ap_change.rs
+@@ -489,7 +489,8 @@ pub fn core_libfunc_ap_change<InfoProvider: InvocationApChangeInfoProvider>(
+             IntRangeConcreteLibfunc::PopFront(_) => vec![ApChange::Known(1), ApChange::Known(1)],
+         },
+         Blake(libfunc) => match libfunc {
+-            BlakeConcreteLibfunc::Blake2sCompress(_)
++            BlakeConcreteLibfunc::Blake2sChain(_)
++            | BlakeConcreteLibfunc::Blake2sCompress(_)
+             | BlakeConcreteLibfunc::Blake2sFinalize(_)
+             | BlakeConcreteLibfunc::Blake2sCompressGuarantees(_)
+             | BlakeConcreteLibfunc::Blake2sFinalizeGuarantees(_) => {
+diff --git a/crates/cairo-lang-sierra-gas/src/core_libfunc_cost_base.rs b/crates/cairo-lang-sierra-gas/src/core_libfunc_cost_base.rs
+index 44c4dedbe..3cdbe9dfd 100644
+--- a/crates/cairo-lang-sierra-gas/src/core_libfunc_cost_base.rs
++++ b/crates/cairo-lang-sierra-gas/src/core_libfunc_cost_base.rs
+@@ -686,6 +686,11 @@ pub fn core_libfunc_cost(
+                 vec![ConstCost::steps(2).into(), ConstCost::steps(2).into()]
+             }
+         },
++        // Experimental upper bound only. Never discount a dynamic count based on a hint.
++        Blake(BlakeConcreteLibfunc::Blake2sChain(_)) => vec![BranchCost::Regular {
++            const_cost: ConstCost::steps(1),
++            pre_cost: PreCost::n_builtins(CostTokenType::Blake, 53),
++        }],
+         Blake(
+             BlakeConcreteLibfunc::Blake2sCompress(_)
+             | BlakeConcreteLibfunc::Blake2sFinalize(_)
+diff --git a/crates/cairo-lang-sierra-to-casm/Cargo.toml b/crates/cairo-lang-sierra-to-casm/Cargo.toml
+index 20e95603a..37f0df033 100644
+--- a/crates/cairo-lang-sierra-to-casm/Cargo.toml
++++ b/crates/cairo-lang-sierra-to-casm/Cargo.toml
+@@ -30,3 +30,4 @@ tracing.workspace = true
+ 
+ [features]
+ testing = []
++perseverance-blake-chain = []
+diff --git a/crates/cairo-lang-sierra-to-casm/src/compiler_test.rs b/crates/cairo-lang-sierra-to-casm/src/compiler_test.rs
+index 897f7c8b9..ddfe2c51d 100644
+--- a/crates/cairo-lang-sierra-to-casm/src/compiler_test.rs
++++ b/crates/cairo-lang-sierra-to-casm/src/compiler_test.rs
+@@ -839,3 +839,45 @@ fn compiler_errors(
+     };
+     TestRunnerResult::success(OrderedHashMap::from([("error".into(), error_str)]))
+ }
++
++#[test]
++fn checked_chain_requires_opt_in_and_a_typed_pair_snapshot() {
++    use cairo_lang_casm::instructions::InstructionBody;
++    use cairo_lang_sierra::extensions::gas::CostTokenType;
++
++    let sierra = indoc! {"
++        type u32 = u32;
++        type D = Struct<ut@Tuple, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32>;
++        type P = Struct<ut@Tuple, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32>;
++        type N = Struct<ut@Tuple, u32, u32, u32, u32, u32>;
++        type Descriptor = Box<D>;
++        type Rows = Array<P>;
++        type Pairs = Snapshot<Rows>;
++        type Output = Box<N>;
++        libfunc chain = blake2s_chain;
++
++        chain([0], [1]) -> ([2]);
++        return([2]);
++
++        test_program@0([0]: Descriptor, [1]: Pairs) -> (Output);
++    "};
++    let program = ProgramParser::new().parse(sierra).unwrap();
++    let info = ProgramRegistryInfo::new(&program).unwrap();
++    let metadata = calc_metadata(&program, &info, Default::default()).unwrap();
++    let costs = &metadata.gas_info.function_costs[&program.funcs[0].id];
++    assert_eq!(costs[&CostTokenType::Blake], 53);
++    let config = SierraToCasmConfig { gas_usage_check: true, max_bytecode_size: 2 };
++    let result = compile(&program, &info, &metadata, config);
++    if cfg!(feature = "perseverance-blake-chain") {
++        let code = result.unwrap().instructions;
++        assert_eq!(code.len(), 2);
++        assert!(matches!(code[0].body, InstructionBody::Blake2sChain { .. }));
++        assert!(code[0].inc_ap);
++        assert_eq!(code[0].hints.len(), 1);
++    } else {
++        assert!(result.unwrap_err().to_string().contains("Perseverance"));
++    }
++    // Changing the table shape must fail before execution.
++    let wrong = ProgramParser::new().parse(&sierra.replace("Array<P>", "Array<N>")).unwrap();
++    assert!(ProgramRegistryInfo::new(&wrong).is_err());
++}
+diff --git a/crates/cairo-lang-sierra-to-casm/src/invocations/blake.rs b/crates/cairo-lang-sierra-to-casm/src/invocations/blake.rs
+index 37b4abf21..0e667c8a0 100644
+--- a/crates/cairo-lang-sierra-to-casm/src/invocations/blake.rs
++++ b/crates/cairo-lang-sierra-to-casm/src/invocations/blake.rs
+@@ -8,12 +8,13 @@ use cairo_lang_sierra::extensions::blake::BlakeConcreteLibfunc;
+ use super::{CompiledInvocation, CompiledInvocationBuilder, InvocationError};
+ use crate::references::ReferenceExpression;
+ 
+-/// Builds instructions for Sierra bool operations.
++/// Builds instructions for Sierra BLAKE2s operations.
+ pub fn build(
+     libfunc: &BlakeConcreteLibfunc,
+     builder: CompiledInvocationBuilder<'_>,
+ ) -> Result<CompiledInvocation, InvocationError> {
+     match libfunc {
++        BlakeConcreteLibfunc::Blake2sChain(_) => build_chain(builder),
+         BlakeConcreteLibfunc::Blake2sCompress(_)
+         | BlakeConcreteLibfunc::Blake2sCompressGuarantees(_) => build_compress(builder, false),
+         BlakeConcreteLibfunc::Blake2sFinalize(_)
+@@ -21,6 +22,34 @@ pub fn build(
+     }
+ }
+ 
++/// Only a target that enforces the full checked transition may opt in.
++fn build_chain(
++    builder: CompiledInvocationBuilder<'_>,
++) -> Result<CompiledInvocation, InvocationError> {
++    if !cfg!(feature = "perseverance-blake-chain") {
++        return Err(InvocationError::NotImplementedStr {
++            invocation: builder.invocation.clone(),
++            message: "blake2s_chain requires the Perseverance chain extension".into(),
++        });
++    }
++    let [desc, pairs] = builder.try_get_refs()?;
++    let [start, end] = pairs.try_unpack()?;
++    let (Some(descriptor), Some(start), Some(end)) =
++        (desc.try_unpack_single()?.to_deref(), start.to_deref(), end.to_deref())
++    else {
++        return Err(InvocationError::InvalidReferenceExpressionForArgument);
++    };
++    let hint =
++        CoreHint::AllocConstantSize { dst: cell_ref!([ap]), size: ResOperand::Immediate(5.into()) };
++    let instruction = Instruction {
++        hints: vec![hint.into()],
++        body: InstructionBody::Blake2sChain { descriptor, start, end },
++        inc_ap: true,
++    };
++    let output = ReferenceExpression::from_cell(CellExpression::Deref(cell_ref!([ap - 1])));
++    Ok(builder.build(vec![instruction], vec![], [[output].into_iter()].into_iter()))
++}
++
+ /// Handles instructions for blake2s compression.
+ fn build_compress(
+     builder: CompiledInvocationBuilder<'_>,
+diff --git a/crates/cairo-lang-sierra/src/extensions/modules/blake.rs b/crates/cairo-lang-sierra/src/extensions/modules/blake.rs
+index 990e84950..f261b5541 100644
+--- a/crates/cairo-lang-sierra/src/extensions/modules/blake.rs
++++ b/crates/cairo-lang-sierra/src/extensions/modules/blake.rs
+@@ -1,8 +1,10 @@
+ use num_bigint::BigInt;
+ 
++use super::array::ArrayType;
+ use super::bounded_int::bounded_int_guarantee_ty;
+ use super::boxing::box_ty;
+ use super::int::unsigned::Uint32Type;
++use super::snapshot::snapshot_ty;
+ use super::utils::fixed_size_array_ty;
+ use crate::define_libfunc_hierarchy;
+ use crate::extensions::lib_func::{
+@@ -27,6 +29,7 @@ impl NoGenericArgsGenericType for Blake2sState {
+ 
+ define_libfunc_hierarchy! {
+     pub enum BlakeLibfunc {
++        Blake2sChain(Blake2sChainLibFunc),
+         Blake2sCompress(Blake2sCompressLibFunc),
+         Blake2sFinalize(Blake2sFinalizeLibFunc),
+         Blake2sCompressGuarantees(Blake2sCompressGuaranteesLibFunc),
+@@ -34,6 +37,34 @@ define_libfunc_hierarchy! {
+     }, BlakeConcreteLibfunc
+ }
+ 
++/// Experimental SHRiNCS chain. The target checks the descriptor, pair
++/// cursor, native compression inputs, reductions and final five words.
++#[derive(Default)]
++pub struct Blake2sChainLibFunc {}
++impl NoGenericArgsGenericLibfunc for Blake2sChainLibFunc {
++    const STR_ID: &'static str = "blake2s_chain";
++
++    fn specialize_signature(
++        &self,
++        context: &dyn SignatureSpecializationContext,
++    ) -> Result<LibfuncSignature, SpecializationError> {
++        let word = context.get_concrete_type(Uint32Type::id(), &[])?;
++        let words = |count| fixed_size_array_ty(context, word.clone(), count);
++        let descriptor = box_ty(context, words(12)?)?;
++        let pairs =
++            snapshot_ty(context, context.get_wrapped_concrete_type(ArrayType::id(), words(10)?)?)?;
++        let output = box_ty(context, words(5)?)?;
++        Ok(LibfuncSignature::new_non_branch(
++            vec![descriptor, pairs],
++            vec![OutputVarInfo {
++                ty: output,
++                ref_info: OutputVarReferenceInfo::NewTempVar { idx: 0 },
++            }],
++            SierraApChange::Known { new_vars_only: true },
++        ))
++    }
++}
++
+ /// Libfunc for the Blake2s compress function.
+ #[derive(Default)]
+ pub struct Blake2sCompressLibFunc {}
+diff --git a/crates/cairo-lang-starknet-classes/src/allowed_libfuncs_lists/all.json b/crates/cairo-lang-starknet-classes/src/allowed_libfuncs_lists/all.json
+index af7756ec0..1491c0e73 100644
+--- a/crates/cairo-lang-starknet-classes/src/allowed_libfuncs_lists/all.json
++++ b/crates/cairo-lang-starknet-classes/src/allowed_libfuncs_lists/all.json
+@@ -14,6 +14,7 @@
+         "array_snapshot_pop_back",
+         "array_snapshot_pop_front",
+         "bitwise",
++        "blake2s_chain",
+         "blake2s_compress",
+         "blake2s_compress_guarantees",
+         "blake2s_finalize",

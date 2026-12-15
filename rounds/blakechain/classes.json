@@ -1,0 +1,155 @@
+{
+  "classes": {
+    "chain": {
+      "casm_words": 34996,
+      "compiled_class_hash": "0x7d6fca42345089c130b4357208b412227f7790e2b0e492007bc17733d30d070",
+      "requires_experimental_extension_4": true,
+      "sha256": {
+        "casm.json": "319cc0c9858a04327468e53e20d1b5ade8cfd19d4cf518bcaba2fc5b407d096e",
+        "sierra.json": "291a234a8f0fb2d970f8cf4b6be4d235029592d0f41b015515d663877ebe579e"
+      },
+      "sierra_class_hash": "0x4469a6ee3ec8118ae4fba7d109cb35e59174838f8507aafd44a1c23fdcdf5bb",
+      "sierra_words": 30638,
+      "test_runner": {
+        "builtin.bitwise_builtin": 2373,
+        "builtin.range_check_builtin": 27369,
+        "gas": 52744478,
+        "holes": 7824,
+        "steps": 170022,
+        "syscall.GetExecutionInfo": 3,
+        "syscall.StorageRead": 1,
+        "syscall.StorageWrite": 1
+      }
+    },
+    "decoded": {
+      "casm_words": 40146,
+      "compiled_class_hash": "0x2314174e895f6122d7c6c00feaefeebaed5e133f9a393fcb7317148e1c0e562",
+      "requires_experimental_extension_4": true,
+      "sha256": {
+        "casm.json": "1cd0b647ccfcd9b2c44b42dbfdb142edef2afb970e3a8f535db7253c6c2bdb71",
+        "sierra.json": "c30b9354ddda60c252a6bf51f76b17484d84a73d2d0f56a9dd08cc68f344bfb9"
+      },
+      "sierra_class_hash": "0x36bc7ab41f3828b2330ea30606b43cf3cecfefd53f293d92d57cc47ac86c32",
+      "sierra_words": 34131,
+      "test_runner": {
+        "builtin.bitwise_builtin": 1589,
+        "builtin.range_check_builtin": 16284,
+        "gas": 44227863,
+        "holes": 3161,
+        "steps": 98949,
+        "syscall.GetExecutionInfo": 3,
+        "syscall.StorageRead": 1,
+        "syscall.StorageWrite": 1
+      }
+    },
+    "integrated": {
+      "casm_words": 35588,
+      "compiled_class_hash": "0x6bd2f0ba95e5a316d3da09f11be18a7bc44673c90d5cf80365d33a4c04834e",
+      "requires_experimental_extension_4": false,
+      "sha256": {
+        "casm.json": "24c622d11a333c14ac0f21698a109e7b29a9c24fccebfca8148aa58394651c66",
+        "sierra.json": "36552de338768536913cab6afd538ded9492c1bca19bf541cb73555a12e05c01"
+      },
+      "sierra_class_hash": "0x3f5f0b0f80a1f165e0ec690f385db31dcbd709d1e53b3491c3ee6e4dfb9101e",
+      "sierra_words": 32109,
+      "test_runner": {
+        "builtin.bitwise_builtin": 2373,
+        "builtin.range_check_builtin": 55999,
+        "gas": 49637760,
+        "holes": 14018,
+        "steps": 364628,
+        "syscall.GetExecutionInfo": 3,
+        "syscall.StorageRead": 1,
+        "syscall.StorageWrite": 1
+      }
+    },
+    "paired": {
+      "casm_words": 41418,
+      "compiled_class_hash": "0x72c7a568937b31f92b67539cd1a58f2887aa2cd5409846071cad1e80e6e4737",
+      "requires_experimental_extension_4": true,
+      "sha256": {
+        "casm.json": "e7e537f9439aaa89fa4ffd6694bfcc515090451d05096243fa685f8fdda2478b",
+        "sierra.json": "fe8103f2691c1a5c07ba5a64c079a284765cd243621dceb542c4d32d96403288"
+      },
+      "sierra_class_hash": "0x26b9a1566b3bf1c90a2087b7b49c5086fcb5cd89597af8767c3f06b2b159125",
+      "sierra_words": 34727,
+      "test_runner": {
+        "builtin.bitwise_builtin": 1506,
+        "builtin.range_check_builtin": 14879,
+        "gas": 43285174,
+        "holes": 3336,
+        "steps": 90972,
+        "syscall.GetExecutionInfo": 3,
+        "syscall.StorageRead": 1,
+        "syscall.StorageWrite": 1
+      }
+    },
+    "portable": {
+      "casm_words": 42006,
+      "compiled_class_hash": "0x3f791308629061b2f534b25da05c084db23f469f03a9763bcf889f586b1e67f",
+      "requires_experimental_extension_4": false,
+      "sha256": {
+        "casm.json": "ace58313a84a9d18db76ca76dc8624f651093ab07e940a70da6e3fc9ae07bad0",
+        "sierra.json": "4aa76adfc94eaa94afce3bd271cda1971a80aae05149ddfde6a7381da2b99141"
+      },
+      "sierra_class_hash": "0x8361225b68db5903c4bfb7054cf04da4718d1da36abf24274a4cf626bc3f77",
+      "sierra_words": 35295,
+      "test_runner": {
+        "builtin.bitwise_builtin": 1506,
+        "builtin.range_check_builtin": 43509,
+        "gas": 40179386,
+        "holes": 9623,
+        "steps": 285578,
+        "syscall.GetExecutionInfo": 3,
+        "syscall.StorageRead": 1,
+        "syscall.StorageWrite": 1
+      }
+    },
+    "rank": {
+      "casm_words": 37200,
+      "compiled_class_hash": "0x1481b3b6dd9ebd00da2694ab66ac4a65a924a221a81e9039e757a6db0956517",
+      "requires_experimental_extension_4": true,
+      "sha256": {
+        "casm.json": "cbd58006e3c2e48423f5318d911fa024ead5b73244c790c11378547791bcde61",
+        "sierra.json": "891ac304a0c67029ff6d89705b09c0664482333db686bd43d5e5f2f107499753"
+      },
+      "sierra_class_hash": "0x1224036cbf17d55d853dd3b7cddf12364fbaaa25f69fc962d06595fb2288ace",
+      "sierra_words": 31152,
+      "test_runner": {
+        "builtin.bitwise_builtin": 2373,
+        "builtin.range_check_builtin": 24431,
+        "gas": 50986448,
+        "holes": 7897,
+        "steps": 154491,
+        "syscall.GetExecutionInfo": 3,
+        "syscall.StorageRead": 1,
+        "syscall.StorageWrite": 1
+      }
+    },
+    "stock": {
+      "casm_words": 45074,
+      "compiled_class_hash": "0x3c841f041e25ac03f7aa748cabb8bc09f47ff114176475797f2088c3aca1d74",
+      "requires_experimental_extension_4": false,
+      "sha256": {
+        "casm.json": "97001ac8cce9a08a2c3f5a8563d2e1caa47f3538bfc450ecc67c2f3c48bdec06",
+        "sierra.json": "38df297990edc2b34a571aa176ad0bc3bf6511a3fc08025a49d7dda7601422d7"
+      },
+      "sierra_class_hash": "0x331aee9526a1d144d9676b8adea46b93550d300e1669ad0fbf48a906b7ea6ab",
+      "sierra_words": 35055,
+      "test_runner": {
+        "builtin.bitwise_builtin": 2373,
+        "builtin.range_check_builtin": 82814,
+        "gas": 61744950,
+        "holes": 16443,
+        "steps": 462057,
+        "syscall.GetExecutionInfo": 3,
+        "syscall.StorageRead": 1,
+        "syscall.StorageWrite": 1
+      }
+    }
+  },
+  "compiler_patch": "cca522f89d68b66b1318b27d43fb49ee8240fa394900d6fc718b1077e3e5c0a5",
+  "integrated": "953a81ec181d48684dd4ba1b85e6357a47274213",
+  "jezero": "43eb5c4cdb424fe5ca18fadb52fbabe0d2b13aeb",
+  "stock": "5972a12ede7ef3e197da187f10c5ff20ca47278b"
+}
