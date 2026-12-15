@@ -1,0 +1,308 @@
+{
+  "base": {
+    "sizes": {},
+    "source": "4ad00f23a4caca36a2926c79210cfb35db4c704c0ecef30bf2164ecef4bee155",
+    "validation": {
+      "builtin.bitwise_builtin": 1231,
+      "builtin.range_check_builtin": 9316,
+      "gas": 39953799,
+      "holes": 1906,
+      "steps": 64653,
+      "syscall.GetExecutionInfo": 3,
+      "syscall.StorageRead": 1,
+      "syscall.StorageWrite": 1
+    }
+  },
+  "no_z": {
+    "sizes": {},
+    "source": "70b4efe8af51908d8eba5c26bc3aad63c921d731f1d88b447b5c0791a66b07bf",
+    "validation": {
+      "builtin.bitwise_builtin": 1231,
+      "builtin.range_check_builtin": 9582,
+      "gas": 39908689,
+      "holes": 1835,
+      "steps": 64116,
+      "syscall.GetExecutionInfo": 3,
+      "syscall.StorageRead": 1,
+      "syscall.StorageWrite": 1
+    }
+  },
+  "pb": {
+    "sizes": {},
+    "source": "8c3fa7d0df1c0fbdd41ef4ce94a0bff6b7f88aad67166df754c737b1594bf32f",
+    "validation": {
+      "builtin.bitwise_builtin": 969,
+      "builtin.range_check_builtin": 9966,
+      "gas": 39904203,
+      "holes": 2470,
+      "steps": 64257,
+      "syscall.GetExecutionInfo": 3,
+      "syscall.StorageRead": 1,
+      "syscall.StorageWrite": 1
+    }
+  },
+  "pi": {
+    "sizes": {
+      "casm.json": 50884,
+      "sierra.json": 41211
+    },
+    "source": "6ec53cfd1a6b712f3700976e621984adbcf7e76879551c9393e061b5a93b7e2e",
+    "validation": {
+      "builtin.bitwise_builtin": 969,
+      "builtin.range_check_builtin": 10284,
+      "gas": 39643943,
+      "holes": 1367,
+      "steps": 63167,
+      "syscall.GetExecutionInfo": 3,
+      "syscall.StorageRead": 1,
+      "syscall.StorageWrite": 1
+    }
+  },
+  "pilam": {
+    "sizes": {},
+    "source": "7cf7efdcfb6ed7b87ebe29765469cd281af25f188f7967f6c35b89883d5bc831",
+    "validation": {
+      "builtin.bitwise_builtin": 1102,
+      "builtin.range_check_builtin": 9954,
+      "gas": 39669462,
+      "holes": 1375,
+      "steps": 62871,
+      "syscall.GetExecutionInfo": 3,
+      "syscall.StorageRead": 1,
+      "syscall.StorageWrite": 1
+    }
+  },
+  "pilhxn": {
+    "sizes": {
+      "casm.json": 53307,
+      "sierra.json": 42789
+    },
+    "source": "c491c3eb42bae7816b370a1ded1ae40c178510143a7fa784329d250826e15f17",
+    "validation": {
+      "builtin.bitwise_builtin": 969,
+      "builtin.range_check_builtin": 10239,
+      "gas": 39569063,
+      "holes": 1230,
+      "steps": 62453,
+      "syscall.GetExecutionInfo": 3,
+      "syscall.StorageRead": 1,
+      "syscall.StorageWrite": 1
+    }
+  },
+  "pilmdxh": {
+    "sizes": {},
+    "source": "7dbef16fb6b87e4b3f0d1afdee640f1c648c9ebc8ad2ab9a53d17622c6389e17",
+    "validation": {
+      "builtin.bitwise_builtin": 1102,
+      "builtin.range_check_builtin": 9924,
+      "gas": 39605852,
+      "holes": 1230,
+      "steps": 62266,
+      "syscall.GetExecutionInfo": 3,
+      "syscall.StorageRead": 1,
+      "syscall.StorageWrite": 1
+    }
+  },
+  "pilrxn": {
+    "sizes": {},
+    "source": "a66f0b13ddecf2f2ca3f4c9fbf77ef215c370ef7e82534af37e70167516cb54a",
+    "validation": {
+      "builtin.bitwise_builtin": 969,
+      "builtin.range_check_builtin": 10224,
+      "gas": 39571863,
+      "holes": 1275,
+      "steps": 62436,
+      "syscall.GetExecutionInfo": 3,
+      "syscall.StorageRead": 1,
+      "syscall.StorageWrite": 1
+    }
+  },
+  "pilshx": {
+    "sizes": {},
+    "source": "b15a5c3546f4864a0bc8a934803feddec1ecb344cbc969084da33298f8a8fd04",
+    "validation": {
+      "builtin.bitwise_builtin": 969,
+      "builtin.range_check_builtin": 10239,
+      "gas": 39581133,
+      "holes": 1367,
+      "steps": 62560,
+      "syscall.GetExecutionInfo": 3,
+      "syscall.StorageRead": 1,
+      "syscall.StorageWrite": 1
+    }
+  },
+  "pilsrnh": {
+    "sizes": {},
+    "source": "fa25e378538fce7034a8b44fcf49b9561affa7489ea27dd625181be101b655f5",
+    "validation": {
+      "builtin.bitwise_builtin": 969,
+      "builtin.range_check_builtin": 10222,
+      "gas": 39566523,
+      "holes": 1275,
+      "steps": 62384,
+      "syscall.GetExecutionInfo": 3,
+      "syscall.StorageRead": 1,
+      "syscall.StorageWrite": 1
+    }
+  },
+  "pilsrnhx": {
+    "sizes": {},
+    "source": "4ff2dfddd14385eb2565d1c3a9dace568822fbcf0a1b5202fee45f5229c69dfe",
+    "validation": {
+      "builtin.bitwise_builtin": 969,
+      "builtin.range_check_builtin": 10208,
+      "gas": 39548043,
+      "holes": 1275,
+      "steps": 62209,
+      "syscall.GetExecutionInfo": 3,
+      "syscall.StorageRead": 1,
+      "syscall.StorageWrite": 1
+    }
+  },
+  "pilsrnhxm": {
+    "sizes": {},
+    "source": "9150dd7c81103b65c0d4da74b829eba36afa4772d7d7b56cc143c36c93c141b0",
+    "validation": {
+      "builtin.bitwise_builtin": 1102,
+      "builtin.range_check_builtin": 9893,
+      "gas": 39595232,
+      "holes": 1275,
+      "steps": 62126,
+      "syscall.GetExecutionInfo": 3,
+      "syscall.StorageRead": 1,
+      "syscall.StorageWrite": 1
+    }
+  },
+  "pilsxn": {
+    "sizes": {},
+    "source": "7eb58c7db2bc76e0506d0f02b3fc75c4ee77bfa568c5c19d3db132ba4b7e1f83",
+    "validation": {
+      "builtin.bitwise_builtin": 969,
+      "builtin.range_check_builtin": 10255,
+      "gas": 39571283,
+      "holes": 1230,
+      "steps": 62464,
+      "syscall.GetExecutionInfo": 3,
+      "syscall.StorageRead": 1,
+      "syscall.StorageWrite": 1
+    }
+  },
+  "piula": {
+    "sizes": {},
+    "source": "c01c20b7d663c79b38574488e1283169545b23054b01e7bf26869027b6826933",
+    "validation": {
+      "builtin.bitwise_builtin": 969,
+      "builtin.range_check_builtin": 10247,
+      "gas": 39579933,
+      "holes": 1375,
+      "steps": 62546,
+      "syscall.GetExecutionInfo": 3,
+      "syscall.StorageRead": 1,
+      "syscall.StorageWrite": 1
+    }
+  },
+  "piulam": {
+    "sizes": {},
+    "source": "d2c815804e5544b14c75b7c51bc68010c7d130b2571aa6ddadb72cd24f69509c",
+    "validation": {
+      "builtin.bitwise_builtin": 1102,
+      "builtin.range_check_builtin": 9932,
+      "gas": 39627122,
+      "holes": 1375,
+      "steps": 62463,
+      "syscall.GetExecutionInfo": 3,
+      "syscall.StorageRead": 1,
+      "syscall.StorageWrite": 1
+    }
+  },
+  "piulamd": {
+    "sizes": {
+      "casm.json": 68949,
+      "sierra.json": 64412
+    },
+    "source": "73a3c7b494d902c30073f4618ce518bc049794c06868afd08688784931409591",
+    "validation": {
+      "builtin.bitwise_builtin": 1102,
+      "builtin.range_check_builtin": 9932,
+      "gas": 39594052,
+      "holes": 1238,
+      "steps": 62146,
+      "syscall.GetExecutionInfo": 3,
+      "syscall.StorageRead": 1,
+      "syscall.StorageWrite": 1
+    }
+  },
+  "pmb": {
+    "sizes": {},
+    "source": "ef8dca818e0ae5208b264e0b8fa23f5e8201da27d5ceec08accd42f786c9718e",
+    "validation": {
+      "builtin.bitwise_builtin": 1102,
+      "builtin.range_check_builtin": 9582,
+      "gas": 39932262,
+      "holes": 2470,
+      "steps": 64031,
+      "syscall.GetExecutionInfo": 3,
+      "syscall.StorageRead": 1,
+      "syscall.StorageWrite": 1
+    }
+  },
+  "ponly": {
+    "sizes": {},
+    "source": "3b15f7d578a6e5c4ebd716b1615813564b793f027cbdf4784a490f6ce8020442",
+    "validation": {
+      "builtin.bitwise_builtin": 969,
+      "builtin.range_check_builtin": 10284,
+      "gas": 39814583,
+      "holes": 1835,
+      "steps": 64211,
+      "syscall.GetExecutionInfo": 3,
+      "syscall.StorageRead": 1,
+      "syscall.StorageWrite": 1
+    }
+  },
+  "pu": {
+    "sizes": {},
+    "source": "eb10d1ecb089b35a541dc0304137ec13f690b8aba2889529b6047094fecc2b85",
+    "validation": {
+      "builtin.bitwise_builtin": 969,
+      "builtin.range_check_builtin": 10262,
+      "gas": 39772243,
+      "holes": 1835,
+      "steps": 63803,
+      "syscall.GetExecutionInfo": 3,
+      "syscall.StorageRead": 1,
+      "syscall.StorageWrite": 1
+    }
+  },
+  "pwb": {
+    "sizes": {},
+    "source": "210f29612cfc356300b24bd67c785b697eee90e959bea1d62e29cc1a779520f8",
+    "validation": {
+      "builtin.bitwise_builtin": 1098,
+      "builtin.range_check_builtin": 9579,
+      "gas": 39952120,
+      "holes": 2470,
+      "steps": 64255,
+      "syscall.GetExecutionInfo": 3,
+      "syscall.StorageRead": 1,
+      "syscall.StorageWrite": 1
+    }
+  },
+  "selected": {
+    "sizes": {
+      "casm.json": 52524,
+      "sierra.json": 42425
+    },
+    "source": "183529531fc11eb753ac8c061a3c30519ac11dbd12bc06f0dadfcc97df3796fb",
+    "validation": {
+      "builtin.bitwise_builtin": 969,
+      "builtin.range_check_builtin": 10208,
+      "gas": 39548543,
+      "holes": 1275,
+      "steps": 62214,
+      "syscall.GetExecutionInfo": 3,
+      "syscall.StorageRead": 1,
+      "syscall.StorageWrite": 1
+    }
+  }
+}

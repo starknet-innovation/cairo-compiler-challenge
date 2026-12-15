@@ -1,0 +1,469 @@
+{
+  "arms": {
+    "both": {
+      "source": "10d18e32b4548a8b286cac42710af2e9a397da463b15be35078461d6a4a237d6",
+      "tests": {
+        "sdk_shrincs_golf::account::tests::accepts_protocol_execution_context_and_rejects_empty_dapp_signature": {
+          "builtin.range_check_builtin": 3,
+          "gas": 115800,
+          "holes": 189,
+          "steps": 194,
+          "syscall.GetExecutionInfo": 6,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "sdk_shrincs_golf::account::tests::invoke_validation_rejects_empty_signature": {
+          "gas": 60700,
+          "holes": 99,
+          "steps": 127,
+          "syscall.GetExecutionInfo": 3,
+          "syscall.StorageWrite": 1
+        },
+        "sdk_shrincs_golf::account::tests::rejects_different_protocol_sender": {
+          "gas": 59870,
+          "holes": 109,
+          "steps": 94,
+          "syscall.GetExecutionInfo": 3,
+          "syscall.StorageWrite": 1
+        },
+        "sdk_shrincs_golf::account::tests::rejects_forwarded_execution": {
+          "gas": 57570,
+          "holes": 72,
+          "steps": 71,
+          "syscall.GetExecutionInfo": 1,
+          "syscall.StorageWrite": 1
+        },
+        "sdk_shrincs_golf::account::tests::rejects_legacy_invoke": {
+          "gas": 59270,
+          "holes": 107,
+          "steps": 91,
+          "syscall.GetExecutionInfo": 3,
+          "syscall.StorageWrite": 1
+        },
+        "sdk_shrincs_golf::blake_reference_tests::reject_blake2s_signature_with_altered_bytes": {
+          "builtin.bitwise_builtin": 970,
+          "builtin.range_check_builtin": 10468,
+          "gas": 39706796,
+          "holes": 906,
+          "steps": 64383
+        },
+        "sdk_shrincs_golf::blake_reference_tests::reject_blake2s_signature_with_altered_key": {
+          "builtin.bitwise_builtin": 970,
+          "builtin.range_check_builtin": 10204,
+          "gas": 39473366,
+          "holes": 1004,
+          "steps": 62091
+        },
+        "sdk_shrincs_golf::blake_reference_tests::reject_blake2s_signature_with_altered_message": {
+          "builtin.bitwise_builtin": 971,
+          "builtin.range_check_builtin": 10185,
+          "gas": 39443069,
+          "holes": 925,
+          "steps": 61896
+        },
+        "sdk_shrincs_golf::blake_reference_tests::reject_sha256_signature_on_the_blake2s_verifier": {
+          "builtin.bitwise_builtin": 970,
+          "builtin.range_check_builtin": 10271,
+          "gas": 39495986,
+          "holes": 919,
+          "steps": 62377
+        },
+        "sdk_shrincs_golf::blake_reference_tests::validate_blake2s_invoke_with_the_reference_signature": {
+          "builtin.bitwise_builtin": 969,
+          "builtin.range_check_builtin": 10208,
+          "gas": 39548543,
+          "holes": 1275,
+          "steps": 62214,
+          "syscall.GetExecutionInfo": 3,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "sdk_shrincs_golf::blake_reference_tests::verify_blake2s_message_eight": {
+          "builtin.bitwise_builtin": 970,
+          "builtin.range_check_builtin": 10246,
+          "gas": 39497686,
+          "holes": 997,
+          "steps": 62302
+        },
+        "sdk_shrincs_golf::blake_reference_tests::verify_blake2s_message_five": {
+          "builtin.bitwise_builtin": 970,
+          "builtin.range_check_builtin": 10357,
+          "gas": 39547666,
+          "holes": 914,
+          "steps": 62848
+        },
+        "sdk_shrincs_golf::blake_reference_tests::verify_blake2s_message_one": {
+          "builtin.bitwise_builtin": 969,
+          "builtin.range_check_builtin": 10400,
+          "gas": 39587583,
+          "holes": 961,
+          "steps": 63158
+        },
+        "sdk_shrincs_golf::codec::codec_diff::boundary_0": {
+          "builtin.bitwise_builtin": 19617,
+          "builtin.range_check_builtin": 109237,
+          "gas": 104712427,
+          "holes": 53979,
+          "steps": 811651
+        },
+        "sdk_shrincs_golf::codec::codec_diff::boundary_16": {
+          "builtin.bitwise_builtin": 17112,
+          "builtin.range_check_builtin": 91590,
+          "gas": 77656228,
+          "holes": 20758,
+          "steps": 601311
+        },
+        "sdk_shrincs_golf::codec::codec_diff::boundary_24": {
+          "builtin.bitwise_builtin": 17112,
+          "builtin.range_check_builtin": 92824,
+          "gas": 78598768,
+          "holes": 22284,
+          "steps": 609549
+        },
+        "sdk_shrincs_golf::codec::codec_diff::boundary_32": {
+          "builtin.bitwise_builtin": 17112,
+          "builtin.range_check_builtin": 94566,
+          "gas": 79930148,
+          "holes": 24448,
+          "steps": 621181
+        },
+        "sdk_shrincs_golf::codec::codec_diff::boundary_40": {
+          "builtin.bitwise_builtin": 17112,
+          "builtin.range_check_builtin": 96722,
+          "gas": 81576828,
+          "holes": 27114,
+          "steps": 635564
+        },
+        "sdk_shrincs_golf::codec::codec_diff::boundary_48": {
+          "builtin.bitwise_builtin": 17112,
+          "builtin.range_check_builtin": 99279,
+          "gas": 83536088,
+          "holes": 30341,
+          "steps": 652685
+        },
+        "sdk_shrincs_golf::codec::codec_diff::boundary_56": {
+          "builtin.bitwise_builtin": 12834,
+          "builtin.range_check_builtin": 76457,
+          "gas": 64181926,
+          "holes": 25269,
+          "steps": 502876
+        },
+        "sdk_shrincs_golf::codec::codec_diff::boundary_8": {
+          "builtin.bitwise_builtin": 17112,
+          "builtin.range_check_builtin": 90757,
+          "gas": 77026368,
+          "holes": 19793,
+          "steps": 595810
+        },
+        "sdk_shrincs_golf::codec::codec_diff::layer_offsets": {
+          "builtin.bitwise_builtin": 64,
+          "builtin.range_check_builtin": 1249,
+          "gas": 2269072,
+          "holes": 3735,
+          "steps": 16809
+        },
+        "sdk_shrincs_golf::codec::codec_diff::maximum_field_at_every_position": {
+          "builtin.bitwise_builtin": 62656,
+          "builtin.range_check_builtin": 41032,
+          "gas": 123456218,
+          "holes": 263699,
+          "steps": 814098
+        },
+        "sdk_shrincs_golf::codec::codec_diff::reference": {
+          "builtin.bitwise_builtin": 17676,
+          "builtin.range_check_builtin": 119952,
+          "gas": 120729192,
+          "holes": 75722,
+          "steps": 949076
+        },
+        "sdk_shrincs_golf::codec::codec_diff::reject_overflow_in_every_group": {
+          "builtin.bitwise_builtin": 62656,
+          "builtin.range_check_builtin": 41032,
+          "gas": 123682508,
+          "holes": 267848,
+          "steps": 815768
+        },
+        "sdk_shrincs_golf::codec::tests::reference::matches_reference_fields": {
+          "builtin.bitwise_builtin": 712,
+          "builtin.range_check_builtin": 2849,
+          "gas": 2069606,
+          "holes": 27,
+          "steps": 14441
+        },
+        "sdk_shrincs_golf::codec::tests::reference::matches_reference_paths_in_all_routes": {
+          "builtin.bitwise_builtin": 1144,
+          "builtin.range_check_builtin": 4750,
+          "gas": 6090502,
+          "holes": 4508,
+          "steps": 45010
+        },
+        "sdk_shrincs_golf::codec::tests::rejects_noncanonical_groups_and_radices": {
+          "builtin.bitwise_builtin": 1416,
+          "builtin.range_check_builtin": 2225,
+          "gas": 2990268,
+          "holes": 5457,
+          "steps": 19199
+        },
+        "sdk_shrincs_golf::fts::tests::guard_uses_the_special_radix_only_at_step_zero": {
+          "builtin.bitwise_builtin": 16,
+          "builtin.range_check_builtin": 121,
+          "gas": 619372,
+          "holes": 1,
+          "steps": 651
+        },
+        "sdk_shrincs_golf::hash::blake2s::tests::blake2s_zero_frame": {
+          "gas": 7434,
+          "holes": 1,
+          "steps": 43
+        },
+        "sdk_shrincs_golf::hash::blake2s::tests::packed_chain_matches_the_portable_frame": {
+          "builtin.bitwise_builtin": 24,
+          "builtin.range_check_builtin": 198,
+          "gas": 144866,
+          "holes": 2,
+          "steps": 977
+        },
+        "sdk_shrincs_golf::wots::tests::matches_split_and_lexicographic_rank_vectors": {
+          "builtin.range_check_builtin": 2403,
+          "gas": 1888380,
+          "holes": 48,
+          "steps": 17193
+        }
+      }
+    },
+    "ordinary": {
+      "source": "10d18e32b4548a8b286cac42710af2e9a397da463b15be35078461d6a4a237d6",
+      "tests": {
+        "sdk_shrincs_golf::account::tests::accepts_protocol_execution_context_and_rejects_empty_dapp_signature": {
+          "builtin.range_check_builtin": 3,
+          "gas": 115800,
+          "holes": 189,
+          "steps": 194,
+          "syscall.GetExecutionInfo": 6,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "sdk_shrincs_golf::account::tests::invoke_validation_rejects_empty_signature": {
+          "gas": 60700,
+          "holes": 99,
+          "steps": 127,
+          "syscall.GetExecutionInfo": 3,
+          "syscall.StorageWrite": 1
+        },
+        "sdk_shrincs_golf::account::tests::rejects_different_protocol_sender": {
+          "gas": 59870,
+          "holes": 109,
+          "steps": 94,
+          "syscall.GetExecutionInfo": 3,
+          "syscall.StorageWrite": 1
+        },
+        "sdk_shrincs_golf::account::tests::rejects_forwarded_execution": {
+          "gas": 57570,
+          "holes": 72,
+          "steps": 71,
+          "syscall.GetExecutionInfo": 1,
+          "syscall.StorageWrite": 1
+        },
+        "sdk_shrincs_golf::account::tests::rejects_legacy_invoke": {
+          "gas": 59270,
+          "holes": 107,
+          "steps": 91,
+          "syscall.GetExecutionInfo": 3,
+          "syscall.StorageWrite": 1
+        },
+        "sdk_shrincs_golf::blake_reference_tests::reject_blake2s_signature_with_altered_bytes": {
+          "builtin.bitwise_builtin": 970,
+          "builtin.range_check_builtin": 39019,
+          "gas": 36398688,
+          "holes": 7266,
+          "steps": 256799
+        },
+        "sdk_shrincs_golf::blake_reference_tests::reject_blake2s_signature_with_altered_key": {
+          "builtin.bitwise_builtin": 970,
+          "builtin.range_check_builtin": 38803,
+          "gas": 36257958,
+          "holes": 7228,
+          "steps": 255552
+        },
+        "sdk_shrincs_golf::blake_reference_tests::reject_blake2s_signature_with_altered_message": {
+          "builtin.bitwise_builtin": 971,
+          "builtin.range_check_builtin": 38867,
+          "gas": 36420831,
+          "holes": 7285,
+          "steps": 257079
+        },
+        "sdk_shrincs_golf::blake_reference_tests::reject_sha256_signature_on_the_blake2s_verifier": {
+          "builtin.bitwise_builtin": 970,
+          "builtin.range_check_builtin": 38942,
+          "gas": 36449678,
+          "holes": 7279,
+          "steps": 257327
+        },
+        "sdk_shrincs_golf::blake_reference_tests::validate_blake2s_invoke_with_the_reference_signature": {
+          "builtin.bitwise_builtin": 969,
+          "builtin.range_check_builtin": 38807,
+          "gas": 36333135,
+          "holes": 7499,
+          "steps": 255675,
+          "syscall.GetExecutionInfo": 3,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "sdk_shrincs_golf::blake_reference_tests::verify_blake2s_message_eight": {
+          "builtin.bitwise_builtin": 970,
+          "builtin.range_check_builtin": 38907,
+          "gas": 36417318,
+          "holes": 7221,
+          "steps": 257070
+        },
+        "sdk_shrincs_golf::blake_reference_tests::verify_blake2s_message_five": {
+          "builtin.bitwise_builtin": 970,
+          "builtin.range_check_builtin": 39025,
+          "gas": 36494748,
+          "holes": 7274,
+          "steps": 257734
+        },
+        "sdk_shrincs_golf::blake_reference_tests::verify_blake2s_message_one": {
+          "builtin.bitwise_builtin": 969,
+          "builtin.range_check_builtin": 39104,
+          "gas": 36613305,
+          "holes": 7253,
+          "steps": 258881
+        },
+        "sdk_shrincs_golf::codec::codec_diff::boundary_0": {
+          "builtin.bitwise_builtin": 19617,
+          "builtin.range_check_builtin": 109237,
+          "gas": 104712427,
+          "holes": 53979,
+          "steps": 811651
+        },
+        "sdk_shrincs_golf::codec::codec_diff::boundary_16": {
+          "builtin.bitwise_builtin": 17112,
+          "builtin.range_check_builtin": 91590,
+          "gas": 77656228,
+          "holes": 20758,
+          "steps": 601311
+        },
+        "sdk_shrincs_golf::codec::codec_diff::boundary_24": {
+          "builtin.bitwise_builtin": 17112,
+          "builtin.range_check_builtin": 92824,
+          "gas": 78598768,
+          "holes": 22284,
+          "steps": 609549
+        },
+        "sdk_shrincs_golf::codec::codec_diff::boundary_32": {
+          "builtin.bitwise_builtin": 17112,
+          "builtin.range_check_builtin": 94566,
+          "gas": 79930148,
+          "holes": 24448,
+          "steps": 621181
+        },
+        "sdk_shrincs_golf::codec::codec_diff::boundary_40": {
+          "builtin.bitwise_builtin": 17112,
+          "builtin.range_check_builtin": 96722,
+          "gas": 81576828,
+          "holes": 27114,
+          "steps": 635564
+        },
+        "sdk_shrincs_golf::codec::codec_diff::boundary_48": {
+          "builtin.bitwise_builtin": 17112,
+          "builtin.range_check_builtin": 99279,
+          "gas": 83536088,
+          "holes": 30341,
+          "steps": 652685
+        },
+        "sdk_shrincs_golf::codec::codec_diff::boundary_56": {
+          "builtin.bitwise_builtin": 12834,
+          "builtin.range_check_builtin": 76457,
+          "gas": 64181926,
+          "holes": 25269,
+          "steps": 502876
+        },
+        "sdk_shrincs_golf::codec::codec_diff::boundary_8": {
+          "builtin.bitwise_builtin": 17112,
+          "builtin.range_check_builtin": 90757,
+          "gas": 77026368,
+          "holes": 19793,
+          "steps": 595810
+        },
+        "sdk_shrincs_golf::codec::codec_diff::layer_offsets": {
+          "builtin.bitwise_builtin": 64,
+          "builtin.range_check_builtin": 1249,
+          "gas": 2269072,
+          "holes": 3735,
+          "steps": 16809
+        },
+        "sdk_shrincs_golf::codec::codec_diff::maximum_field_at_every_position": {
+          "builtin.bitwise_builtin": 62656,
+          "builtin.range_check_builtin": 41032,
+          "gas": 123456218,
+          "holes": 263699,
+          "steps": 814098
+        },
+        "sdk_shrincs_golf::codec::codec_diff::reference": {
+          "builtin.bitwise_builtin": 17676,
+          "builtin.range_check_builtin": 119952,
+          "gas": 120729192,
+          "holes": 75722,
+          "steps": 949076
+        },
+        "sdk_shrincs_golf::codec::codec_diff::reject_overflow_in_every_group": {
+          "builtin.bitwise_builtin": 62656,
+          "builtin.range_check_builtin": 41032,
+          "gas": 123682508,
+          "holes": 267848,
+          "steps": 815768
+        },
+        "sdk_shrincs_golf::codec::tests::reference::matches_reference_fields": {
+          "builtin.bitwise_builtin": 712,
+          "builtin.range_check_builtin": 2849,
+          "gas": 2069606,
+          "holes": 27,
+          "steps": 14441
+        },
+        "sdk_shrincs_golf::codec::tests::reference::matches_reference_paths_in_all_routes": {
+          "builtin.bitwise_builtin": 1144,
+          "builtin.range_check_builtin": 4750,
+          "gas": 6090502,
+          "holes": 4508,
+          "steps": 45010
+        },
+        "sdk_shrincs_golf::codec::tests::rejects_noncanonical_groups_and_radices": {
+          "builtin.bitwise_builtin": 1416,
+          "builtin.range_check_builtin": 2225,
+          "gas": 2990268,
+          "holes": 5457,
+          "steps": 19199
+        },
+        "sdk_shrincs_golf::fts::tests::guard_uses_the_special_radix_only_at_step_zero": {
+          "builtin.bitwise_builtin": 16,
+          "builtin.range_check_builtin": 160,
+          "gas": 130198,
+          "holes": 46,
+          "steps": 932
+        },
+        "sdk_shrincs_golf::hash::blake2s::tests::blake2s_zero_frame": {
+          "gas": 7434,
+          "holes": 1,
+          "steps": 43
+        },
+        "sdk_shrincs_golf::hash::blake2s::tests::packed_chain_matches_the_portable_frame": {
+          "builtin.bitwise_builtin": 24,
+          "builtin.range_check_builtin": 198,
+          "gas": 144866,
+          "holes": 2,
+          "steps": 977
+        },
+        "sdk_shrincs_golf::wots::tests::matches_split_and_lexicographic_rank_vectors": {
+          "builtin.range_check_builtin": 2403,
+          "gas": 1888380,
+          "holes": 48,
+          "steps": 17193
+        }
+      }
+    }
+  },
+  "generated": 62,
+  "pin": "43eb5c4cdb424fe5ca18fadb52fbabe0d2b13aeb",
+  "projections": 144
+}

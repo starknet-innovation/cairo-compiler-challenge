@@ -1,0 +1,1484 @@
+{
+  "both": {
+    "abi": [
+      {
+        "interface_name": "sdk_shrincs_golf::account::IShrincsGolfAccount",
+        "name": "Account",
+        "type": "impl"
+      },
+      {
+        "members": [
+          {
+            "name": "snapshot",
+            "type": "@core::array::Array::<core::felt252>"
+          }
+        ],
+        "name": "core::array::Span::<core::felt252>",
+        "type": "struct"
+      },
+      {
+        "members": [
+          {
+            "name": "to",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "selector",
+            "type": "core::felt252"
+          },
+          {
+            "name": "calldata",
+            "type": "core::array::Span::<core::felt252>"
+          }
+        ],
+        "name": "core::starknet::account::Call",
+        "type": "struct"
+      },
+      {
+        "name": "core::bool",
+        "type": "enum",
+        "variants": [
+          {
+            "name": "False",
+            "type": "()"
+          },
+          {
+            "name": "True",
+            "type": "()"
+          }
+        ]
+      },
+      {
+        "items": [
+          {
+            "inputs": [
+              {
+                "name": "calls",
+                "type": "core::array::Array::<core::starknet::account::Call>"
+              }
+            ],
+            "name": "__execute__",
+            "outputs": [],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "inputs": [
+              {
+                "name": "calls",
+                "type": "core::array::Array::<core::starknet::account::Call>"
+              }
+            ],
+            "name": "__validate__",
+            "outputs": [
+              {
+                "type": "core::felt252"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "inputs": [
+              {
+                "name": "class_hash",
+                "type": "core::starknet::class_hash::ClassHash"
+              }
+            ],
+            "name": "__validate_declare__",
+            "outputs": [
+              {
+                "type": "core::felt252"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "inputs": [
+              {
+                "name": "hash",
+                "type": "core::felt252"
+              },
+              {
+                "name": "signature",
+                "type": "core::array::Array::<core::felt252>"
+              }
+            ],
+            "name": "is_valid_signature",
+            "outputs": [
+              {
+                "type": "core::felt252"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "inputs": [
+              {
+                "name": "interface_id",
+                "type": "core::felt252"
+              }
+            ],
+            "name": "supports_interface",
+            "outputs": [
+              {
+                "type": "core::bool"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "inputs": [],
+            "name": "get_public_key",
+            "outputs": [
+              {
+                "type": "core::integer::u128"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          }
+        ],
+        "name": "sdk_shrincs_golf::account::IShrincsGolfAccount",
+        "type": "interface"
+      },
+      {
+        "inputs": [
+          {
+            "name": "public_key",
+            "type": "core::integer::u128"
+          }
+        ],
+        "name": "constructor",
+        "type": "constructor"
+      },
+      {
+        "inputs": [
+          {
+            "name": "class_hash",
+            "type": "core::starknet::class_hash::ClassHash"
+          },
+          {
+            "name": "contract_address_salt",
+            "type": "core::felt252"
+          },
+          {
+            "name": "public_key",
+            "type": "core::integer::u128"
+          }
+        ],
+        "name": "__validate_deploy__",
+        "outputs": [
+          {
+            "type": "core::felt252"
+          }
+        ],
+        "state_mutability": "view",
+        "type": "function"
+      },
+      {
+        "kind": "enum",
+        "name": "sdk_shrincs_golf::account::ShrincsGolfAccount::Event",
+        "type": "event",
+        "variants": []
+      }
+    ],
+    "baseline": "faffbef1c2c4ae427f0d11c50a7f01df29e0402b8b54a9ffcbe54d51ff7b8b4b",
+    "classes": {
+      "compiled": "0x4167692b8ccaadda3f98cea67d487583f15885f7e50c9cb2936c11c85deff88",
+      "sierra": "0x3768b3adba00e450d7bedb1a2ba867ed74516f74967f2325cae7c3c0507027d"
+    },
+    "entries": {
+      "CONSTRUCTOR": [
+        {
+          "function_idx": 7,
+          "selector": "0x28ffe4ff0f226a9107253e17a904099aa4f63a02a5621de0576e5aa71bc5194"
+        }
+      ],
+      "EXTERNAL": [
+        {
+          "function_idx": 5,
+          "selector": "0xfe80f537b66d12a00b6d3c072b44afbb716e78dde5c3f0ef116ee93d3e3283"
+        },
+        {
+          "function_idx": 1,
+          "selector": "0x15d40a3d6ca2ac30f4031e42be28da9b056fef9bb7357ac5e85627ee876e5ad"
+        },
+        {
+          "function_idx": 2,
+          "selector": "0x162da33a4585851fe8d3af3c2a9c60b557814e221e0d4f30ff0b2189d9c7775"
+        },
+        {
+          "function_idx": 6,
+          "selector": "0x1a35984e05126dbecb7c3bb9929e7dd9106d460c59b1633739a5c733a5fb13b"
+        },
+        {
+          "function_idx": 4,
+          "selector": "0x28420862938116cb3bbdbedee07451ccc54d4e9412dbef71142ad1980a30941"
+        },
+        {
+          "function_idx": 3,
+          "selector": "0x289da278a8dc833409cabfdad1581e8e7d40e42dcaed693fa4008dcdb4963b3"
+        },
+        {
+          "function_idx": 0,
+          "selector": "0x36fcbf06cd96843058359e1a75928beacfac10727dab22a3972f0af8aa92895"
+        }
+      ],
+      "L1_HANDLER": []
+    },
+    "exporter": "cca8d73b1e922a3ffc54c3c6aaaa2db08b242e45440d649943ed033a791088f1",
+    "files": {
+      "casm.json": "262fc6fce44dda2df02c91b488c9d9369e4e9f2b587113cd859fa23ef2e386fc",
+      "sierra.json": "aca219fdf543fc17496c15835990edee3dddf1f108485e806a4fad61b82a80c9"
+    },
+    "inputs": {
+      "cairo_project.toml": "e006ad0aa760f7acd49a36c0f8315cea61df6a4ead0e36dd8d403b99ed8f588d",
+      "src/account.cairo": "6dd241c36c665e2391a463beeb9bd213ee8c823b02a7898e6bb9e73375cb7bd2",
+      "src/blake_reference_tests.cairo": "7b8c4f56aeb1c09be12bc1882e3d65b9d2f66e6e7a6f3032385c293520890ccc",
+      "src/blake_vectors.cairo": "b5032d6a9e84f17a5d5796d2c25c617423db1b6e94bc1417781733aefd461cb3",
+      "src/codec.cairo": "183529531fc11eb753ac8c061a3c30519ac11dbd12bc06f0dadfcc97df3796fb",
+      "src/digest.cairo": "5210410a269d6237913002ace0567bfc0776aa7209e058a63646ffb7fe702698",
+      "src/fts.cairo": "e161fe0cecd562606df0c4712abdf493057ddcefeb7deaaad88c6d451933da41",
+      "src/hash.cairo": "a8e350c5a1f9f316cfc941681acf7ebf5577ca57af1f5ba41c9fe9dcae1d98cc",
+      "src/hash/blake2s.cairo": "de4365845e1e14b52759b26f52bfba10a72cec4a1274e9e3ea473b6af3da7de0",
+      "src/hash/sha256.cairo": "7abbdf01819eee6b9325b7a2c167c3954da93746cdc1cf3c00350b51ccbf82a5",
+      "src/hypertree.cairo": "a88efa6f61c9fd92cc9a86bb3a8e06c5421674f7e502291eef0bf4f314a7a704",
+      "src/lib.cairo": "dbed86076c41796cb5eb95808be92d6bd25c888043c5bca92b77c138f878fb42",
+      "src/reference_tests.cairo": "137b0f91cb46afa5f608b2290320be26b9306b220302ba831f07fa3ea3400fb6",
+      "src/vectors.cairo": "d642b7ce18624677f75cff48ab506229a63dcd0aebc886ddfa5460a673ab0cd7",
+      "src/verifier.cairo": "d63291b3782e88ac627cdf03d4a4edd2e934eb038feb7d60d17df36e89d15056",
+      "src/wots.cairo": "ca7437107f5273c6c207d1217793bfdc618d8d2de7a9e9b903a91e2e2fffa822",
+      "src/wots/wots_table.cairo": "7b9824371c336b09624a276823db002b1df59def29220e494c1ceae9e31ffe9a"
+    },
+    "observer": "d910fdeee6f3292ee2c0cf7a27d554d034b4af95864a94f56f3f5ac30d64d159",
+    "results": {
+      "tests": {
+        "sdk_shrincs_golf::account::tests::accepts_protocol_execution_context_and_rejects_empty_dapp_signature": {
+          "builtin.range_check_builtin": 3,
+          "gas": 115800,
+          "holes": 189,
+          "steps": 194,
+          "syscall.GetExecutionInfo": 6,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "sdk_shrincs_golf::account::tests::invoke_validation_rejects_empty_signature": {
+          "gas": 60700,
+          "holes": 99,
+          "steps": 127,
+          "syscall.GetExecutionInfo": 3,
+          "syscall.StorageWrite": 1
+        },
+        "sdk_shrincs_golf::account::tests::rejects_different_protocol_sender": {
+          "gas": 59870,
+          "holes": 109,
+          "steps": 94,
+          "syscall.GetExecutionInfo": 3,
+          "syscall.StorageWrite": 1
+        },
+        "sdk_shrincs_golf::account::tests::rejects_forwarded_execution": {
+          "gas": 57570,
+          "holes": 72,
+          "steps": 71,
+          "syscall.GetExecutionInfo": 1,
+          "syscall.StorageWrite": 1
+        },
+        "sdk_shrincs_golf::account::tests::rejects_legacy_invoke": {
+          "gas": 59270,
+          "holes": 107,
+          "steps": 91,
+          "syscall.GetExecutionInfo": 3,
+          "syscall.StorageWrite": 1
+        },
+        "sdk_shrincs_golf::blake_reference_tests::reject_blake2s_signature_with_altered_bytes": {
+          "builtin.bitwise_builtin": 970,
+          "builtin.range_check_builtin": 10468,
+          "gas": 39706796,
+          "holes": 906,
+          "steps": 64383
+        },
+        "sdk_shrincs_golf::blake_reference_tests::reject_blake2s_signature_with_altered_key": {
+          "builtin.bitwise_builtin": 970,
+          "builtin.range_check_builtin": 10204,
+          "gas": 39473366,
+          "holes": 1004,
+          "steps": 62091
+        },
+        "sdk_shrincs_golf::blake_reference_tests::reject_blake2s_signature_with_altered_message": {
+          "builtin.bitwise_builtin": 971,
+          "builtin.range_check_builtin": 10185,
+          "gas": 39443069,
+          "holes": 925,
+          "steps": 61896
+        },
+        "sdk_shrincs_golf::blake_reference_tests::reject_sha256_signature_on_the_blake2s_verifier": {
+          "builtin.bitwise_builtin": 970,
+          "builtin.range_check_builtin": 10271,
+          "gas": 39495986,
+          "holes": 919,
+          "steps": 62377
+        },
+        "sdk_shrincs_golf::blake_reference_tests::validate_blake2s_invoke_with_the_reference_signature": {
+          "builtin.bitwise_builtin": 969,
+          "builtin.range_check_builtin": 10208,
+          "gas": 39548543,
+          "holes": 1275,
+          "steps": 62214,
+          "syscall.GetExecutionInfo": 3,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "sdk_shrincs_golf::blake_reference_tests::verify_blake2s_message_eight": {
+          "builtin.bitwise_builtin": 970,
+          "builtin.range_check_builtin": 10246,
+          "gas": 39497686,
+          "holes": 997,
+          "steps": 62302
+        },
+        "sdk_shrincs_golf::blake_reference_tests::verify_blake2s_message_five": {
+          "builtin.bitwise_builtin": 970,
+          "builtin.range_check_builtin": 10357,
+          "gas": 39547666,
+          "holes": 914,
+          "steps": 62848
+        },
+        "sdk_shrincs_golf::blake_reference_tests::verify_blake2s_message_one": {
+          "builtin.bitwise_builtin": 969,
+          "builtin.range_check_builtin": 10400,
+          "gas": 39587583,
+          "holes": 961,
+          "steps": 63158
+        },
+        "sdk_shrincs_golf::codec::tests::reference::matches_reference_fields": {
+          "builtin.bitwise_builtin": 712,
+          "builtin.range_check_builtin": 2849,
+          "gas": 2069606,
+          "holes": 27,
+          "steps": 14441
+        },
+        "sdk_shrincs_golf::codec::tests::reference::matches_reference_paths_in_all_routes": {
+          "builtin.bitwise_builtin": 1144,
+          "builtin.range_check_builtin": 4750,
+          "gas": 6090502,
+          "holes": 4508,
+          "steps": 45010
+        },
+        "sdk_shrincs_golf::codec::tests::rejects_noncanonical_groups_and_radices": {
+          "builtin.bitwise_builtin": 1416,
+          "builtin.range_check_builtin": 2225,
+          "gas": 2990268,
+          "holes": 5457,
+          "steps": 19199
+        },
+        "sdk_shrincs_golf::fts::tests::guard_uses_the_special_radix_only_at_step_zero": {
+          "builtin.bitwise_builtin": 16,
+          "builtin.range_check_builtin": 121,
+          "gas": 619372,
+          "holes": 1,
+          "steps": 651
+        },
+        "sdk_shrincs_golf::hash::blake2s::tests::blake2s_zero_frame": {
+          "gas": 7434,
+          "holes": 1,
+          "steps": 43
+        },
+        "sdk_shrincs_golf::hash::blake2s::tests::packed_chain_matches_the_portable_frame": {
+          "builtin.bitwise_builtin": 24,
+          "builtin.range_check_builtin": 198,
+          "gas": 144866,
+          "holes": 2,
+          "steps": 977
+        },
+        "sdk_shrincs_golf::wots::tests::matches_split_and_lexicographic_rank_vectors": {
+          "builtin.range_check_builtin": 2403,
+          "gas": 1888380,
+          "holes": 48,
+          "steps": 17193
+        }
+      },
+      "traces": {
+        "validate_blake2s_invoke_with_the_reference_signature": {
+          "calls": "712b02cde825a25bc4ec486a81af5a856fad59efc37af56256566527e8302023",
+          "chain_steps": 2170,
+          "dispatches": 177,
+          "functions": {
+            "core::panic_with_const_felt252::<5067767149565660747>": 714,
+            "sdk_shrincs_golf::account::ShrincsGolfAccount::assert_protocol_transaction": 39,
+            "sdk_shrincs_golf::account::ShrincsGolfAccount::valid_signature": 78,
+            "sdk_shrincs_golf::blake_reference_tests::validate_blake2s_invoke_with_the_reference_signature": 61,
+            "sdk_shrincs_golf::codec::auth0": 251,
+            "sdk_shrincs_golf::codec::decode": 327,
+            "sdk_shrincs_golf::codec::decode_small": 2946,
+            "sdk_shrincs_golf::codec::layer_slot{NotSpecialized, 3, }": 51,
+            "sdk_shrincs_golf::codec::path_is_canonical": 100,
+            "sdk_shrincs_golf::codec::path_row": 290,
+            "sdk_shrincs_golf::codec::slot_layout": 66,
+            "sdk_shrincs_golf::codec::top_auth": 39,
+            "sdk_shrincs_golf::codec::unpack31": 3828,
+            "sdk_shrincs_golf::codec::unpack9": 284,
+            "sdk_shrincs_golf::codec::unpack_groups": 99,
+            "sdk_shrincs_golf::codec::unpack_groups::{loop#0}": 6287,
+            "sdk_shrincs_golf::digest::decode_digest": 190,
+            "sdk_shrincs_golf::digest::few_time_ranks::{loop#0}": 120,
+            "sdk_shrincs_golf::digest::few_time_ranks::{loop#0}{0, NotSpecialized, NotSpecialized, }": 18,
+            "sdk_shrincs_golf::digest::few_time_ranks::{loop#1}": 120,
+            "sdk_shrincs_golf::digest::few_time_ranks::{loop#1}{0, NotSpecialized, NotSpecialized, }": 18,
+            "sdk_shrincs_golf::digest::few_time_route": 47,
+            "sdk_shrincs_golf::digest::few_time_route::{loop#0}": 824,
+            "sdk_shrincs_golf::digest::few_time_route::{loop#0}{0, NotSpecialized, array![], NotSpecialized, array![], }": 38,
+            "sdk_shrincs_golf::digest::position": 111,
+            "sdk_shrincs_golf::fts::rank_word": 944,
+            "sdk_shrincs_golf::fts::verify_fts": 341,
+            "sdk_shrincs_golf::fts::verify_fts::{loop#0}": 1432,
+            "sdk_shrincs_golf::fts::verify_fts::{loop#0}{15, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, { { 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0 } }, }": 88,
+            "sdk_shrincs_golf::fts::verify_fts::{loop#1}": 212,
+            "sdk_shrincs_golf::fts::verify_fts::{loop#1}{NotSpecialized, { NotSpecialized, 0 }, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, }": 661,
+            "sdk_shrincs_golf::fts::verify_round": 2920,
+            "sdk_shrincs_golf::fts::verify_round::{loop#0}": 9400,
+            "sdk_shrincs_golf::fts::verify_round{NotSpecialized, 14, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, { { 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0 } }, }": 147,
+            "sdk_shrincs_golf::hash::circuit": 468,
+            "sdk_shrincs_golf::hash::message": 151,
+            "sdk_shrincs_golf::hash::node_frame": 896,
+            "sdk_shrincs_golf::hash::wots": 260,
+            "sdk_shrincs_golf::hypertree::absorbing_chain": 716,
+            "sdk_shrincs_golf::hypertree::fold_ok{NotSpecialized, 18, 9, }": 117,
+            "sdk_shrincs_golf::hypertree::fold_ok{NotSpecialized, 19, 10, }": 102,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#0}{NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, @9, }": 6136,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#0}{{ NotSpecialized, NotSpecialized, 0 }, { 0, NotSpecialized, NotSpecialized, 53, 47, 18, 9 }, 0, NotSpecialized, NotSpecialized, array![], @9, }": 160,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#0}{{ NotSpecialized, NotSpecialized, 12288 }, { 3, NotSpecialized, NotSpecialized, 42, 111, 19, 10 }, 0, NotSpecialized, NotSpecialized, array![], @9, }": 162,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#0}{{ NotSpecialized, NotSpecialized, 4096 }, { 1, NotSpecialized, NotSpecialized, 42, 68, 19, 10 }, 0, NotSpecialized, NotSpecialized, array![], @9, }": 162,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#0}{{ NotSpecialized, NotSpecialized, 8192 }, { 2, NotSpecialized, NotSpecialized, 53, 90, 18, 9 }, 0, NotSpecialized, NotSpecialized, array![], @9, }": 162,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#1}": 664,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#1}{NotSpecialized, array![], { NotSpecialized, NotSpecialized, 0 }, { 0, NotSpecialized, NotSpecialized, 53, 47, 18, 9 }, 18, NotSpecialized, NotSpecialized, }": 58,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#1}{NotSpecialized, array![], { NotSpecialized, NotSpecialized, 12288 }, { 3, NotSpecialized, NotSpecialized, 42, 111, 19, 10 }, 19, NotSpecialized, NotSpecialized, }": 58,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#1}{NotSpecialized, array![], { NotSpecialized, NotSpecialized, 4096 }, { 1, NotSpecialized, NotSpecialized, 42, 68, 19, 10 }, 19, NotSpecialized, NotSpecialized, }": 58,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#1}{NotSpecialized, array![], { NotSpecialized, NotSpecialized, 8192 }, { 2, NotSpecialized, NotSpecialized, 53, 90, 18, 9 }, 18, NotSpecialized, NotSpecialized, }": 58,
+            "sdk_shrincs_golf::hypertree::folded_leaf{{ 0, NotSpecialized, NotSpecialized, 53, 47, 18, 9 }, NotSpecialized, NotSpecialized, }": 88,
+            "sdk_shrincs_golf::hypertree::folded_leaf{{ 1, NotSpecialized, NotSpecialized, 42, 68, 19, 10 }, NotSpecialized, NotSpecialized, }": 163,
+            "sdk_shrincs_golf::hypertree::folded_leaf{{ 2, NotSpecialized, NotSpecialized, 53, 90, 18, 9 }, NotSpecialized, NotSpecialized, }": 88,
+            "sdk_shrincs_golf::hypertree::folded_leaf{{ 3, NotSpecialized, NotSpecialized, 42, 111, 19, 10 }, NotSpecialized, NotSpecialized, }": 163,
+            "sdk_shrincs_golf::hypertree::verify_layer::{loop#0}": 915,
+            "sdk_shrincs_golf::hypertree::verify_layer::{loop#0}{NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, { NotSpecialized, 0 }, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, }": 5566,
+            "sdk_shrincs_golf::hypertree::verify_layer{NotSpecialized, NotSpecialized, NotSpecialized, 0, NotSpecialized, }": 479,
+            "sdk_shrincs_golf::hypertree::verify_layer{NotSpecialized, NotSpecialized, NotSpecialized, 1, NotSpecialized, }": 511,
+            "sdk_shrincs_golf::hypertree::verify_layer{NotSpecialized, NotSpecialized, NotSpecialized, 2, NotSpecialized, }": 526,
+            "sdk_shrincs_golf::hypertree::verify_layer{NotSpecialized, NotSpecialized, NotSpecialized, 3, NotSpecialized, }": 537,
+            "sdk_shrincs_golf::verifier::recover_key": 249,
+            "sdk_shrincs_golf::wots::seek": 30,
+            "sdk_shrincs_golf::wots::seek::{loop#0}": 356,
+            "sdk_shrincs_golf::wots::unrank": 1087,
+            "sdk_shrincs_golf::wots::unrank_half": 360,
+            "sdk_shrincs_golf::wots::unrank_half::{loop#0}": 7617
+          },
+          "ordered_frames": "4b2866c61777bc9e6cf92201dbf58192e7c7231e134ed2a4303c379c2e4f57fc",
+          "outside": 61945,
+          "zero_length": 7
+        },
+        "verify_blake2s_message_eight": {
+          "calls": "1cdeaf0101cebd4a732c578174212a3a47fc390b84fcb7661f926c90ecd8d32d",
+          "chain_steps": 2170,
+          "dispatches": 177,
+          "functions": {
+            "core::panic_with_const_felt252::<5067767149565660747>": 710,
+            "sdk_shrincs_golf::blake_reference_tests::verify_blake2s_message_eight": 50,
+            "sdk_shrincs_golf::codec::auth0": 251,
+            "sdk_shrincs_golf::codec::decode": 327,
+            "sdk_shrincs_golf::codec::decode_small": 2946,
+            "sdk_shrincs_golf::codec::layer_slot{NotSpecialized, 3, }": 51,
+            "sdk_shrincs_golf::codec::path_is_canonical": 100,
+            "sdk_shrincs_golf::codec::path_row": 290,
+            "sdk_shrincs_golf::codec::slot_layout": 66,
+            "sdk_shrincs_golf::codec::top_auth": 39,
+            "sdk_shrincs_golf::codec::unpack31": 3828,
+            "sdk_shrincs_golf::codec::unpack9": 284,
+            "sdk_shrincs_golf::codec::unpack_groups": 99,
+            "sdk_shrincs_golf::codec::unpack_groups::{loop#0}": 6287,
+            "sdk_shrincs_golf::digest::decode_digest": 190,
+            "sdk_shrincs_golf::digest::few_time_ranks::{loop#0}": 120,
+            "sdk_shrincs_golf::digest::few_time_ranks::{loop#0}{0, NotSpecialized, NotSpecialized, }": 18,
+            "sdk_shrincs_golf::digest::few_time_ranks::{loop#1}": 120,
+            "sdk_shrincs_golf::digest::few_time_ranks::{loop#1}{0, NotSpecialized, NotSpecialized, }": 18,
+            "sdk_shrincs_golf::digest::few_time_route": 46,
+            "sdk_shrincs_golf::digest::few_time_route::{loop#0}": 824,
+            "sdk_shrincs_golf::digest::few_time_route::{loop#0}{0, NotSpecialized, array![], NotSpecialized, array![], }": 38,
+            "sdk_shrincs_golf::digest::position": 111,
+            "sdk_shrincs_golf::fts::rank_word": 940,
+            "sdk_shrincs_golf::fts::verify_fts": 341,
+            "sdk_shrincs_golf::fts::verify_fts::{loop#0}": 1432,
+            "sdk_shrincs_golf::fts::verify_fts::{loop#0}{15, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, { { 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0 } }, }": 88,
+            "sdk_shrincs_golf::fts::verify_fts::{loop#1}": 212,
+            "sdk_shrincs_golf::fts::verify_fts::{loop#1}{NotSpecialized, { NotSpecialized, 0 }, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, }": 450,
+            "sdk_shrincs_golf::fts::verify_round": 2920,
+            "sdk_shrincs_golf::fts::verify_round::{loop#0}": 9402,
+            "sdk_shrincs_golf::fts::verify_round{NotSpecialized, 14, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, { { 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0 } }, }": 147,
+            "sdk_shrincs_golf::hash::circuit": 468,
+            "sdk_shrincs_golf::hash::message": 151,
+            "sdk_shrincs_golf::hash::node_frame": 896,
+            "sdk_shrincs_golf::hash::wots": 260,
+            "sdk_shrincs_golf::hypertree::absorbing_chain": 716,
+            "sdk_shrincs_golf::hypertree::fold_ok{NotSpecialized, 18, 9, }": 102,
+            "sdk_shrincs_golf::hypertree::fold_ok{NotSpecialized, 19, 10, }": 118,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#0}{NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, @9, }": 6136,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#0}{{ NotSpecialized, NotSpecialized, 0 }, { 0, NotSpecialized, NotSpecialized, 53, 47, 18, 9 }, 0, NotSpecialized, NotSpecialized, array![], @9, }": 160,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#0}{{ NotSpecialized, NotSpecialized, 12288 }, { 3, NotSpecialized, NotSpecialized, 42, 111, 19, 10 }, 0, NotSpecialized, NotSpecialized, array![], @9, }": 162,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#0}{{ NotSpecialized, NotSpecialized, 4096 }, { 1, NotSpecialized, NotSpecialized, 42, 68, 19, 10 }, 0, NotSpecialized, NotSpecialized, array![], @9, }": 162,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#0}{{ NotSpecialized, NotSpecialized, 8192 }, { 2, NotSpecialized, NotSpecialized, 53, 90, 18, 9 }, 0, NotSpecialized, NotSpecialized, array![], @9, }": 162,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#1}": 664,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#1}{NotSpecialized, array![], { NotSpecialized, NotSpecialized, 0 }, { 0, NotSpecialized, NotSpecialized, 53, 47, 18, 9 }, 18, NotSpecialized, NotSpecialized, }": 58,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#1}{NotSpecialized, array![], { NotSpecialized, NotSpecialized, 12288 }, { 3, NotSpecialized, NotSpecialized, 42, 111, 19, 10 }, 19, NotSpecialized, NotSpecialized, }": 58,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#1}{NotSpecialized, array![], { NotSpecialized, NotSpecialized, 4096 }, { 1, NotSpecialized, NotSpecialized, 42, 68, 19, 10 }, 19, NotSpecialized, NotSpecialized, }": 58,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#1}{NotSpecialized, array![], { NotSpecialized, NotSpecialized, 8192 }, { 2, NotSpecialized, NotSpecialized, 53, 90, 18, 9 }, 18, NotSpecialized, NotSpecialized, }": 58,
+            "sdk_shrincs_golf::hypertree::folded_leaf{{ 0, NotSpecialized, NotSpecialized, 53, 47, 18, 9 }, NotSpecialized, NotSpecialized, }": 88,
+            "sdk_shrincs_golf::hypertree::folded_leaf{{ 1, NotSpecialized, NotSpecialized, 42, 68, 19, 10 }, NotSpecialized, NotSpecialized, }": 163,
+            "sdk_shrincs_golf::hypertree::folded_leaf{{ 2, NotSpecialized, NotSpecialized, 53, 90, 18, 9 }, NotSpecialized, NotSpecialized, }": 88,
+            "sdk_shrincs_golf::hypertree::folded_leaf{{ 3, NotSpecialized, NotSpecialized, 42, 111, 19, 10 }, NotSpecialized, NotSpecialized, }": 163,
+            "sdk_shrincs_golf::hypertree::verify_layer::{loop#0}": 914,
+            "sdk_shrincs_golf::hypertree::verify_layer::{loop#0}{NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, { NotSpecialized, 0 }, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, }": 5793,
+            "sdk_shrincs_golf::hypertree::verify_layer{NotSpecialized, NotSpecialized, NotSpecialized, 0, NotSpecialized, }": 478,
+            "sdk_shrincs_golf::hypertree::verify_layer{NotSpecialized, NotSpecialized, NotSpecialized, 1, NotSpecialized, }": 510,
+            "sdk_shrincs_golf::hypertree::verify_layer{NotSpecialized, NotSpecialized, NotSpecialized, 2, NotSpecialized, }": 526,
+            "sdk_shrincs_golf::hypertree::verify_layer{NotSpecialized, NotSpecialized, NotSpecialized, 3, NotSpecialized, }": 538,
+            "sdk_shrincs_golf::verifier::recover_key": 249,
+            "sdk_shrincs_golf::wots::seek": 45,
+            "sdk_shrincs_golf::wots::seek::{loop#0}": 532,
+            "sdk_shrincs_golf::wots::unrank": 1082,
+            "sdk_shrincs_golf::wots::unrank_half": 360,
+            "sdk_shrincs_golf::wots::unrank_half::{loop#0}": 7639
+          },
+          "ordered_frames": "4276f3c97be86350988f46feb3d79fec74d42ed0e445bea8b057895ed0a4eadb",
+          "outside": 62033,
+          "zero_length": 12
+        },
+        "verify_blake2s_message_five": {
+          "calls": "dcd519f8d9e63b779da19300c4fd69ba8c24103f9f9ae9efa3ea98f90f8e3838",
+          "chain_steps": 2170,
+          "dispatches": 179,
+          "functions": {
+            "core::panic_with_const_felt252::<5067767149565660747>": 712,
+            "sdk_shrincs_golf::blake_reference_tests::verify_blake2s_message_five": 50,
+            "sdk_shrincs_golf::codec::auth0": 251,
+            "sdk_shrincs_golf::codec::decode": 327,
+            "sdk_shrincs_golf::codec::decode_small": 2946,
+            "sdk_shrincs_golf::codec::layer_slot{NotSpecialized, 3, }": 51,
+            "sdk_shrincs_golf::codec::path_is_canonical": 100,
+            "sdk_shrincs_golf::codec::path_row": 290,
+            "sdk_shrincs_golf::codec::slot_layout": 66,
+            "sdk_shrincs_golf::codec::top_auth": 39,
+            "sdk_shrincs_golf::codec::unpack31": 3828,
+            "sdk_shrincs_golf::codec::unpack9": 284,
+            "sdk_shrincs_golf::codec::unpack_groups": 99,
+            "sdk_shrincs_golf::codec::unpack_groups::{loop#0}": 6287,
+            "sdk_shrincs_golf::digest::decode_digest": 190,
+            "sdk_shrincs_golf::digest::few_time_ranks::{loop#0}": 120,
+            "sdk_shrincs_golf::digest::few_time_ranks::{loop#0}{0, NotSpecialized, NotSpecialized, }": 18,
+            "sdk_shrincs_golf::digest::few_time_ranks::{loop#1}": 120,
+            "sdk_shrincs_golf::digest::few_time_ranks::{loop#1}{0, NotSpecialized, NotSpecialized, }": 18,
+            "sdk_shrincs_golf::digest::few_time_route": 46,
+            "sdk_shrincs_golf::digest::few_time_route::{loop#0}": 824,
+            "sdk_shrincs_golf::digest::few_time_route::{loop#0}{0, NotSpecialized, array![], NotSpecialized, array![], }": 38,
+            "sdk_shrincs_golf::digest::position": 111,
+            "sdk_shrincs_golf::fts::rank_word": 934,
+            "sdk_shrincs_golf::fts::verify_fts": 341,
+            "sdk_shrincs_golf::fts::verify_fts::{loop#0}": 1432,
+            "sdk_shrincs_golf::fts::verify_fts::{loop#0}{15, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, { { 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0 } }, }": 88,
+            "sdk_shrincs_golf::fts::verify_fts::{loop#1}": 211,
+            "sdk_shrincs_golf::fts::verify_fts::{loop#1}{NotSpecialized, { NotSpecialized, 0 }, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, }": 452,
+            "sdk_shrincs_golf::fts::verify_round": 2920,
+            "sdk_shrincs_golf::fts::verify_round::{loop#0}": 9394,
+            "sdk_shrincs_golf::fts::verify_round{NotSpecialized, 14, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, { { 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0 } }, }": 147,
+            "sdk_shrincs_golf::hash::circuit": 468,
+            "sdk_shrincs_golf::hash::message": 151,
+            "sdk_shrincs_golf::hash::node_frame": 896,
+            "sdk_shrincs_golf::hash::wots": 260,
+            "sdk_shrincs_golf::hypertree::absorbing_chain": 840,
+            "sdk_shrincs_golf::hypertree::fold_ok{NotSpecialized, 18, 9, }": 102,
+            "sdk_shrincs_golf::hypertree::fold_ok{NotSpecialized, 19, 10, }": 102,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#0}{NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, @9, }": 6136,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#0}{{ NotSpecialized, NotSpecialized, 0 }, { 0, NotSpecialized, NotSpecialized, 53, 47, 18, 9 }, 0, NotSpecialized, NotSpecialized, array![], @9, }": 160,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#0}{{ NotSpecialized, NotSpecialized, 12288 }, { 3, NotSpecialized, NotSpecialized, 42, 111, 19, 10 }, 0, NotSpecialized, NotSpecialized, array![], @9, }": 162,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#0}{{ NotSpecialized, NotSpecialized, 4096 }, { 1, NotSpecialized, NotSpecialized, 42, 68, 19, 10 }, 0, NotSpecialized, NotSpecialized, array![], @9, }": 162,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#0}{{ NotSpecialized, NotSpecialized, 8192 }, { 2, NotSpecialized, NotSpecialized, 53, 90, 18, 9 }, 0, NotSpecialized, NotSpecialized, array![], @9, }": 162,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#1}": 664,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#1}{NotSpecialized, array![], { NotSpecialized, NotSpecialized, 0 }, { 0, NotSpecialized, NotSpecialized, 53, 47, 18, 9 }, 18, NotSpecialized, NotSpecialized, }": 58,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#1}{NotSpecialized, array![], { NotSpecialized, NotSpecialized, 12288 }, { 3, NotSpecialized, NotSpecialized, 42, 111, 19, 10 }, 19, NotSpecialized, NotSpecialized, }": 58,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#1}{NotSpecialized, array![], { NotSpecialized, NotSpecialized, 4096 }, { 1, NotSpecialized, NotSpecialized, 42, 68, 19, 10 }, 19, NotSpecialized, NotSpecialized, }": 58,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#1}{NotSpecialized, array![], { NotSpecialized, NotSpecialized, 8192 }, { 2, NotSpecialized, NotSpecialized, 53, 90, 18, 9 }, 18, NotSpecialized, NotSpecialized, }": 58,
+            "sdk_shrincs_golf::hypertree::folded_leaf{{ 0, NotSpecialized, NotSpecialized, 53, 47, 18, 9 }, NotSpecialized, NotSpecialized, }": 88,
+            "sdk_shrincs_golf::hypertree::folded_leaf{{ 1, NotSpecialized, NotSpecialized, 42, 68, 19, 10 }, NotSpecialized, NotSpecialized, }": 163,
+            "sdk_shrincs_golf::hypertree::folded_leaf{{ 2, NotSpecialized, NotSpecialized, 53, 90, 18, 9 }, NotSpecialized, NotSpecialized, }": 88,
+            "sdk_shrincs_golf::hypertree::folded_leaf{{ 3, NotSpecialized, NotSpecialized, 42, 111, 19, 10 }, NotSpecialized, NotSpecialized, }": 163,
+            "sdk_shrincs_golf::hypertree::verify_layer::{loop#0}": 913,
+            "sdk_shrincs_golf::hypertree::verify_layer::{loop#0}{NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, { NotSpecialized, 0 }, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, }": 5791,
+            "sdk_shrincs_golf::hypertree::verify_layer{NotSpecialized, NotSpecialized, NotSpecialized, 0, NotSpecialized, }": 478,
+            "sdk_shrincs_golf::hypertree::verify_layer{NotSpecialized, NotSpecialized, NotSpecialized, 1, NotSpecialized, }": 511,
+            "sdk_shrincs_golf::hypertree::verify_layer{NotSpecialized, NotSpecialized, NotSpecialized, 2, NotSpecialized, }": 527,
+            "sdk_shrincs_golf::hypertree::verify_layer{NotSpecialized, NotSpecialized, NotSpecialized, 3, NotSpecialized, }": 538,
+            "sdk_shrincs_golf::verifier::recover_key": 249,
+            "sdk_shrincs_golf::wots::seek": 75,
+            "sdk_shrincs_golf::wots::seek::{loop#0}": 887,
+            "sdk_shrincs_golf::wots::unrank": 1088,
+            "sdk_shrincs_golf::wots::unrank_half": 360,
+            "sdk_shrincs_golf::wots::unrank_half::{loop#0}": 7698
+          },
+          "ordered_frames": "6caa3cbd5aba65c278b2fe643d259068879bc6a8146970a39b5642dde3ec145a",
+          "outside": 62577,
+          "zero_length": 5
+        },
+        "verify_blake2s_message_one": {
+          "calls": "4e78566a559bb0dc9a5928a4903f4c06d37d951ba0a64f91f361d1089ce148a9",
+          "chain_steps": 2170,
+          "dispatches": 178,
+          "functions": {
+            "core::panic_with_const_felt252::<5067767149565660747>": 711,
+            "sdk_shrincs_golf::blake_reference_tests::verify_blake2s_message_one": 50,
+            "sdk_shrincs_golf::codec::auth0": 251,
+            "sdk_shrincs_golf::codec::decode": 327,
+            "sdk_shrincs_golf::codec::decode_small": 2946,
+            "sdk_shrincs_golf::codec::layer_slot{NotSpecialized, 3, }": 51,
+            "sdk_shrincs_golf::codec::path_is_canonical": 100,
+            "sdk_shrincs_golf::codec::path_row": 290,
+            "sdk_shrincs_golf::codec::slot_layout": 66,
+            "sdk_shrincs_golf::codec::top_auth": 39,
+            "sdk_shrincs_golf::codec::unpack31": 3828,
+            "sdk_shrincs_golf::codec::unpack9": 284,
+            "sdk_shrincs_golf::codec::unpack_groups": 99,
+            "sdk_shrincs_golf::codec::unpack_groups::{loop#0}": 6287,
+            "sdk_shrincs_golf::digest::decode_digest": 190,
+            "sdk_shrincs_golf::digest::few_time_ranks::{loop#0}": 120,
+            "sdk_shrincs_golf::digest::few_time_ranks::{loop#0}{0, NotSpecialized, NotSpecialized, }": 18,
+            "sdk_shrincs_golf::digest::few_time_ranks::{loop#1}": 120,
+            "sdk_shrincs_golf::digest::few_time_ranks::{loop#1}{0, NotSpecialized, NotSpecialized, }": 18,
+            "sdk_shrincs_golf::digest::few_time_route": 47,
+            "sdk_shrincs_golf::digest::few_time_route::{loop#0}": 824,
+            "sdk_shrincs_golf::digest::few_time_route::{loop#0}{0, NotSpecialized, array![], NotSpecialized, array![], }": 38,
+            "sdk_shrincs_golf::digest::position": 111,
+            "sdk_shrincs_golf::fts::rank_word": 937,
+            "sdk_shrincs_golf::fts::verify_fts": 341,
+            "sdk_shrincs_golf::fts::verify_fts::{loop#0}": 1432,
+            "sdk_shrincs_golf::fts::verify_fts::{loop#0}{15, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, { { 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0 } }, }": 88,
+            "sdk_shrincs_golf::fts::verify_fts::{loop#1}": 212,
+            "sdk_shrincs_golf::fts::verify_fts::{loop#1}{NotSpecialized, { NotSpecialized, 0 }, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, }": 661,
+            "sdk_shrincs_golf::fts::verify_round": 2920,
+            "sdk_shrincs_golf::fts::verify_round::{loop#0}": 9408,
+            "sdk_shrincs_golf::fts::verify_round{NotSpecialized, 14, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, { { 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0 } }, }": 147,
+            "sdk_shrincs_golf::hash::circuit": 468,
+            "sdk_shrincs_golf::hash::message": 151,
+            "sdk_shrincs_golf::hash::node_frame": 896,
+            "sdk_shrincs_golf::hash::wots": 260,
+            "sdk_shrincs_golf::hypertree::absorbing_chain": 778,
+            "sdk_shrincs_golf::hypertree::fold_ok{NotSpecialized, 18, 9, }": 102,
+            "sdk_shrincs_golf::hypertree::fold_ok{NotSpecialized, 19, 10, }": 107,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#0}{NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, @9, }": 6136,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#0}{{ NotSpecialized, NotSpecialized, 0 }, { 0, NotSpecialized, NotSpecialized, 53, 47, 18, 9 }, 0, NotSpecialized, NotSpecialized, array![], @9, }": 160,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#0}{{ NotSpecialized, NotSpecialized, 12288 }, { 3, NotSpecialized, NotSpecialized, 42, 111, 19, 10 }, 0, NotSpecialized, NotSpecialized, array![], @9, }": 162,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#0}{{ NotSpecialized, NotSpecialized, 4096 }, { 1, NotSpecialized, NotSpecialized, 42, 68, 19, 10 }, 0, NotSpecialized, NotSpecialized, array![], @9, }": 162,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#0}{{ NotSpecialized, NotSpecialized, 8192 }, { 2, NotSpecialized, NotSpecialized, 53, 90, 18, 9 }, 0, NotSpecialized, NotSpecialized, array![], @9, }": 162,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#1}": 664,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#1}{NotSpecialized, array![], { NotSpecialized, NotSpecialized, 0 }, { 0, NotSpecialized, NotSpecialized, 53, 47, 18, 9 }, 18, NotSpecialized, NotSpecialized, }": 58,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#1}{NotSpecialized, array![], { NotSpecialized, NotSpecialized, 12288 }, { 3, NotSpecialized, NotSpecialized, 42, 111, 19, 10 }, 19, NotSpecialized, NotSpecialized, }": 58,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#1}{NotSpecialized, array![], { NotSpecialized, NotSpecialized, 4096 }, { 1, NotSpecialized, NotSpecialized, 42, 68, 19, 10 }, 19, NotSpecialized, NotSpecialized, }": 58,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#1}{NotSpecialized, array![], { NotSpecialized, NotSpecialized, 8192 }, { 2, NotSpecialized, NotSpecialized, 53, 90, 18, 9 }, 18, NotSpecialized, NotSpecialized, }": 58,
+            "sdk_shrincs_golf::hypertree::folded_leaf{{ 0, NotSpecialized, NotSpecialized, 53, 47, 18, 9 }, NotSpecialized, NotSpecialized, }": 88,
+            "sdk_shrincs_golf::hypertree::folded_leaf{{ 1, NotSpecialized, NotSpecialized, 42, 68, 19, 10 }, NotSpecialized, NotSpecialized, }": 163,
+            "sdk_shrincs_golf::hypertree::folded_leaf{{ 2, NotSpecialized, NotSpecialized, 53, 90, 18, 9 }, NotSpecialized, NotSpecialized, }": 88,
+            "sdk_shrincs_golf::hypertree::folded_leaf{{ 3, NotSpecialized, NotSpecialized, 42, 111, 19, 10 }, NotSpecialized, NotSpecialized, }": 163,
+            "sdk_shrincs_golf::hypertree::verify_layer::{loop#0}": 915,
+            "sdk_shrincs_golf::hypertree::verify_layer::{loop#0}{NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, { NotSpecialized, 0 }, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, }": 5566,
+            "sdk_shrincs_golf::hypertree::verify_layer{NotSpecialized, NotSpecialized, NotSpecialized, 0, NotSpecialized, }": 479,
+            "sdk_shrincs_golf::hypertree::verify_layer{NotSpecialized, NotSpecialized, NotSpecialized, 1, NotSpecialized, }": 510,
+            "sdk_shrincs_golf::hypertree::verify_layer{NotSpecialized, NotSpecialized, NotSpecialized, 2, NotSpecialized, }": 526,
+            "sdk_shrincs_golf::hypertree::verify_layer{NotSpecialized, NotSpecialized, NotSpecialized, 3, NotSpecialized, }": 537,
+            "sdk_shrincs_golf::verifier::recover_key": 249,
+            "sdk_shrincs_golf::wots::seek": 90,
+            "sdk_shrincs_golf::wots::seek::{loop#0}": 1064,
+            "sdk_shrincs_golf::wots::unrank": 1089,
+            "sdk_shrincs_golf::wots::unrank_half": 360,
+            "sdk_shrincs_golf::wots::unrank_half::{loop#0}": 7870
+          },
+          "ordered_frames": "c1e39a8b8d3f0162635d17a0c328eaa737309955a2994889d9aedec73fcce6e0",
+          "outside": 62888,
+          "zero_length": 12
+        }
+      }
+    },
+    "samples": [
+      [
+        "A",
+        "e8bfbab8c1d97e79b84bb00007a79464cd4356dbb10baa6c7d7f3011723c9724"
+      ],
+      [
+        "B",
+        "b6fc4a9bc7df6ac42217733e4252049f62d286f2df63bf54433277978bd79db9"
+      ],
+      [
+        "B",
+        "b6fc4a9bc7df6ac42217733e4252049f62d286f2df63bf54433277978bd79db9"
+      ],
+      [
+        "A",
+        "e8bfbab8c1d97e79b84bb00007a79464cd4356dbb10baa6c7d7f3011723c9724"
+      ]
+    ],
+    "sizes": {
+      "casm.json": 52524,
+      "sierra.json": 42425
+    },
+    "unsupported": "Libfunc blake2s_chain is not allowed in the libfuncs list 'Default libfunc list'.\n Run with '--allowed-libfuncs-list-name all' to allow all libfuncs."
+  },
+  "generator": "e1d6c3487fe249c7060b69e6dba67df971103109ecc7c7433386924377d843b2",
+  "machine": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "cpu": "Apple M4 Max",
+    "lean": "Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+    "logical_cores": 14,
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "ordinary": {
+    "abi": [
+      {
+        "interface_name": "sdk_shrincs_golf::account::IShrincsGolfAccount",
+        "name": "Account",
+        "type": "impl"
+      },
+      {
+        "members": [
+          {
+            "name": "snapshot",
+            "type": "@core::array::Array::<core::felt252>"
+          }
+        ],
+        "name": "core::array::Span::<core::felt252>",
+        "type": "struct"
+      },
+      {
+        "members": [
+          {
+            "name": "to",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "selector",
+            "type": "core::felt252"
+          },
+          {
+            "name": "calldata",
+            "type": "core::array::Span::<core::felt252>"
+          }
+        ],
+        "name": "core::starknet::account::Call",
+        "type": "struct"
+      },
+      {
+        "name": "core::bool",
+        "type": "enum",
+        "variants": [
+          {
+            "name": "False",
+            "type": "()"
+          },
+          {
+            "name": "True",
+            "type": "()"
+          }
+        ]
+      },
+      {
+        "items": [
+          {
+            "inputs": [
+              {
+                "name": "calls",
+                "type": "core::array::Array::<core::starknet::account::Call>"
+              }
+            ],
+            "name": "__execute__",
+            "outputs": [],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "inputs": [
+              {
+                "name": "calls",
+                "type": "core::array::Array::<core::starknet::account::Call>"
+              }
+            ],
+            "name": "__validate__",
+            "outputs": [
+              {
+                "type": "core::felt252"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "inputs": [
+              {
+                "name": "class_hash",
+                "type": "core::starknet::class_hash::ClassHash"
+              }
+            ],
+            "name": "__validate_declare__",
+            "outputs": [
+              {
+                "type": "core::felt252"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "inputs": [
+              {
+                "name": "hash",
+                "type": "core::felt252"
+              },
+              {
+                "name": "signature",
+                "type": "core::array::Array::<core::felt252>"
+              }
+            ],
+            "name": "is_valid_signature",
+            "outputs": [
+              {
+                "type": "core::felt252"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "inputs": [
+              {
+                "name": "interface_id",
+                "type": "core::felt252"
+              }
+            ],
+            "name": "supports_interface",
+            "outputs": [
+              {
+                "type": "core::bool"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "inputs": [],
+            "name": "get_public_key",
+            "outputs": [
+              {
+                "type": "core::integer::u128"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          }
+        ],
+        "name": "sdk_shrincs_golf::account::IShrincsGolfAccount",
+        "type": "interface"
+      },
+      {
+        "inputs": [
+          {
+            "name": "public_key",
+            "type": "core::integer::u128"
+          }
+        ],
+        "name": "constructor",
+        "type": "constructor"
+      },
+      {
+        "inputs": [
+          {
+            "name": "class_hash",
+            "type": "core::starknet::class_hash::ClassHash"
+          },
+          {
+            "name": "contract_address_salt",
+            "type": "core::felt252"
+          },
+          {
+            "name": "public_key",
+            "type": "core::integer::u128"
+          }
+        ],
+        "name": "__validate_deploy__",
+        "outputs": [
+          {
+            "type": "core::felt252"
+          }
+        ],
+        "state_mutability": "view",
+        "type": "function"
+      },
+      {
+        "kind": "enum",
+        "name": "sdk_shrincs_golf::account::ShrincsGolfAccount::Event",
+        "type": "event",
+        "variants": []
+      }
+    ],
+    "baseline": "86a2e31e9b2af1a44467e3b3816450d1a70c9d12f58eb7159f03f6a44bc91a52",
+    "classes": {
+      "compiled": "0x733436cf8c4381dbe1cfd20df4738c13f5ac444cd370c35e3edb7a7489fd2b9",
+      "sierra": "0x647d5730457febaed51a6172752ea49643a32cc69ce86cd1ccb1e4a402cf310"
+    },
+    "entries": {
+      "CONSTRUCTOR": [
+        {
+          "function_idx": 7,
+          "selector": "0x28ffe4ff0f226a9107253e17a904099aa4f63a02a5621de0576e5aa71bc5194"
+        }
+      ],
+      "EXTERNAL": [
+        {
+          "function_idx": 5,
+          "selector": "0xfe80f537b66d12a00b6d3c072b44afbb716e78dde5c3f0ef116ee93d3e3283"
+        },
+        {
+          "function_idx": 1,
+          "selector": "0x15d40a3d6ca2ac30f4031e42be28da9b056fef9bb7357ac5e85627ee876e5ad"
+        },
+        {
+          "function_idx": 2,
+          "selector": "0x162da33a4585851fe8d3af3c2a9c60b557814e221e0d4f30ff0b2189d9c7775"
+        },
+        {
+          "function_idx": 6,
+          "selector": "0x1a35984e05126dbecb7c3bb9929e7dd9106d460c59b1633739a5c733a5fb13b"
+        },
+        {
+          "function_idx": 4,
+          "selector": "0x28420862938116cb3bbdbedee07451ccc54d4e9412dbef71142ad1980a30941"
+        },
+        {
+          "function_idx": 3,
+          "selector": "0x289da278a8dc833409cabfdad1581e8e7d40e42dcaed693fa4008dcdb4963b3"
+        },
+        {
+          "function_idx": 0,
+          "selector": "0x36fcbf06cd96843058359e1a75928beacfac10727dab22a3972f0af8aa92895"
+        }
+      ],
+      "L1_HANDLER": []
+    },
+    "exporter": "7c24a874ede793af19b246f1bc14840c304970058a90861b1ee2a88bd5116b35",
+    "files": {
+      "casm.json": "3270eed6ce8a9e8dc7312718bec38a38036d9d6d2230c19e91315c2a4ca7e2a7",
+      "sierra.json": "610f4b03aef093571dab756d92e88bfdf785f3551fa0d4fdcf31c1d9d8386b28"
+    },
+    "inputs": {
+      "cairo_project.toml": "e006ad0aa760f7acd49a36c0f8315cea61df6a4ead0e36dd8d403b99ed8f588d",
+      "src/account.cairo": "6dd241c36c665e2391a463beeb9bd213ee8c823b02a7898e6bb9e73375cb7bd2",
+      "src/blake_reference_tests.cairo": "7b8c4f56aeb1c09be12bc1882e3d65b9d2f66e6e7a6f3032385c293520890ccc",
+      "src/blake_vectors.cairo": "b5032d6a9e84f17a5d5796d2c25c617423db1b6e94bc1417781733aefd461cb3",
+      "src/codec.cairo": "183529531fc11eb753ac8c061a3c30519ac11dbd12bc06f0dadfcc97df3796fb",
+      "src/digest.cairo": "5210410a269d6237913002ace0567bfc0776aa7209e058a63646ffb7fe702698",
+      "src/fts.cairo": "e161fe0cecd562606df0c4712abdf493057ddcefeb7deaaad88c6d451933da41",
+      "src/hash.cairo": "a8e350c5a1f9f316cfc941681acf7ebf5577ca57af1f5ba41c9fe9dcae1d98cc",
+      "src/hash/blake2s.cairo": "b49e73b5ca637413e44e63846841a4013ca76179fb70d45989e1adcd4b477f2e",
+      "src/hash/sha256.cairo": "7abbdf01819eee6b9325b7a2c167c3954da93746cdc1cf3c00350b51ccbf82a5",
+      "src/hypertree.cairo": "a88efa6f61c9fd92cc9a86bb3a8e06c5421674f7e502291eef0bf4f314a7a704",
+      "src/lib.cairo": "dbed86076c41796cb5eb95808be92d6bd25c888043c5bca92b77c138f878fb42",
+      "src/reference_tests.cairo": "137b0f91cb46afa5f608b2290320be26b9306b220302ba831f07fa3ea3400fb6",
+      "src/vectors.cairo": "d642b7ce18624677f75cff48ab506229a63dcd0aebc886ddfa5460a673ab0cd7",
+      "src/verifier.cairo": "d63291b3782e88ac627cdf03d4a4edd2e934eb038feb7d60d17df36e89d15056",
+      "src/wots.cairo": "ca7437107f5273c6c207d1217793bfdc618d8d2de7a9e9b903a91e2e2fffa822",
+      "src/wots/wots_table.cairo": "7b9824371c336b09624a276823db002b1df59def29220e494c1ceae9e31ffe9a"
+    },
+    "observer": "5a097ff31fa044bcd3e59bae04d5d59091bf8c235bcf5000360398fc6c435dc9",
+    "results": {
+      "tests": {
+        "sdk_shrincs_golf::account::tests::accepts_protocol_execution_context_and_rejects_empty_dapp_signature": {
+          "builtin.range_check_builtin": 3,
+          "gas": 115800,
+          "holes": 189,
+          "steps": 194,
+          "syscall.GetExecutionInfo": 6,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "sdk_shrincs_golf::account::tests::invoke_validation_rejects_empty_signature": {
+          "gas": 60700,
+          "holes": 99,
+          "steps": 127,
+          "syscall.GetExecutionInfo": 3,
+          "syscall.StorageWrite": 1
+        },
+        "sdk_shrincs_golf::account::tests::rejects_different_protocol_sender": {
+          "gas": 59870,
+          "holes": 109,
+          "steps": 94,
+          "syscall.GetExecutionInfo": 3,
+          "syscall.StorageWrite": 1
+        },
+        "sdk_shrincs_golf::account::tests::rejects_forwarded_execution": {
+          "gas": 57570,
+          "holes": 72,
+          "steps": 71,
+          "syscall.GetExecutionInfo": 1,
+          "syscall.StorageWrite": 1
+        },
+        "sdk_shrincs_golf::account::tests::rejects_legacy_invoke": {
+          "gas": 59270,
+          "holes": 107,
+          "steps": 91,
+          "syscall.GetExecutionInfo": 3,
+          "syscall.StorageWrite": 1
+        },
+        "sdk_shrincs_golf::blake_reference_tests::reject_blake2s_signature_with_altered_bytes": {
+          "builtin.bitwise_builtin": 970,
+          "builtin.range_check_builtin": 39019,
+          "gas": 36398688,
+          "holes": 7266,
+          "steps": 256799
+        },
+        "sdk_shrincs_golf::blake_reference_tests::reject_blake2s_signature_with_altered_key": {
+          "builtin.bitwise_builtin": 970,
+          "builtin.range_check_builtin": 38803,
+          "gas": 36257958,
+          "holes": 7228,
+          "steps": 255552
+        },
+        "sdk_shrincs_golf::blake_reference_tests::reject_blake2s_signature_with_altered_message": {
+          "builtin.bitwise_builtin": 971,
+          "builtin.range_check_builtin": 38867,
+          "gas": 36420831,
+          "holes": 7285,
+          "steps": 257079
+        },
+        "sdk_shrincs_golf::blake_reference_tests::reject_sha256_signature_on_the_blake2s_verifier": {
+          "builtin.bitwise_builtin": 970,
+          "builtin.range_check_builtin": 38942,
+          "gas": 36449678,
+          "holes": 7279,
+          "steps": 257327
+        },
+        "sdk_shrincs_golf::blake_reference_tests::validate_blake2s_invoke_with_the_reference_signature": {
+          "builtin.bitwise_builtin": 969,
+          "builtin.range_check_builtin": 38807,
+          "gas": 36333135,
+          "holes": 7499,
+          "steps": 255675,
+          "syscall.GetExecutionInfo": 3,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "sdk_shrincs_golf::blake_reference_tests::verify_blake2s_message_eight": {
+          "builtin.bitwise_builtin": 970,
+          "builtin.range_check_builtin": 38907,
+          "gas": 36417318,
+          "holes": 7221,
+          "steps": 257070
+        },
+        "sdk_shrincs_golf::blake_reference_tests::verify_blake2s_message_five": {
+          "builtin.bitwise_builtin": 970,
+          "builtin.range_check_builtin": 39025,
+          "gas": 36494748,
+          "holes": 7274,
+          "steps": 257734
+        },
+        "sdk_shrincs_golf::blake_reference_tests::verify_blake2s_message_one": {
+          "builtin.bitwise_builtin": 969,
+          "builtin.range_check_builtin": 39104,
+          "gas": 36613305,
+          "holes": 7253,
+          "steps": 258881
+        },
+        "sdk_shrincs_golf::codec::tests::reference::matches_reference_fields": {
+          "builtin.bitwise_builtin": 712,
+          "builtin.range_check_builtin": 2849,
+          "gas": 2069606,
+          "holes": 27,
+          "steps": 14441
+        },
+        "sdk_shrincs_golf::codec::tests::reference::matches_reference_paths_in_all_routes": {
+          "builtin.bitwise_builtin": 1144,
+          "builtin.range_check_builtin": 4750,
+          "gas": 6090502,
+          "holes": 4508,
+          "steps": 45010
+        },
+        "sdk_shrincs_golf::codec::tests::rejects_noncanonical_groups_and_radices": {
+          "builtin.bitwise_builtin": 1416,
+          "builtin.range_check_builtin": 2225,
+          "gas": 2990268,
+          "holes": 5457,
+          "steps": 19199
+        },
+        "sdk_shrincs_golf::fts::tests::guard_uses_the_special_radix_only_at_step_zero": {
+          "builtin.bitwise_builtin": 16,
+          "builtin.range_check_builtin": 160,
+          "gas": 130198,
+          "holes": 46,
+          "steps": 932
+        },
+        "sdk_shrincs_golf::hash::blake2s::tests::blake2s_zero_frame": {
+          "gas": 7434,
+          "holes": 1,
+          "steps": 43
+        },
+        "sdk_shrincs_golf::hash::blake2s::tests::packed_chain_matches_the_portable_frame": {
+          "builtin.bitwise_builtin": 24,
+          "builtin.range_check_builtin": 198,
+          "gas": 144866,
+          "holes": 2,
+          "steps": 977
+        },
+        "sdk_shrincs_golf::wots::tests::matches_split_and_lexicographic_rank_vectors": {
+          "builtin.range_check_builtin": 2403,
+          "gas": 1888380,
+          "holes": 48,
+          "steps": 17193
+        }
+      },
+      "traces": {
+        "validate_blake2s_invoke_with_the_reference_signature": {
+          "functions": {
+            "sdk_shrincs_golf::account::ShrincsGolfAccount::assert_protocol_transaction": 39,
+            "sdk_shrincs_golf::account::ShrincsGolfAccount::valid_signature": 78,
+            "sdk_shrincs_golf::blake_reference_tests::validate_blake2s_invoke_with_the_reference_signature": 61,
+            "sdk_shrincs_golf::codec::auth0": 251,
+            "sdk_shrincs_golf::codec::decode": 327,
+            "sdk_shrincs_golf::codec::decode_small": 2946,
+            "sdk_shrincs_golf::codec::layer_slot{NotSpecialized, 3, }": 51,
+            "sdk_shrincs_golf::codec::path_is_canonical": 100,
+            "sdk_shrincs_golf::codec::path_row": 290,
+            "sdk_shrincs_golf::codec::slot_layout": 66,
+            "sdk_shrincs_golf::codec::top_auth": 39,
+            "sdk_shrincs_golf::codec::unpack31": 3828,
+            "sdk_shrincs_golf::codec::unpack9": 284,
+            "sdk_shrincs_golf::codec::unpack_groups": 99,
+            "sdk_shrincs_golf::codec::unpack_groups::{loop#0}": 6287,
+            "sdk_shrincs_golf::digest::decode_digest": 190,
+            "sdk_shrincs_golf::digest::few_time_ranks::{loop#0}": 120,
+            "sdk_shrincs_golf::digest::few_time_ranks::{loop#0}{0, NotSpecialized, NotSpecialized, }": 18,
+            "sdk_shrincs_golf::digest::few_time_ranks::{loop#1}": 120,
+            "sdk_shrincs_golf::digest::few_time_ranks::{loop#1}{0, NotSpecialized, NotSpecialized, }": 18,
+            "sdk_shrincs_golf::digest::few_time_route": 47,
+            "sdk_shrincs_golf::digest::few_time_route::{loop#0}": 824,
+            "sdk_shrincs_golf::digest::few_time_route::{loop#0}{0, NotSpecialized, array![], NotSpecialized, array![], }": 38,
+            "sdk_shrincs_golf::digest::position": 111,
+            "sdk_shrincs_golf::fts::rank_word": 944,
+            "sdk_shrincs_golf::fts::verify_fts": 341,
+            "sdk_shrincs_golf::fts::verify_fts::{loop#0}": 1416,
+            "sdk_shrincs_golf::fts::verify_fts::{loop#0}{15, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, { { 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0 } }, }": 87,
+            "sdk_shrincs_golf::fts::verify_fts::{loop#1}": 212,
+            "sdk_shrincs_golf::fts::verify_fts::{loop#1}{NotSpecialized, { NotSpecialized, 0 }, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, }": 661,
+            "sdk_shrincs_golf::fts::verify_round": 2934,
+            "sdk_shrincs_golf::fts::verify_round::{loop#0}": 11018,
+            "sdk_shrincs_golf::fts::verify_round::{loop#0}{2, NotSpecialized, NotSpecialized, { NotSpecialized, NotSpecialized, 57344 }, NotSpecialized, @{ 9, 14, 19, 0 }, @{ NotSpecialized, NotSpecialized, NotSpecialized, 0 }, }": 231,
+            "sdk_shrincs_golf::fts::verify_round::{loop#0}{NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, @{ 9, 14, 19, 0 }, NotSpecialized, }": 218,
+            "sdk_shrincs_golf::fts::verify_round{NotSpecialized, 14, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, { { 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0 } }, }": 162,
+            "sdk_shrincs_golf::hash::blake2s::column::{loop#0}": 125826,
+            "sdk_shrincs_golf::hash::blake2s::column::{loop#1}": 18419,
+            "sdk_shrincs_golf::hash::blake2s::guard::{loop#0}": 42024,
+            "sdk_shrincs_golf::hash::circuit": 468,
+            "sdk_shrincs_golf::hash::message": 151,
+            "sdk_shrincs_golf::hash::node_frame": 896,
+            "sdk_shrincs_golf::hash::wots": 260,
+            "sdk_shrincs_golf::hypertree::absorbing_chain": 6092,
+            "sdk_shrincs_golf::hypertree::absorbing_chain{{ NotSpecialized, NotSpecialized, 0 }, { 0, NotSpecialized, NotSpecialized, 53, 47, 18, 9 }, 18, NotSpecialized, NotSpecialized, NotSpecialized, }": 86,
+            "sdk_shrincs_golf::hypertree::absorbing_chain{{ NotSpecialized, NotSpecialized, 12288 }, { 3, NotSpecialized, NotSpecialized, 42, 111, 19, 10 }, 19, NotSpecialized, NotSpecialized, NotSpecialized, }": 87,
+            "sdk_shrincs_golf::hypertree::absorbing_chain{{ NotSpecialized, NotSpecialized, 4096 }, { 1, NotSpecialized, NotSpecialized, 42, 68, 19, 10 }, 19, NotSpecialized, NotSpecialized, NotSpecialized, }": 87,
+            "sdk_shrincs_golf::hypertree::absorbing_chain{{ NotSpecialized, NotSpecialized, 8192 }, { 2, NotSpecialized, NotSpecialized, 53, 90, 18, 9 }, 18, NotSpecialized, NotSpecialized, NotSpecialized, }": 7,
+            "sdk_shrincs_golf::hypertree::fold_ok{NotSpecialized, 18, 9, }": 117,
+            "sdk_shrincs_golf::hypertree::fold_ok{NotSpecialized, 19, 10, }": 102,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#0}{NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, @9, }": 6344,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#0}{{ NotSpecialized, NotSpecialized, 0 }, { 0, NotSpecialized, NotSpecialized, 53, 47, 18, 9 }, 0, NotSpecialized, NotSpecialized, array![], @9, }": 169,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#0}{{ NotSpecialized, NotSpecialized, 12288 }, { 3, NotSpecialized, NotSpecialized, 42, 111, 19, 10 }, 0, NotSpecialized, NotSpecialized, array![], @9, }": 171,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#0}{{ NotSpecialized, NotSpecialized, 4096 }, { 1, NotSpecialized, NotSpecialized, 42, 68, 19, 10 }, 0, NotSpecialized, NotSpecialized, array![], @9, }": 171,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#0}{{ NotSpecialized, NotSpecialized, 8192 }, { 2, NotSpecialized, NotSpecialized, 53, 90, 18, 9 }, 0, NotSpecialized, NotSpecialized, array![], @9, }": 171,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#1}": 620,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#1}{NotSpecialized, array![], { NotSpecialized, NotSpecialized, 0 }, { 0, NotSpecialized, NotSpecialized, 53, 47, 18, 9 }, 18, NotSpecialized, NotSpecialized, }": 50,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#1}{NotSpecialized, array![], { NotSpecialized, NotSpecialized, 12288 }, { 3, NotSpecialized, NotSpecialized, 42, 111, 19, 10 }, 19, NotSpecialized, NotSpecialized, }": 50,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#1}{NotSpecialized, array![], { NotSpecialized, NotSpecialized, 4096 }, { 1, NotSpecialized, NotSpecialized, 42, 68, 19, 10 }, 19, NotSpecialized, NotSpecialized, }": 50,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#1}{NotSpecialized, array![], { NotSpecialized, NotSpecialized, 8192 }, { 2, NotSpecialized, NotSpecialized, 53, 90, 18, 9 }, 18, NotSpecialized, NotSpecialized, }": 50,
+            "sdk_shrincs_golf::hypertree::folded_leaf{{ 0, NotSpecialized, NotSpecialized, 53, 47, 18, 9 }, NotSpecialized, NotSpecialized, }": 88,
+            "sdk_shrincs_golf::hypertree::folded_leaf{{ 1, NotSpecialized, NotSpecialized, 42, 68, 19, 10 }, NotSpecialized, NotSpecialized, }": 171,
+            "sdk_shrincs_golf::hypertree::folded_leaf{{ 2, NotSpecialized, NotSpecialized, 53, 90, 18, 9 }, NotSpecialized, NotSpecialized, }": 88,
+            "sdk_shrincs_golf::hypertree::folded_leaf{{ 3, NotSpecialized, NotSpecialized, 42, 111, 19, 10 }, NotSpecialized, NotSpecialized, }": 171,
+            "sdk_shrincs_golf::hypertree::verify_layer::{loop#0}": 915,
+            "sdk_shrincs_golf::hypertree::verify_layer::{loop#0}{NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, { NotSpecialized, 0 }, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, }": 5566,
+            "sdk_shrincs_golf::hypertree::verify_layer{NotSpecialized, NotSpecialized, NotSpecialized, 0, NotSpecialized, }": 479,
+            "sdk_shrincs_golf::hypertree::verify_layer{NotSpecialized, NotSpecialized, NotSpecialized, 1, NotSpecialized, }": 511,
+            "sdk_shrincs_golf::hypertree::verify_layer{NotSpecialized, NotSpecialized, NotSpecialized, 2, NotSpecialized, }": 526,
+            "sdk_shrincs_golf::hypertree::verify_layer{NotSpecialized, NotSpecialized, NotSpecialized, 3, NotSpecialized, }": 537,
+            "sdk_shrincs_golf::verifier::recover_key": 249,
+            "sdk_shrincs_golf::wots::seek": 30,
+            "sdk_shrincs_golf::wots::seek::{loop#0}": 356,
+            "sdk_shrincs_golf::wots::unrank": 1087,
+            "sdk_shrincs_golf::wots::unrank_half": 360,
+            "sdk_shrincs_golf::wots::unrank_half::{loop#0}": 7617
+          },
+          "trace": "12c72dfb5ad1bca8900b09dce49f9a4d4554eab4dabcc7811ecd23f0ab4798ef"
+        },
+        "verify_blake2s_message_eight": {
+          "functions": {
+            "sdk_shrincs_golf::blake_reference_tests::verify_blake2s_message_eight": 50,
+            "sdk_shrincs_golf::codec::auth0": 251,
+            "sdk_shrincs_golf::codec::decode": 327,
+            "sdk_shrincs_golf::codec::decode_small": 2946,
+            "sdk_shrincs_golf::codec::layer_slot{NotSpecialized, 3, }": 51,
+            "sdk_shrincs_golf::codec::path_is_canonical": 100,
+            "sdk_shrincs_golf::codec::path_row": 290,
+            "sdk_shrincs_golf::codec::slot_layout": 66,
+            "sdk_shrincs_golf::codec::top_auth": 39,
+            "sdk_shrincs_golf::codec::unpack31": 3828,
+            "sdk_shrincs_golf::codec::unpack9": 284,
+            "sdk_shrincs_golf::codec::unpack_groups": 99,
+            "sdk_shrincs_golf::codec::unpack_groups::{loop#0}": 6287,
+            "sdk_shrincs_golf::digest::decode_digest": 190,
+            "sdk_shrincs_golf::digest::few_time_ranks::{loop#0}": 120,
+            "sdk_shrincs_golf::digest::few_time_ranks::{loop#0}{0, NotSpecialized, NotSpecialized, }": 18,
+            "sdk_shrincs_golf::digest::few_time_ranks::{loop#1}": 120,
+            "sdk_shrincs_golf::digest::few_time_ranks::{loop#1}{0, NotSpecialized, NotSpecialized, }": 18,
+            "sdk_shrincs_golf::digest::few_time_route": 46,
+            "sdk_shrincs_golf::digest::few_time_route::{loop#0}": 824,
+            "sdk_shrincs_golf::digest::few_time_route::{loop#0}{0, NotSpecialized, array![], NotSpecialized, array![], }": 38,
+            "sdk_shrincs_golf::digest::position": 111,
+            "sdk_shrincs_golf::fts::rank_word": 940,
+            "sdk_shrincs_golf::fts::verify_fts": 341,
+            "sdk_shrincs_golf::fts::verify_fts::{loop#0}": 1416,
+            "sdk_shrincs_golf::fts::verify_fts::{loop#0}{15, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, { { 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0 } }, }": 87,
+            "sdk_shrincs_golf::fts::verify_fts::{loop#1}": 212,
+            "sdk_shrincs_golf::fts::verify_fts::{loop#1}{NotSpecialized, { NotSpecialized, 0 }, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, }": 450,
+            "sdk_shrincs_golf::fts::verify_round": 2934,
+            "sdk_shrincs_golf::fts::verify_round::{loop#0}": 11022,
+            "sdk_shrincs_golf::fts::verify_round::{loop#0}{2, NotSpecialized, NotSpecialized, { NotSpecialized, NotSpecialized, 57344 }, NotSpecialized, @{ 9, 14, 19, 0 }, @{ NotSpecialized, NotSpecialized, NotSpecialized, 0 }, }": 231,
+            "sdk_shrincs_golf::fts::verify_round::{loop#0}{NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, @{ 9, 14, 19, 0 }, NotSpecialized, }": 216,
+            "sdk_shrincs_golf::fts::verify_round{NotSpecialized, 14, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, { { 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0 } }, }": 162,
+            "sdk_shrincs_golf::hash::blake2s::column::{loop#0}": 120742,
+            "sdk_shrincs_golf::hash::blake2s::column::{loop#1}": 24810,
+            "sdk_shrincs_golf::hash::blake2s::guard::{loop#0}": 42024,
+            "sdk_shrincs_golf::hash::circuit": 468,
+            "sdk_shrincs_golf::hash::message": 151,
+            "sdk_shrincs_golf::hash::node_frame": 896,
+            "sdk_shrincs_golf::hash::wots": 260,
+            "sdk_shrincs_golf::hypertree::absorbing_chain": 6088,
+            "sdk_shrincs_golf::hypertree::absorbing_chain{{ NotSpecialized, NotSpecialized, 0 }, { 0, NotSpecialized, NotSpecialized, 53, 47, 18, 9 }, 18, NotSpecialized, NotSpecialized, NotSpecialized, }": 86,
+            "sdk_shrincs_golf::hypertree::absorbing_chain{{ NotSpecialized, NotSpecialized, 12288 }, { 3, NotSpecialized, NotSpecialized, 42, 111, 19, 10 }, 19, NotSpecialized, NotSpecialized, NotSpecialized, }": 7,
+            "sdk_shrincs_golf::hypertree::absorbing_chain{{ NotSpecialized, NotSpecialized, 4096 }, { 1, NotSpecialized, NotSpecialized, 42, 68, 19, 10 }, 19, NotSpecialized, NotSpecialized, NotSpecialized, }": 87,
+            "sdk_shrincs_golf::hypertree::absorbing_chain{{ NotSpecialized, NotSpecialized, 8192 }, { 2, NotSpecialized, NotSpecialized, 53, 90, 18, 9 }, 18, NotSpecialized, NotSpecialized, NotSpecialized, }": 87,
+            "sdk_shrincs_golf::hypertree::fold_ok{NotSpecialized, 18, 9, }": 102,
+            "sdk_shrincs_golf::hypertree::fold_ok{NotSpecialized, 19, 10, }": 118,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#0}{NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, @9, }": 6344,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#0}{{ NotSpecialized, NotSpecialized, 0 }, { 0, NotSpecialized, NotSpecialized, 53, 47, 18, 9 }, 0, NotSpecialized, NotSpecialized, array![], @9, }": 169,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#0}{{ NotSpecialized, NotSpecialized, 12288 }, { 3, NotSpecialized, NotSpecialized, 42, 111, 19, 10 }, 0, NotSpecialized, NotSpecialized, array![], @9, }": 171,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#0}{{ NotSpecialized, NotSpecialized, 4096 }, { 1, NotSpecialized, NotSpecialized, 42, 68, 19, 10 }, 0, NotSpecialized, NotSpecialized, array![], @9, }": 171,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#0}{{ NotSpecialized, NotSpecialized, 8192 }, { 2, NotSpecialized, NotSpecialized, 53, 90, 18, 9 }, 0, NotSpecialized, NotSpecialized, array![], @9, }": 171,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#1}": 620,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#1}{NotSpecialized, array![], { NotSpecialized, NotSpecialized, 0 }, { 0, NotSpecialized, NotSpecialized, 53, 47, 18, 9 }, 18, NotSpecialized, NotSpecialized, }": 50,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#1}{NotSpecialized, array![], { NotSpecialized, NotSpecialized, 12288 }, { 3, NotSpecialized, NotSpecialized, 42, 111, 19, 10 }, 19, NotSpecialized, NotSpecialized, }": 50,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#1}{NotSpecialized, array![], { NotSpecialized, NotSpecialized, 4096 }, { 1, NotSpecialized, NotSpecialized, 42, 68, 19, 10 }, 19, NotSpecialized, NotSpecialized, }": 50,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#1}{NotSpecialized, array![], { NotSpecialized, NotSpecialized, 8192 }, { 2, NotSpecialized, NotSpecialized, 53, 90, 18, 9 }, 18, NotSpecialized, NotSpecialized, }": 50,
+            "sdk_shrincs_golf::hypertree::folded_leaf{{ 0, NotSpecialized, NotSpecialized, 53, 47, 18, 9 }, NotSpecialized, NotSpecialized, }": 88,
+            "sdk_shrincs_golf::hypertree::folded_leaf{{ 1, NotSpecialized, NotSpecialized, 42, 68, 19, 10 }, NotSpecialized, NotSpecialized, }": 171,
+            "sdk_shrincs_golf::hypertree::folded_leaf{{ 2, NotSpecialized, NotSpecialized, 53, 90, 18, 9 }, NotSpecialized, NotSpecialized, }": 88,
+            "sdk_shrincs_golf::hypertree::folded_leaf{{ 3, NotSpecialized, NotSpecialized, 42, 111, 19, 10 }, NotSpecialized, NotSpecialized, }": 171,
+            "sdk_shrincs_golf::hypertree::verify_layer::{loop#0}": 914,
+            "sdk_shrincs_golf::hypertree::verify_layer::{loop#0}{NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, { NotSpecialized, 0 }, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, }": 5793,
+            "sdk_shrincs_golf::hypertree::verify_layer{NotSpecialized, NotSpecialized, NotSpecialized, 0, NotSpecialized, }": 478,
+            "sdk_shrincs_golf::hypertree::verify_layer{NotSpecialized, NotSpecialized, NotSpecialized, 1, NotSpecialized, }": 510,
+            "sdk_shrincs_golf::hypertree::verify_layer{NotSpecialized, NotSpecialized, NotSpecialized, 2, NotSpecialized, }": 526,
+            "sdk_shrincs_golf::hypertree::verify_layer{NotSpecialized, NotSpecialized, NotSpecialized, 3, NotSpecialized, }": 538,
+            "sdk_shrincs_golf::verifier::recover_key": 249,
+            "sdk_shrincs_golf::wots::seek": 45,
+            "sdk_shrincs_golf::wots::seek::{loop#0}": 532,
+            "sdk_shrincs_golf::wots::unrank": 1082,
+            "sdk_shrincs_golf::wots::unrank_half": 360,
+            "sdk_shrincs_golf::wots::unrank_half::{loop#0}": 7639
+          },
+          "trace": "d2d894916e2bbc747736bc3dba32250e721ea515b437cb5d3f7bab481b5906eb"
+        },
+        "verify_blake2s_message_five": {
+          "functions": {
+            "sdk_shrincs_golf::blake_reference_tests::verify_blake2s_message_five": 50,
+            "sdk_shrincs_golf::codec::auth0": 251,
+            "sdk_shrincs_golf::codec::decode": 327,
+            "sdk_shrincs_golf::codec::decode_small": 2946,
+            "sdk_shrincs_golf::codec::layer_slot{NotSpecialized, 3, }": 51,
+            "sdk_shrincs_golf::codec::path_is_canonical": 100,
+            "sdk_shrincs_golf::codec::path_row": 290,
+            "sdk_shrincs_golf::codec::slot_layout": 66,
+            "sdk_shrincs_golf::codec::top_auth": 39,
+            "sdk_shrincs_golf::codec::unpack31": 3828,
+            "sdk_shrincs_golf::codec::unpack9": 284,
+            "sdk_shrincs_golf::codec::unpack_groups": 99,
+            "sdk_shrincs_golf::codec::unpack_groups::{loop#0}": 6287,
+            "sdk_shrincs_golf::digest::decode_digest": 190,
+            "sdk_shrincs_golf::digest::few_time_ranks::{loop#0}": 120,
+            "sdk_shrincs_golf::digest::few_time_ranks::{loop#0}{0, NotSpecialized, NotSpecialized, }": 18,
+            "sdk_shrincs_golf::digest::few_time_ranks::{loop#1}": 120,
+            "sdk_shrincs_golf::digest::few_time_ranks::{loop#1}{0, NotSpecialized, NotSpecialized, }": 18,
+            "sdk_shrincs_golf::digest::few_time_route": 46,
+            "sdk_shrincs_golf::digest::few_time_route::{loop#0}": 824,
+            "sdk_shrincs_golf::digest::few_time_route::{loop#0}{0, NotSpecialized, array![], NotSpecialized, array![], }": 38,
+            "sdk_shrincs_golf::digest::position": 111,
+            "sdk_shrincs_golf::fts::rank_word": 934,
+            "sdk_shrincs_golf::fts::verify_fts": 341,
+            "sdk_shrincs_golf::fts::verify_fts::{loop#0}": 1416,
+            "sdk_shrincs_golf::fts::verify_fts::{loop#0}{15, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, { { 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0 } }, }": 87,
+            "sdk_shrincs_golf::fts::verify_fts::{loop#1}": 211,
+            "sdk_shrincs_golf::fts::verify_fts::{loop#1}{NotSpecialized, { NotSpecialized, 0 }, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, }": 452,
+            "sdk_shrincs_golf::fts::verify_round": 2934,
+            "sdk_shrincs_golf::fts::verify_round::{loop#0}": 11016,
+            "sdk_shrincs_golf::fts::verify_round::{loop#0}{2, NotSpecialized, NotSpecialized, { NotSpecialized, NotSpecialized, 57344 }, NotSpecialized, @{ 9, 14, 19, 0 }, @{ NotSpecialized, NotSpecialized, NotSpecialized, 0 }, }": 229,
+            "sdk_shrincs_golf::fts::verify_round::{loop#0}{NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, @{ 9, 14, 19, 0 }, NotSpecialized, }": 216,
+            "sdk_shrincs_golf::fts::verify_round{NotSpecialized, 14, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, { { 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0 } }, }": 162,
+            "sdk_shrincs_golf::hash::blake2s::column::{loop#0}": 120742,
+            "sdk_shrincs_golf::hash::blake2s::column::{loop#1}": 24864,
+            "sdk_shrincs_golf::hash::blake2s::guard::{loop#0}": 42024,
+            "sdk_shrincs_golf::hash::circuit": 468,
+            "sdk_shrincs_golf::hash::message": 151,
+            "sdk_shrincs_golf::hash::node_frame": 896,
+            "sdk_shrincs_golf::hash::wots": 260,
+            "sdk_shrincs_golf::hypertree::absorbing_chain": 6198,
+            "sdk_shrincs_golf::hypertree::absorbing_chain{{ NotSpecialized, NotSpecialized, 0 }, { 0, NotSpecialized, NotSpecialized, 53, 47, 18, 9 }, 18, NotSpecialized, NotSpecialized, NotSpecialized, }": 86,
+            "sdk_shrincs_golf::hypertree::absorbing_chain{{ NotSpecialized, NotSpecialized, 12288 }, { 3, NotSpecialized, NotSpecialized, 42, 111, 19, 10 }, 19, NotSpecialized, NotSpecialized, NotSpecialized, }": 87,
+            "sdk_shrincs_golf::hypertree::absorbing_chain{{ NotSpecialized, NotSpecialized, 4096 }, { 1, NotSpecialized, NotSpecialized, 42, 68, 19, 10 }, 19, NotSpecialized, NotSpecialized, NotSpecialized, }": 87,
+            "sdk_shrincs_golf::hypertree::absorbing_chain{{ NotSpecialized, NotSpecialized, 8192 }, { 2, NotSpecialized, NotSpecialized, 53, 90, 18, 9 }, 18, NotSpecialized, NotSpecialized, NotSpecialized, }": 87,
+            "sdk_shrincs_golf::hypertree::fold_ok{NotSpecialized, 18, 9, }": 102,
+            "sdk_shrincs_golf::hypertree::fold_ok{NotSpecialized, 19, 10, }": 102,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#0}{NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, @9, }": 6344,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#0}{{ NotSpecialized, NotSpecialized, 0 }, { 0, NotSpecialized, NotSpecialized, 53, 47, 18, 9 }, 0, NotSpecialized, NotSpecialized, array![], @9, }": 169,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#0}{{ NotSpecialized, NotSpecialized, 12288 }, { 3, NotSpecialized, NotSpecialized, 42, 111, 19, 10 }, 0, NotSpecialized, NotSpecialized, array![], @9, }": 171,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#0}{{ NotSpecialized, NotSpecialized, 4096 }, { 1, NotSpecialized, NotSpecialized, 42, 68, 19, 10 }, 0, NotSpecialized, NotSpecialized, array![], @9, }": 171,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#0}{{ NotSpecialized, NotSpecialized, 8192 }, { 2, NotSpecialized, NotSpecialized, 53, 90, 18, 9 }, 0, NotSpecialized, NotSpecialized, array![], @9, }": 171,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#1}": 620,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#1}{NotSpecialized, array![], { NotSpecialized, NotSpecialized, 0 }, { 0, NotSpecialized, NotSpecialized, 53, 47, 18, 9 }, 18, NotSpecialized, NotSpecialized, }": 50,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#1}{NotSpecialized, array![], { NotSpecialized, NotSpecialized, 12288 }, { 3, NotSpecialized, NotSpecialized, 42, 111, 19, 10 }, 19, NotSpecialized, NotSpecialized, }": 50,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#1}{NotSpecialized, array![], { NotSpecialized, NotSpecialized, 4096 }, { 1, NotSpecialized, NotSpecialized, 42, 68, 19, 10 }, 19, NotSpecialized, NotSpecialized, }": 50,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#1}{NotSpecialized, array![], { NotSpecialized, NotSpecialized, 8192 }, { 2, NotSpecialized, NotSpecialized, 53, 90, 18, 9 }, 18, NotSpecialized, NotSpecialized, }": 50,
+            "sdk_shrincs_golf::hypertree::folded_leaf{{ 0, NotSpecialized, NotSpecialized, 53, 47, 18, 9 }, NotSpecialized, NotSpecialized, }": 88,
+            "sdk_shrincs_golf::hypertree::folded_leaf{{ 1, NotSpecialized, NotSpecialized, 42, 68, 19, 10 }, NotSpecialized, NotSpecialized, }": 171,
+            "sdk_shrincs_golf::hypertree::folded_leaf{{ 2, NotSpecialized, NotSpecialized, 53, 90, 18, 9 }, NotSpecialized, NotSpecialized, }": 88,
+            "sdk_shrincs_golf::hypertree::folded_leaf{{ 3, NotSpecialized, NotSpecialized, 42, 111, 19, 10 }, NotSpecialized, NotSpecialized, }": 171,
+            "sdk_shrincs_golf::hypertree::verify_layer::{loop#0}": 913,
+            "sdk_shrincs_golf::hypertree::verify_layer::{loop#0}{NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, { NotSpecialized, 0 }, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, }": 5791,
+            "sdk_shrincs_golf::hypertree::verify_layer{NotSpecialized, NotSpecialized, NotSpecialized, 0, NotSpecialized, }": 478,
+            "sdk_shrincs_golf::hypertree::verify_layer{NotSpecialized, NotSpecialized, NotSpecialized, 1, NotSpecialized, }": 511,
+            "sdk_shrincs_golf::hypertree::verify_layer{NotSpecialized, NotSpecialized, NotSpecialized, 2, NotSpecialized, }": 527,
+            "sdk_shrincs_golf::hypertree::verify_layer{NotSpecialized, NotSpecialized, NotSpecialized, 3, NotSpecialized, }": 538,
+            "sdk_shrincs_golf::verifier::recover_key": 249,
+            "sdk_shrincs_golf::wots::seek": 75,
+            "sdk_shrincs_golf::wots::seek::{loop#0}": 887,
+            "sdk_shrincs_golf::wots::unrank": 1088,
+            "sdk_shrincs_golf::wots::unrank_half": 360,
+            "sdk_shrincs_golf::wots::unrank_half::{loop#0}": 7698
+          },
+          "trace": "08e6a79a250d9ec31e34bc87139aa63765085c83ad4404c926743bde4ef6130a"
+        },
+        "verify_blake2s_message_one": {
+          "functions": {
+            "sdk_shrincs_golf::blake_reference_tests::verify_blake2s_message_one": 50,
+            "sdk_shrincs_golf::codec::auth0": 251,
+            "sdk_shrincs_golf::codec::decode": 327,
+            "sdk_shrincs_golf::codec::decode_small": 2946,
+            "sdk_shrincs_golf::codec::layer_slot{NotSpecialized, 3, }": 51,
+            "sdk_shrincs_golf::codec::path_is_canonical": 100,
+            "sdk_shrincs_golf::codec::path_row": 290,
+            "sdk_shrincs_golf::codec::slot_layout": 66,
+            "sdk_shrincs_golf::codec::top_auth": 39,
+            "sdk_shrincs_golf::codec::unpack31": 3828,
+            "sdk_shrincs_golf::codec::unpack9": 284,
+            "sdk_shrincs_golf::codec::unpack_groups": 99,
+            "sdk_shrincs_golf::codec::unpack_groups::{loop#0}": 6287,
+            "sdk_shrincs_golf::digest::decode_digest": 190,
+            "sdk_shrincs_golf::digest::few_time_ranks::{loop#0}": 120,
+            "sdk_shrincs_golf::digest::few_time_ranks::{loop#0}{0, NotSpecialized, NotSpecialized, }": 18,
+            "sdk_shrincs_golf::digest::few_time_ranks::{loop#1}": 120,
+            "sdk_shrincs_golf::digest::few_time_ranks::{loop#1}{0, NotSpecialized, NotSpecialized, }": 18,
+            "sdk_shrincs_golf::digest::few_time_route": 47,
+            "sdk_shrincs_golf::digest::few_time_route::{loop#0}": 824,
+            "sdk_shrincs_golf::digest::few_time_route::{loop#0}{0, NotSpecialized, array![], NotSpecialized, array![], }": 38,
+            "sdk_shrincs_golf::digest::position": 111,
+            "sdk_shrincs_golf::fts::rank_word": 937,
+            "sdk_shrincs_golf::fts::verify_fts": 341,
+            "sdk_shrincs_golf::fts::verify_fts::{loop#0}": 1416,
+            "sdk_shrincs_golf::fts::verify_fts::{loop#0}{15, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, { { 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0 } }, }": 87,
+            "sdk_shrincs_golf::fts::verify_fts::{loop#1}": 212,
+            "sdk_shrincs_golf::fts::verify_fts::{loop#1}{NotSpecialized, { NotSpecialized, 0 }, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, }": 661,
+            "sdk_shrincs_golf::fts::verify_round": 2934,
+            "sdk_shrincs_golf::fts::verify_round::{loop#0}": 11028,
+            "sdk_shrincs_golf::fts::verify_round::{loop#0}{2, NotSpecialized, NotSpecialized, { NotSpecialized, NotSpecialized, 57344 }, NotSpecialized, @{ 9, 14, 19, 0 }, @{ NotSpecialized, NotSpecialized, NotSpecialized, 0 }, }": 231,
+            "sdk_shrincs_golf::fts::verify_round::{loop#0}{NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, @{ 9, 14, 19, 0 }, NotSpecialized, }": 216,
+            "sdk_shrincs_golf::fts::verify_round{NotSpecialized, 14, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, { { 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0 } }, }": 162,
+            "sdk_shrincs_golf::hash::blake2s::column::{loop#0}": 117216,
+            "sdk_shrincs_golf::hash::blake2s::column::{loop#1}": 29271,
+            "sdk_shrincs_golf::hash::blake2s::guard::{loop#0}": 42024,
+            "sdk_shrincs_golf::hash::circuit": 468,
+            "sdk_shrincs_golf::hash::message": 151,
+            "sdk_shrincs_golf::hash::node_frame": 896,
+            "sdk_shrincs_golf::hash::wots": 260,
+            "sdk_shrincs_golf::hypertree::absorbing_chain": 6091,
+            "sdk_shrincs_golf::hypertree::absorbing_chain{{ NotSpecialized, NotSpecialized, 0 }, { 0, NotSpecialized, NotSpecialized, 53, 47, 18, 9 }, 18, NotSpecialized, NotSpecialized, NotSpecialized, }": 86,
+            "sdk_shrincs_golf::hypertree::absorbing_chain{{ NotSpecialized, NotSpecialized, 12288 }, { 3, NotSpecialized, NotSpecialized, 42, 111, 19, 10 }, 19, NotSpecialized, NotSpecialized, NotSpecialized, }": 87,
+            "sdk_shrincs_golf::hypertree::absorbing_chain{{ NotSpecialized, NotSpecialized, 4096 }, { 1, NotSpecialized, NotSpecialized, 42, 68, 19, 10 }, 19, NotSpecialized, NotSpecialized, NotSpecialized, }": 87,
+            "sdk_shrincs_golf::hypertree::absorbing_chain{{ NotSpecialized, NotSpecialized, 8192 }, { 2, NotSpecialized, NotSpecialized, 53, 90, 18, 9 }, 18, NotSpecialized, NotSpecialized, NotSpecialized, }": 87,
+            "sdk_shrincs_golf::hypertree::fold_ok{NotSpecialized, 18, 9, }": 102,
+            "sdk_shrincs_golf::hypertree::fold_ok{NotSpecialized, 19, 10, }": 107,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#0}{NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, @9, }": 6344,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#0}{{ NotSpecialized, NotSpecialized, 0 }, { 0, NotSpecialized, NotSpecialized, 53, 47, 18, 9 }, 0, NotSpecialized, NotSpecialized, array![], @9, }": 169,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#0}{{ NotSpecialized, NotSpecialized, 12288 }, { 3, NotSpecialized, NotSpecialized, 42, 111, 19, 10 }, 0, NotSpecialized, NotSpecialized, array![], @9, }": 171,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#0}{{ NotSpecialized, NotSpecialized, 4096 }, { 1, NotSpecialized, NotSpecialized, 42, 68, 19, 10 }, 0, NotSpecialized, NotSpecialized, array![], @9, }": 171,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#0}{{ NotSpecialized, NotSpecialized, 8192 }, { 2, NotSpecialized, NotSpecialized, 53, 90, 18, 9 }, 0, NotSpecialized, NotSpecialized, array![], @9, }": 171,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#1}": 620,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#1}{NotSpecialized, array![], { NotSpecialized, NotSpecialized, 0 }, { 0, NotSpecialized, NotSpecialized, 53, 47, 18, 9 }, 18, NotSpecialized, NotSpecialized, }": 50,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#1}{NotSpecialized, array![], { NotSpecialized, NotSpecialized, 12288 }, { 3, NotSpecialized, NotSpecialized, 42, 111, 19, 10 }, 19, NotSpecialized, NotSpecialized, }": 50,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#1}{NotSpecialized, array![], { NotSpecialized, NotSpecialized, 4096 }, { 1, NotSpecialized, NotSpecialized, 42, 68, 19, 10 }, 19, NotSpecialized, NotSpecialized, }": 50,
+            "sdk_shrincs_golf::hypertree::folded_leaf::{loop#1}{NotSpecialized, array![], { NotSpecialized, NotSpecialized, 8192 }, { 2, NotSpecialized, NotSpecialized, 53, 90, 18, 9 }, 18, NotSpecialized, NotSpecialized, }": 50,
+            "sdk_shrincs_golf::hypertree::folded_leaf{{ 0, NotSpecialized, NotSpecialized, 53, 47, 18, 9 }, NotSpecialized, NotSpecialized, }": 88,
+            "sdk_shrincs_golf::hypertree::folded_leaf{{ 1, NotSpecialized, NotSpecialized, 42, 68, 19, 10 }, NotSpecialized, NotSpecialized, }": 171,
+            "sdk_shrincs_golf::hypertree::folded_leaf{{ 2, NotSpecialized, NotSpecialized, 53, 90, 18, 9 }, NotSpecialized, NotSpecialized, }": 88,
+            "sdk_shrincs_golf::hypertree::folded_leaf{{ 3, NotSpecialized, NotSpecialized, 42, 111, 19, 10 }, NotSpecialized, NotSpecialized, }": 171,
+            "sdk_shrincs_golf::hypertree::verify_layer::{loop#0}": 915,
+            "sdk_shrincs_golf::hypertree::verify_layer::{loop#0}{NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, { NotSpecialized, 0 }, NotSpecialized, NotSpecialized, NotSpecialized, NotSpecialized, }": 5566,
+            "sdk_shrincs_golf::hypertree::verify_layer{NotSpecialized, NotSpecialized, NotSpecialized, 0, NotSpecialized, }": 479,
+            "sdk_shrincs_golf::hypertree::verify_layer{NotSpecialized, NotSpecialized, NotSpecialized, 1, NotSpecialized, }": 510,
+            "sdk_shrincs_golf::hypertree::verify_layer{NotSpecialized, NotSpecialized, NotSpecialized, 2, NotSpecialized, }": 526,
+            "sdk_shrincs_golf::hypertree::verify_layer{NotSpecialized, NotSpecialized, NotSpecialized, 3, NotSpecialized, }": 537,
+            "sdk_shrincs_golf::verifier::recover_key": 249,
+            "sdk_shrincs_golf::wots::seek": 90,
+            "sdk_shrincs_golf::wots::seek::{loop#0}": 1064,
+            "sdk_shrincs_golf::wots::unrank": 1089,
+            "sdk_shrincs_golf::wots::unrank_half": 360,
+            "sdk_shrincs_golf::wots::unrank_half::{loop#0}": 7870
+          },
+          "trace": "f63ac66f0da213c952b1173a9aff59d7c46c35bafd109abcdbf054f03e23906e"
+        }
+      }
+    },
+    "samples": [
+      [
+        "A",
+        "ddb6cd253f566d8aabedc1676fe48f9872f90da83edfb87ae555553ab5186544"
+      ],
+      [
+        "B",
+        "5caf407b4331e4bd4841f37641b99acbc960db0ee22b54ef56606518f3978ac4"
+      ],
+      [
+        "B",
+        "5caf407b4331e4bd4841f37641b99acbc960db0ee22b54ef56606518f3978ac4"
+      ],
+      [
+        "A",
+        "ddb6cd253f566d8aabedc1676fe48f9872f90da83edfb87ae555553ab5186544"
+      ]
+    ],
+    "sizes": {
+      "casm.json": 56930,
+      "sierra.json": 45170
+    },
+    "unsupported": null
+  }
+}
