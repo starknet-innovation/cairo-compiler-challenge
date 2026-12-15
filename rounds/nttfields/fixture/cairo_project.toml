@@ -1,0 +1,4 @@
+[crate_roots]
+collection_tests = "probe"
+[config.global]
+edition = "2024_07"

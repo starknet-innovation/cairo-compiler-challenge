@@ -1,0 +1,254 @@
+diff --git a/crates/cairo-lang-compiler/src/test.rs b/crates/cairo-lang-compiler/src/test.rs
+index 8e38fb436..df70e4bad 100644
+--- a/crates/cairo-lang-compiler/src/test.rs
++++ b/crates/cairo-lang-compiler/src/test.rs
+@@ -1841,3 +1841,27 @@ fn pair_metered_append_loops_only_with_a_direct_cursor() {
+     assert_eq!(shape("if *x == 3 { break; } ys.append(*x);"), [(1, 1, 1)]);
+     assert_eq!(shape("ys.append(transform(*x));"), [(1, 1, 1)]);
+ }
++
++#[test]
++fn reuse_sign_for_reversed_unsigned_difference_only() {
++    let db = RootDatabase::builder().detect_corelib().build().unwrap();
++    let shape = |params: &str, body: &str| {
++        let source = format!("pub fn f({params}) -> u16 {{ {body} }}");
++        let id = setup_test_crate(&db, &source);
++        let config = CompilerConfig { replace_ids: true, ..Default::default() };
++        let p = crate::compile_prepared_db_program(&db, vec![id], config)
++            .unwrap_or_else(|e| panic!("{source}: {e}"));
++        let has = |name: &str| {
++            p.libfunc_declarations.iter().any(|d| d.long_id.generic_id.0.as_str() == name)
++        };
++        (has("bounded_int_constrain"), has("bounded_int_sub"), has("u16_overflowing_sub"))
++    };
++    assert_eq!(shape("a:u16, b:u16", "if a>=b { a-b } else { b-a }"), (true, true, false));
++    // The same type and bounds cannot stand in for SSA identity.
++    assert_eq!(shape("a:u16,b:u16,c:u16", "if a>=b { a-b } else { c-a }"), (false, false, true));
++    // An intervening checked operation can fail.
++    assert_eq!(
++        shape("a:u16,b:u16", "if a>=b { a-b } else { assert(a!=0, 'bad'); b-a }"),
++        (false, false, true)
++    );
++}
+diff --git a/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic.rs b/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic.rs
+index af46c3bf0..eb30095df 100644
+--- a/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic.rs
++++ b/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic.rs
+@@ -1,6 +1,7 @@
+ //! Recover actual typed operands for checked arithmetic. An analysis fact alone
+ //! does not authorize a narrower Sierra signature.
+ pub mod affine;
++pub(crate) mod distance;
+ mod division;
+ pub(crate) mod endpoint;
+ mod field;
+diff --git a/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic/distance.rs b/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic/distance.rs
+new file mode 100644
+index 000000000..975f1eb4a
+--- /dev/null
++++ b/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic/distance.rs
+@@ -0,0 +1,192 @@
++//! Recover unsigned distances using a single signed difference and sign proof.
++//! A failed x - y gives x < y. A subsequent y - x on exactly the same
++//! operands can only succeed. Keeping the *signed* first difference gives
++//! both branches typed witnesses, even if the two continuations differ.
++//! The intervening block must have no observable work, and no use of
++//! the unsigned wrapped result may survive.
++use cairo_lang_semantic::corelib::{self, bounded_int_ty};
++use cairo_lang_semantic::items::constant::ConstValue;
++use cairo_lang_semantic::{GenericArgumentId, MatchArmSelector};
++use cairo_lang_utils::Intern;
++use num_bigint::BigInt;
++use salsa::Database;
++
++use super::{ConstFoldingContext, Target, bounded_function, merge};
++use crate::analysis::forward::compute_predecessor_counts;
++use crate::analysis::use_sites::UseSites;
++use crate::ids::ConcreteFunctionWithBodyId;
++use crate::optimizations::validate::validate;
++use crate::reorganize_blocks::reorganize_blocks;
++use crate::{
++    BlockEnd, Lowered, MatchArm, MatchExternInfo, MatchInfo, Statement, StatementCall,
++    StatementConst, VarUsage, Variable,
++};
++
++pub(crate) fn fold<'db>(
++    db: &'db dyn Database,
++    function: ConcreteFunctionWithBodyId<'db>,
++    lowered: &mut Lowered<'db>,
++) {
++    let t = Target::get(db);
++    if !t.constrain
++        || !t.const_as_immediate
++        || !t.bounded_sub
++        || !t.upcast
++        || t.max_materializations > 2
++    {
++        return;
++    }
++    let lib = super::super::priv_const_folding_info(db);
++    let mut analysis = None;
++    let mut edits = vec![];
++    for (id, block) in lowered.blocks.iter() {
++        let BlockEnd::Match { info: MatchInfo::Extern(first) } = &block.end else { continue };
++        let [ok, err] = first.arms.as_slice() else { continue };
++        let mid = &lowered.blocks[err.block_id];
++        let BlockEnd::Match { info: MatchInfo::Extern(second) } = &mid.end else { continue };
++        let [reverse, failed] = second.arms.as_slice() else { continue };
++        let ([x, y], [b, a]) = (first.inputs.as_slice(), second.inputs.as_slice()) else {
++            continue;
++        };
++        if first.function != second.function
++            || !mid.statements.is_empty()
++            || x.var_id != a.var_id
++            || y.var_id != b.var_id
++            || x.var_id == y.var_id
++            || !first
++                .function
++                .get_extern(db)
++                .is_some_and(|(id, args)| args.is_empty() && lib.usub_fns.contains(&id))
++        {
++            continue;
++        }
++        let ty = lowered.variables[x.var_id].ty;
++        let (preds, uses, removed) = analysis.get_or_insert_with(|| {
++            (
++                compute_predecessor_counts(lowered),
++                UseSites::analyze(lowered),
++                vec![false; lowered.blocks.len()],
++            )
++        });
++        if removed[id.0]
++            || err.block_id.0 <= id.0
++            || ty != lowered.variables[y.var_id].ty
++            || [ok, err, reverse, failed].iter().any(|arm| {
++                arm.var_ids.len() != 1
++                    || lowered.variables[arm.var_ids[0]].ty != ty
++                    || preds[arm.block_id.0] != 1
++            })
++            || uses.use_count(err.var_ids[0]) != 0
++            || uses.use_count(ok.var_ids[0]) == 0
++            || uses.use_count(reverse.var_ids[0]) == 0
++        {
++            continue;
++        }
++        removed[err.block_id.0] = true;
++        edits.push(id);
++    }
++    if edits.is_empty() {
++        return;
++    }
++    let mut candidate = lowered.clone();
++    let ctx = ConstFoldingContext::new(db, function, &mut candidate.variables);
++    for id in edits {
++        let BlockEnd::Match { info: MatchInfo::Extern(first) } = &lowered.blocks[id].end else {
++            return;
++        };
++        let [ok, err] = first.arms.as_slice() else { return };
++        let BlockEnd::Match { info: MatchInfo::Extern(second) } = &lowered.blocks[err.block_id].end
++        else {
++            return;
++        };
++        let reverse = &second.arms[0];
++        let ty = ctx.variables[ok.var_ids[0]].ty;
++        let Some(range) = ctx.unsigned_interval(ty) else { return };
++        if range.lo != 0 || range.hi > u128::from(u64::MAX) {
++            continue;
++        }
++        let max = BigInt::from(range.hi);
++        let diff = bounded_int_ty(db, -&max, max.clone());
++        let negative = bounded_int_ty(db, -&max, (-1).into());
++        let nonnegative = bounded_int_ty(db, 0.into(), max.clone());
++        let positive = bounded_int_ty(db, 1.into(), max);
++        let zero = bounded_int_ty(db, 0.into(), 0.into());
++        let sub = |a, b, r| {
++            bounded_function(
++                db,
++                "SubHelper",
++                "bounded_int_sub",
++                vec![GenericArgumentId::Type(a), GenericArgumentId::Type(b)],
++                &[("Result", r)],
++            )
++        };
++        let Some(subtract) = sub(ty, ty, diff) else { return };
++        let Some(negate) = sub(zero, negative, positive) else { return };
++        let args = vec![
++            GenericArgumentId::Type(diff),
++            GenericArgumentId::Constant(ConstValue::Int(0.into(), ctx.felt252).intern(db)),
++        ];
++        let Some(constrain) = bounded_function(
++            db,
++            "ConstrainHelper",
++            "bounded_int_constrain",
++            args,
++            &[("LowT", negative), ("HighT", nonnegative)],
++        ) else {
++            return;
++        };
++        let location = first.location;
++        let [d, lo, hi, z, p] = [diff, negative, nonnegative, zero, positive]
++            .map(|ty| ctx.variables.alloc(Variable::with_default_context(db, ty, location)));
++        let usage = |var_id| VarUsage { var_id, location };
++        let call = |function, inputs, out| {
++            Statement::Call(StatementCall {
++                function,
++                inputs,
++                outputs: vec![out],
++                location,
++                with_coupon: false,
++                is_specialization_base_call: false,
++            })
++        };
++        let arm = |variant, block_id, value| MatchArm {
++            arm_selector: MatchArmSelector::VariantId(variant),
++            block_id,
++            var_ids: vec![value],
++        };
++        candidate.blocks[id].statements.push(call(subtract, first.inputs.clone(), d));
++        candidate.blocks[id].end = BlockEnd::Match {
++            info: MatchInfo::Extern(MatchExternInfo {
++                function: constrain,
++                inputs: vec![usage(d)],
++                location,
++                arms: vec![
++                    arm(
++                        corelib::result_ok_variant(db, negative, nonnegative),
++                        reverse.block_id,
++                        lo,
++                    ),
++                    arm(corelib::result_err_variant(db, negative, nonnegative), ok.block_id, hi),
++                ],
++            }),
++        };
++        candidate.blocks[ok.block_id]
++            .statements
++            .insert(0, merge::upcast(&ctx, usage(hi), ty, ok.var_ids[0]));
++        candidate.blocks[reverse.block_id].statements.splice(
++            0..0,
++            [
++                Statement::Const(StatementConst::new_flat(
++                    ConstValue::Int(0.into(), zero).intern(db),
++                    z,
++                )),
++                call(negate, vec![usage(z), usage(lo)], p),
++                merge::upcast(&ctx, usage(p), ty, reverse.var_ids[0]),
++            ],
++        );
++    }
++    reorganize_blocks(&mut candidate);
++    if validate(&candidate).is_ok() {
++        *lowered = candidate;
++    }
++}
+diff --git a/crates/cairo-lang-lowering/src/optimizations/strategy.rs b/crates/cairo-lang-lowering/src/optimizations/strategy.rs
+index 8200ba3d0..c59a1f234 100644
+--- a/crates/cairo-lang-lowering/src/optimizations/strategy.rs
++++ b/crates/cairo-lang-lowering/src/optimizations/strategy.rs
+@@ -181,6 +181,7 @@ impl<'db> ApplyOptimization<'db> for OptimizationPhase<'db> {
+             }
+             OptimizationPhase::FuseConstraints => {
+                 super::const_folding::order::fold(db, lowered);
++                super::const_folding::arithmetic::distance::fold(db, function, lowered);
+                 super::const_folding::arithmetic::endpoint::fold(db, function, lowered);
+                 super::const_folding::arithmetic::fusion::fold(db, lowered);
+             }

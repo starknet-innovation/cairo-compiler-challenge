@@ -13,6 +13,14 @@ workloads. Each result needs a specific unit, workload and comparison boundary.
 
 ## Signature verification experiments
 
+[Compiler checkpoint 7526318d8](https://github.com/starknet-innovation/cairo/tree/7526318d82ebf6c3133770a516144dbaaff57a67)
+collects the metered compiler, checked BLAKE chunks and constant sharing.
+The measurements below are on the named individual revisions. The combined
+tree has not been benchmarked. Two further pilots remain separate while work
+is paused. [Typed collection inference](rounds/nttfields) and
+[field factoring](rounds/fieldfactor) have incomplete qualification.
+
+
 The [native SHRiNCS chain experiment](rounds/chainchunk/README.md)
 compares the original account, the [portable decoder](rounds/packedcodec/README.md),
 a new Sierra operation that runs on existing VM instructions and a separate
