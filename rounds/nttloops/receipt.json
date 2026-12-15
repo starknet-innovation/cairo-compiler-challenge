@@ -1,0 +1,92 @@
+{
+  "integrated": {
+    "commit": "953a81ec181d48684dd4ba1b85e6357a47274213",
+    "tests": {
+      "probe::full_blake_direct": {
+        "final": 512,
+        "forward": 512,
+        "intermediate": 512,
+        "steps": 195878
+      },
+      "probe::full_blake_hint": {
+        "forward": 1024,
+        "steps": 90271
+      },
+      "probe::full_shake_direct": {
+        "final": 512,
+        "forward": 512,
+        "intermediate": 512,
+        "steps": 363225
+      },
+      "probe::full_shake_hint": {
+        "forward": 1024,
+        "steps": 257618
+      }
+    },
+    "trace_sha256": "c465e017b82d9b284b0086a7683675289db0e88543e376f56afe972bef10b958"
+  },
+  "inverse_pcs": [
+    91637,
+    91669,
+    91701,
+    91733,
+    91765,
+    91797,
+    91829,
+    91861,
+    92011,
+    92194
+  ],
+  "ntt": {
+    "commit": "b9d3ecdc0ec2ed0d00845d592dc7889651428fb0",
+    "tests": {
+      "probe::full_blake_direct": {
+        "final": 512,
+        "forward": 512,
+        "intermediate": 512,
+        "steps": 190690
+      },
+      "probe::full_blake_hint": {
+        "forward": 1024,
+        "steps": 90271
+      },
+      "probe::full_shake_direct": {
+        "final": 512,
+        "forward": 512,
+        "intermediate": 512,
+        "steps": 358037
+      },
+      "probe::full_shake_hint": {
+        "forward": 1024,
+        "steps": 257618
+      }
+    },
+    "trace_sha256": "1c1331fee7ee325ec51534e0b310971fc5c81d55eaa82041c4d647fb88d23b05"
+  },
+  "stock": {
+    "commit": "5972a12ede7ef3e197da187f10c5ff20ca47278b",
+    "tests": {
+      "probe::full_blake_direct": {
+        "final": 512,
+        "forward": 512,
+        "intermediate": 512,
+        "steps": 205778
+      },
+      "probe::full_blake_hint": {
+        "forward": 1024,
+        "steps": 104985
+      },
+      "probe::full_shake_direct": {
+        "final": 512,
+        "forward": 512,
+        "intermediate": 512,
+        "steps": 413816
+      },
+      "probe::full_shake_hint": {
+        "forward": 1024,
+        "steps": 313023
+      }
+    },
+    "trace_sha256": "98a9ebdcd702f4601b6c43ce83b45e012db353b9bf59c78ddd34dddb6840dfb2"
+  }
+}

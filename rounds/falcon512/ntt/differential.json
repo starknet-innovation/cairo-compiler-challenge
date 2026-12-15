@@ -1,0 +1,83 @@
+{
+  "fixture": "007e56a25a08bebc94bca103cb256c4a482bbf30e8bcc7d94763797a587bf7a3",
+  "inputs": {
+    "account/cairo_project.toml": "e22fdbfc0acd2b8c0d343af420b0472832a6332a889d1c14069d7ee6d33e5f96",
+    "crates/bench_interface/src/lib.cairo": "ad0b1d9c7029044826e89d68d22c717614d8741526ece80f1271129adf524e3b",
+    "crates/ecdsa_stark/src/lib.cairo": "cb1f71b0a6ff3552c13945739a2f02726d3391e1c1e66bd6d47a40a4df195f49",
+    "crates/falcon_512/src/falcon.cairo": "830ffb00059debeb413323e64826237c86a71d4495534ca203905ff288c7f6a3",
+    "crates/falcon_512/src/fixtures.cairo": "36a3ae3984cfd60ed335cd0d344870b73ac822e88d53632ce5778be63865150c",
+    "crates/falcon_512/src/fixtures/blake.cairo": "317fbe2eeead09d4374576ac8ff8a88a6da4771e87a797de74204e46b116cdcd",
+    "crates/falcon_512/src/fixtures/poseidon.cairo": "3ab9ae4d18b6793197d1f9c25505d233a5f4fadd0101528d3bbe09b083bbe2cd",
+    "crates/falcon_512/src/fixtures/shake.cairo": "e3320ea5afd644b2cfb89e9c075479b3cf03e8ab86ea2d0e888961e1ee1891fd",
+    "crates/falcon_512/src/hashing.cairo": "c56e7bb83309efc7661f46323a66c4fef115362bffd996c565828a7b75cf631c",
+    "crates/falcon_512/src/hashing/hash_to_point.cairo": "a44e4d1565ae40b83e94fdfc2889f191e1e530d264eba88d9fb0d3ea95e191de",
+    "crates/falcon_512/src/hashing/shake256.cairo": "07058a36f78d5cbad640413d4e2c02017c5eb2a7842d4a1f9e6618f80f83629b",
+    "crates/falcon_512/src/lib.cairo": "1275db1676bfe8e9b68d988fab4b7d08c438850c23c674ffc5fcfbbab7775cb1",
+    "crates/falcon_512/src/packing.cairo": "7a480c265f81f764b3ea55a0f3d63c8d93503097ac1393ed79bef9ab90c69a84",
+    "crates/falcon_512/src/zq.cairo": "0f43005806b1d26d216bbafffe19db4a6d595529691b1e93180f776e45d22665",
+    "crates/ntt/src/bitrev.cairo": "9d29e44393da9000c7a6d8004a6ff2e1361bb6468f706ce93e42612678b20697",
+    "crates/ntt/src/engine.cairo": "6a4850f56b41830266829ecde4bc718cd7a3a4e965620df21bc5dce58932333e",
+    "crates/ntt/src/falcon512.cairo": "c7a48bb8bd431a2c92b9b750ff5043eb0b68a24a52c4523642fcfd89a325b26f",
+    "crates/ntt/src/falcon512_fast.cairo": "124c185fc34cda14d70d2acdb2d305b424815e323b2a808f05bd6014ef80fd10",
+    "crates/ntt/src/lib.cairo": "667d092cf7b6ffb9905dac0a682da20e6fd627be296e890a98b1e6a561816052",
+    "crates/ntt/src/roots.cairo": "cb2f8de77c6d78bf0d740514aecf917cad65641f6853efddee162a446b74eb33",
+    "crates/ntt/src/roots_felt.cairo": "2a0e34688875553f0498ccf6981316f626fb3dc762220bbaea540d72eebfdaa0",
+    "crates/ntt/src/roots_scaled.cairo": "3d10cfe66b084d348003d2619d376156bd3d84a4447d364ecb0b00dfa3cc780d",
+    "imports/lib.cairo": "772b671460c4025cc68995f7a29460385fe8a940def8d7b632602628c0673c49",
+    "pq-accounts/contracts/src/accounts.cairo": "bcd7809817a5ce380ac0b5c1b278ccc948d36f621d98f4d6b5252b2b52a69090",
+    "pq-accounts/contracts/src/accounts/ecdsa_stark.cairo": "38f4a6c19962a323ad050710213e352fc7b407bc36302427c33c5c1229ed86a9",
+    "pq-accounts/contracts/src/accounts/falcon_512.cairo": "446e9b0dca56f4f6d8922360ef8a3374b07bbe76bae7ea011f1ce9d07b37aec8",
+    "pq-accounts/contracts/src/accounts/falcon_512_direct.cairo": "af7990b7c103efa1d54266611ab9a3162e0c48a03794d4582c246abc38ce454e",
+    "pq-accounts/contracts/src/accounts/falcon_512_poseidon.cairo": "b1f7f6c98dcc12271b7cb8c0cd525da91ad409e3ed0519c02d8ac051bf3fd669",
+    "pq-accounts/contracts/src/accounts/falcon_512_shake.cairo": "4230f4bf05e56e5024aacf2f4bd206ccaac17e4c809e4d9c02f8daa07f69fbb8",
+    "pq-accounts/contracts/src/accounts/falcon_512_shake_direct.cairo": "5337021951cab24810f51975fb72c231fc921759650e68ac6c40881027fbf267",
+    "pq-accounts/contracts/src/lib.cairo": "8f7829f3580b811246e1dd49834189a4c93927aaf2477746a0ee725bc5348b5d",
+    "pq-accounts/contracts/src/utils.cairo": "9320c0238f6ee26891e5b24b46b0851e307e0516a7bee82a71c3466352e4690a",
+    "pq-accounts/contracts/src/utils/account.cairo": "5eedbd962364d4af6fd1a91ba4807ffab38688923133748dabcea8e9d0ac11b2",
+    "pq-accounts/contracts/src/utils/execution.cairo": "99bc40d0cf387d853fb552168306d20006dce2336227bb3697c5ba0bb624396e",
+    "pq-accounts/contracts/src/utils/interface.cairo": "d9275da0e931c36cbc0e4400223bb183ae84cd0f70cfd40120a6305750c1311c",
+    "probe/lib.cairo": "897df33c4ae3f43cb76003343bed9720c62b0c099304a8128d780b897e43f001",
+    "test/cairo_project.toml": "b9832f4baa88f4e56ab0bd4b6c613d8145d3f5be4f435c1919a691bd4778fcf2"
+  },
+  "jezero": "43eb5c4cdb424fe5ca18fadb52fbabe0d2b13aeb",
+  "norms": {
+    "direct": {
+      "valid": 28324388,
+      "wrong_hash": 6190920524
+    },
+    "hint": {
+      "valid": 29381629,
+      "wrong_hash": 6035622071
+    }
+  },
+  "path": "tests/support/devnet-fixture/pq/snforge/tests/signers/vectors.cairo",
+  "perseverance": "5343a76c2c725b664b13525823ddb5e19190141b",
+  "runs": [
+    {
+      "compiler": {
+        "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+        "commit": "5972a12ede7ef3e197da187f10c5ff20ca47278b",
+        "tools": {
+          "cairo-test": "e570c0e71d2489a72d5ef202c71239266a0010d1b1fe66de33c07a7dd6a3006d",
+          "starknet-compile": "978835aff58a85bcd69897ac56635f4828579ecfeffdc90bb8f2e2a165276617",
+          "starknet-sierra-compile": "c5c6c8164e3aea69067b6c05d85004fc10a5cadebd36f735b94a3de8ed4b0c04"
+        },
+        "tree": "b1ebd1201d1760cc8225237f03c4ce56d36d592c"
+      },
+      "log": "running 4 tests\ntest probe::transaction_hint ... ok (gas usage est.: 100387696)\n    steps: 626342\n    memory holes: 18518\n    builtins: (\"bitwise_builtin\": 43632, \"range_check_builtin\": 132030)\ntest probe::coefficients_hint ... ok (gas usage est.: 59754648)\n    steps: 412053\n    memory holes: 3659\n    builtins: (\"bitwise_builtin\": 21816, \"range_check_builtin\": 67067)\ntest probe::transaction_direct ... ok (gas usage est.: 116418484)\n    steps: 803273\n    memory holes: 12676\n    builtins: (\"bitwise_builtin\": 41208, \"range_check_builtin\": 139996)\ntest probe::coefficients_direct ... ok (gas usage est.: 59759928)\n    steps: 412101\n    memory holes: 3623\n    builtins: (\"bitwise_builtin\": 21816, \"range_check_builtin\": 67079)\ntest result: ok. 4 passed; 0 failed; 0 ignored; 23 filtered out;\n"
+    },
+    {
+      "compiler": {
+        "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+        "commit": "b9d3ecdc0ec2ed0d00845d592dc7889651428fb0",
+        "tools": {
+          "cairo-test": "06324e69d0316f604d776e08362d6c2c6c3d5bf36cbecc06aa7f52f161b1931d",
+          "starknet-compile": "7dcd26cc927cf1a5c6e8fc5ce63e5ae8d470380d52fc5f1cc8104ef2405bb5ba",
+          "starknet-sierra-compile": "261ffe935331b8884ba11f63410729f37e5c2309cafd9fe35a366eb2c370d0ae"
+        },
+        "tree": "318885b3cc9334158b41c94bf96f85de34d2c616"
+      },
+      "log": "running 4 tests\ntest probe::transaction_hint ... ok (gas usage est.: 85963702)\n    steps: 514844\n    memory holes: 19498\n    builtins: (\"bitwise_builtin\": 43614, \"range_check_builtin\": 103228)\ntest probe::coefficients_hint ... ok (gas usage est.: 53610241)\n    steps: 365912\n    memory holes: 3661\n    builtins: (\"bitwise_builtin\": 21807, \"range_check_builtin\": 54250)\ntest probe::transaction_direct ... ok (gas usage est.: 102444170)\n    steps: 695981\n    memory holes: 13694\n    builtins: (\"bitwise_builtin\": 41190, \"range_check_builtin\": 112050)\ntest probe::coefficients_direct ... ok (gas usage est.: 53615421)\n    steps: 365959\n    memory holes: 3625\n    builtins: (\"bitwise_builtin\": 21807, \"range_check_builtin\": 54262)\ntest result: ok. 4 passed; 0 failed; 0 ignored; 23 filtered out;\n"
+    }
+  ]
+}
