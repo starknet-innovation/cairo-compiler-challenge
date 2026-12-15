@@ -1,0 +1,18 @@
+{
+  "archive": "88a93a6b58c3d842fb1d1ab666b4d3b8be6034b3f375f21b470d156c1dd84ce9",
+  "base": "5dc08c62ab1aa82dae189f4433342c710b54ce2e",
+  "clippy": "Finished `release` profile [optimized] target(s) in 1m 47s",
+  "compiler": "4833b7ac0dd52450e6fb45605f7a2cbdb86333a7",
+  "files": {
+    "after-guard.log": "c74e876b383e4dae5e6ded53974ab4d7dd445ee2564fc7c22cd3f09f036c5370",
+    "before-guard.log": "efda81cd02f066eebbcba807747007c2fb7644ff36c3b6e84bd74b3b018e9ce3",
+    "build_classes.py": "81b7c1ebf200f563e10f1f12c2b58763dbd000a993ba32f8a6464a6e3773da0b",
+    "capture.json": "343bf6718c6d83679804e60ad52ecbae0e59fc87f8ebe00f08f86489a80fb758",
+    "classes.json": "34d0fade219dc60710efe8cc8e6304b9ea948f69e342a7ab7d8c1349874d4f23",
+    "extract.rs": "be09aa06c34cfc13fe952295cdab24b07219dacb16405e7e6a0b007086c5f152",
+    "guards.cairo": "7414ed7f575b0f43e5a0f22ef2f86a853f66fb9109f9ee353637215013de1e4c"
+  },
+  "generator": "test result: ok. 77 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.94s",
+  "patch": "2529d21cde43d4f4ac7caeb8ebc99556074d0941c84a792d8f9a5da987e3cdc8",
+  "tree": "fc48906dd3bfe225a13105007c5f3c9b6d806f46"
+}

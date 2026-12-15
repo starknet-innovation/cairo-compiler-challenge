@@ -1,0 +1,18 @@
+running 4 tests
+test guards::guards::boundary ... ok (gas usage est.: 12452)
+    steps: 71
+    memory holes: 29
+    builtins: ("bitwise_builtin": 4, "range_check_builtin": 6)
+test guards::guards::first_exit ... ok (gas usage est.: 5776)
+    steps: 37
+    memory holes: 5
+    builtins: ("range_check_builtin": 1)
+test guards::guards::second_exit ... ok (gas usage est.: 5776)
+    steps: 41
+    memory holes: 3
+    builtins: ("range_check_builtin": 2)
+test guards::guards::final_exit ... ok (gas usage est.: 5776)
+    steps: 45
+    memory holes: 1
+    builtins: ("bitwise_builtin": 1, "range_check_builtin": 3)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 filtered out;

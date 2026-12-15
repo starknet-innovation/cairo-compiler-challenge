@@ -1,0 +1,312 @@
+{
+  "classes": {
+    "blake_direct": {
+      "abi_sha256": "478685a6cd39bfcc3d89f123ff55194ccc73ceb7b10902ea6bfd7b16ad06c5c0",
+      "casm_sha256": "bcf4319d9068f3e93082396f4c1ba1d44353e435bb2a17e170cf1afd867cf9e6",
+      "casm_words": 47507,
+      "class_hash": "0x46ec02ad3f04f015ca156cc657aad130a20b926f0e5c26127eee8cc5ec3401d",
+      "compiled_class_hash": "0x5a8a5ec1b42605c1da436120c0984f6ceb4b5c92ae4ee38e8d9266dee3e7a2e",
+      "legacy_compiled_class_hash": "0x5d0085bc2bd1c519667eafdf6d31992066eac05cb744f78b766932fff6e9f9f",
+      "path": "pq_accounts::accounts::falcon_512_direct::Falcon512DirectAccount",
+      "selectors": {
+        "CONSTRUCTOR": [
+          "0x28ffe4ff0f226a9107253e17a904099aa4f63a02a5621de0576e5aa71bc5194"
+        ],
+        "EXTERNAL": [
+          "0xfe80f537b66d12a00b6d3c072b44afbb716e78dde5c3f0ef116ee93d3e3283",
+          "0x15d40a3d6ca2ac30f4031e42be28da9b056fef9bb7357ac5e85627ee876e5ad",
+          "0x162da33a4585851fe8d3af3c2a9c60b557814e221e0d4f30ff0b2189d9c7775",
+          "0x1a35984e05126dbecb7c3bb9929e7dd9106d460c59b1633739a5c733a5fb13b",
+          "0x28420862938116cb3bbdbedee07451ccc54d4e9412dbef71142ad1980a30941",
+          "0x289da278a8dc833409cabfdad1581e8e7d40e42dcaed693fa4008dcdb4963b3",
+          "0x36fcbf06cd96843058359e1a75928beacfac10727dab22a3972f0af8aa92895"
+        ],
+        "L1_HANDLER": []
+      },
+      "sierra_sha256": "d2356edefef3371f138083c68108ad02ff6aed0b0db84340abcffe57c0ed5743",
+      "sierra_words": 49290,
+      "starknet_js": "10.8.0"
+    },
+    "blake_hint": {
+      "abi_sha256": "a10f1c036d30703c63690de4d8943671167aee2ed3b00e799f5616b41004484a",
+      "casm_sha256": "7a43717c64d311b424cd2fc1484a2e075ed44869f50063b1c890e402c7f9c7c8",
+      "casm_words": 41897,
+      "class_hash": "0x2765fd09f9557d663c219fd6c91672882f9230e1508f47549921472a287805c",
+      "compiled_class_hash": "0x420b68401fb28369df7268f106d024d11cb5cb82e3d84d4468dbaede28e9944",
+      "legacy_compiled_class_hash": "0x3a0b41390b994d73d36528d9312592b1f7061985234b208289a71d27ef7cda9",
+      "path": "pq_accounts::accounts::falcon_512::Falcon512Account",
+      "selectors": {
+        "CONSTRUCTOR": [
+          "0x28ffe4ff0f226a9107253e17a904099aa4f63a02a5621de0576e5aa71bc5194"
+        ],
+        "EXTERNAL": [
+          "0xfe80f537b66d12a00b6d3c072b44afbb716e78dde5c3f0ef116ee93d3e3283",
+          "0x15d40a3d6ca2ac30f4031e42be28da9b056fef9bb7357ac5e85627ee876e5ad",
+          "0x162da33a4585851fe8d3af3c2a9c60b557814e221e0d4f30ff0b2189d9c7775",
+          "0x1a35984e05126dbecb7c3bb9929e7dd9106d460c59b1633739a5c733a5fb13b",
+          "0x28420862938116cb3bbdbedee07451ccc54d4e9412dbef71142ad1980a30941",
+          "0x289da278a8dc833409cabfdad1581e8e7d40e42dcaed693fa4008dcdb4963b3",
+          "0x36fcbf06cd96843058359e1a75928beacfac10727dab22a3972f0af8aa92895"
+        ],
+        "L1_HANDLER": []
+      },
+      "sierra_sha256": "fdaef8d537aecd285d18fb6dc5e321127a935158edfd2de3a91d3deb953a8d58",
+      "sierra_words": 47016,
+      "starknet_js": "10.8.0"
+    },
+    "shake_direct": {
+      "abi_sha256": "b7a4dd3a9e537bebf1135f7767c58e2f23d2f2c701fc45b4a086581211a01766",
+      "casm_sha256": "4d7213c588047e7d26b774a60bdbb763e0f34bb1aa5c36f8a06714db51d1ffc6",
+      "casm_words": 50738,
+      "class_hash": "0x6f164822f9e2cf7495268b85c539f4540d1bec785ac111df4b71411557280f2",
+      "compiled_class_hash": "0x5d97faabed583d2e26bf1c9d4955811ab9719d32aeee2eab4ccf2e1c0440863",
+      "legacy_compiled_class_hash": "0x5db6eb0a5f7f84ca5d7d286320e1bc658b53030d97c0ab790e104ce7bff9ce9",
+      "path": "pq_accounts::accounts::falcon_512_shake_direct::Falcon512ShakeDirectAccount",
+      "selectors": {
+        "CONSTRUCTOR": [
+          "0x28ffe4ff0f226a9107253e17a904099aa4f63a02a5621de0576e5aa71bc5194"
+        ],
+        "EXTERNAL": [
+          "0xfe80f537b66d12a00b6d3c072b44afbb716e78dde5c3f0ef116ee93d3e3283",
+          "0x15d40a3d6ca2ac30f4031e42be28da9b056fef9bb7357ac5e85627ee876e5ad",
+          "0x162da33a4585851fe8d3af3c2a9c60b557814e221e0d4f30ff0b2189d9c7775",
+          "0x1a35984e05126dbecb7c3bb9929e7dd9106d460c59b1633739a5c733a5fb13b",
+          "0x28420862938116cb3bbdbedee07451ccc54d4e9412dbef71142ad1980a30941",
+          "0x289da278a8dc833409cabfdad1581e8e7d40e42dcaed693fa4008dcdb4963b3",
+          "0x36fcbf06cd96843058359e1a75928beacfac10727dab22a3972f0af8aa92895"
+        ],
+        "L1_HANDLER": []
+      },
+      "sierra_sha256": "93691931437e1c866475b618f12b07782ac9af43fe5b05551c2a0af31ac57800",
+      "sierra_words": 51033,
+      "starknet_js": "10.8.0"
+    },
+    "shake_hint": {
+      "abi_sha256": "320ddbae4736c006b045df1fd907c331ff853720b0790e04c9aa3711e296b30e",
+      "casm_sha256": "eb2dd212890cad3efceb9b1d15133e462f54ed641ccc9f3d5356eba51be82d2b",
+      "casm_words": 45111,
+      "class_hash": "0x7f3a6956835c6ec26f48e9d62a38f0b81fdd7cc6ce265dbb1d5b7ffa626c681",
+      "compiled_class_hash": "0x2a06902fd63611652db55cb88218b69652e1fa3864218c1a95e2d8db20439ca",
+      "legacy_compiled_class_hash": "0x1b3ae26d2913993a220781b66596b1690ae089e586253c463db4682e296d65c",
+      "path": "pq_accounts::accounts::falcon_512_shake::Falcon512ShakeAccount",
+      "selectors": {
+        "CONSTRUCTOR": [
+          "0x28ffe4ff0f226a9107253e17a904099aa4f63a02a5621de0576e5aa71bc5194"
+        ],
+        "EXTERNAL": [
+          "0xfe80f537b66d12a00b6d3c072b44afbb716e78dde5c3f0ef116ee93d3e3283",
+          "0x15d40a3d6ca2ac30f4031e42be28da9b056fef9bb7357ac5e85627ee876e5ad",
+          "0x162da33a4585851fe8d3af3c2a9c60b557814e221e0d4f30ff0b2189d9c7775",
+          "0x1a35984e05126dbecb7c3bb9929e7dd9106d460c59b1633739a5c733a5fb13b",
+          "0x28420862938116cb3bbdbedee07451ccc54d4e9412dbef71142ad1980a30941",
+          "0x289da278a8dc833409cabfdad1581e8e7d40e42dcaed693fa4008dcdb4963b3",
+          "0x36fcbf06cd96843058359e1a75928beacfac10727dab22a3972f0af8aa92895"
+        ],
+        "L1_HANDLER": []
+      },
+      "sierra_sha256": "5a3ee16465f56df30defc1f9225bce14112a03d215c863fce3c2a26f749811ad",
+      "sierra_words": 48753,
+      "starknet_js": "10.8.0"
+    }
+  },
+  "extractor": "7f20d43c22c4754fe2b5d2bb1f126fbb32cfa0c68417cc503b500d901bea15ef",
+  "loops": {
+    "shake_direct": [
+      {
+        "mask_stores": [
+          579,
+          601,
+          615,
+          628,
+          640,
+          652,
+          666,
+          680,
+          693,
+          705,
+          717,
+          731,
+          745,
+          758,
+          770,
+          782,
+          796,
+          810,
+          823,
+          835,
+          847,
+          861,
+          875,
+          888,
+          899
+        ],
+        "normalized_sha256": "f31368b2b8883fba4f4b5d226903a05a4ff21dd06f27482d51ddf1d23aaf53ff",
+        "ops": {
+          "array_snapshot_pop_front": 1,
+          "bitwise": 101,
+          "bounded_int_add": 29,
+          "bounded_int_div_rem": 29,
+          "branch_align": 112,
+          "const_as_immediate": 26,
+          "disable_ap_tracking": 1,
+          "drop": 1927,
+          "dup": 157,
+          "enum_init": 4,
+          "felt252_mul": 29,
+          "function_call": 4,
+          "jump": 52,
+          "redeposit_gas": 56,
+          "rename": 1,
+          "return": 5,
+          "store_temp": 343,
+          "struct_construct": 7,
+          "struct_deconstruct": 3,
+          "u128_overflowing_sub": 25,
+          "u128_to_felt252": 29,
+          "u128s_from_felt252": 29,
+          "unbox": 1,
+          "upcast": 29,
+          "withdraw_gas": 1
+        }
+      },
+      {
+        "mask_stores": [
+          577
+        ],
+        "normalized_sha256": "f31368b2b8883fba4f4b5d226903a05a4ff21dd06f27482d51ddf1d23aaf53ff",
+        "ops": {
+          "array_snapshot_pop_front": 1,
+          "bitwise": 101,
+          "bounded_int_add": 29,
+          "bounded_int_div_rem": 29,
+          "branch_align": 112,
+          "const_as_immediate": 26,
+          "disable_ap_tracking": 1,
+          "drop": 1927,
+          "dup": 157,
+          "enum_init": 4,
+          "felt252_mul": 29,
+          "function_call": 4,
+          "jump": 52,
+          "redeposit_gas": 56,
+          "rename": 1,
+          "return": 5,
+          "store_temp": 319,
+          "struct_construct": 7,
+          "struct_deconstruct": 3,
+          "u128_overflowing_sub": 25,
+          "u128_to_felt252": 29,
+          "u128s_from_felt252": 29,
+          "unbox": 1,
+          "upcast": 29,
+          "withdraw_gas": 1
+        }
+      }
+    ],
+    "shake_hint": [
+      {
+        "mask_stores": [
+          579,
+          601,
+          615,
+          628,
+          640,
+          652,
+          666,
+          680,
+          693,
+          705,
+          717,
+          731,
+          745,
+          758,
+          770,
+          782,
+          796,
+          810,
+          823,
+          835,
+          847,
+          861,
+          875,
+          888,
+          899
+        ],
+        "normalized_sha256": "f31368b2b8883fba4f4b5d226903a05a4ff21dd06f27482d51ddf1d23aaf53ff",
+        "ops": {
+          "array_snapshot_pop_front": 1,
+          "bitwise": 101,
+          "bounded_int_add": 29,
+          "bounded_int_div_rem": 29,
+          "branch_align": 112,
+          "const_as_immediate": 26,
+          "disable_ap_tracking": 1,
+          "drop": 1927,
+          "dup": 157,
+          "enum_init": 4,
+          "felt252_mul": 29,
+          "function_call": 4,
+          "jump": 52,
+          "redeposit_gas": 56,
+          "rename": 1,
+          "return": 5,
+          "store_temp": 343,
+          "struct_construct": 7,
+          "struct_deconstruct": 3,
+          "u128_overflowing_sub": 25,
+          "u128_to_felt252": 29,
+          "u128s_from_felt252": 29,
+          "unbox": 1,
+          "upcast": 29,
+          "withdraw_gas": 1
+        }
+      },
+      {
+        "mask_stores": [
+          577
+        ],
+        "normalized_sha256": "f31368b2b8883fba4f4b5d226903a05a4ff21dd06f27482d51ddf1d23aaf53ff",
+        "ops": {
+          "array_snapshot_pop_front": 1,
+          "bitwise": 101,
+          "bounded_int_add": 29,
+          "bounded_int_div_rem": 29,
+          "branch_align": 112,
+          "const_as_immediate": 26,
+          "disable_ap_tracking": 1,
+          "drop": 1927,
+          "dup": 157,
+          "enum_init": 4,
+          "felt252_mul": 29,
+          "function_call": 4,
+          "jump": 52,
+          "redeposit_gas": 56,
+          "rename": 1,
+          "return": 5,
+          "store_temp": 319,
+          "struct_construct": 7,
+          "struct_deconstruct": 3,
+          "u128_overflowing_sub": 25,
+          "u128_to_felt252": 29,
+          "u128s_from_felt252": 29,
+          "unbox": 1,
+          "upcast": 29,
+          "withdraw_gas": 1
+        }
+      }
+    ]
+  },
+  "rust_checker": "d8ef0621ff0d3ea06f7e58799398c24d4bf25e293100d1da51bc06abc5f6128e",
+  "tools": {
+    "A": {
+      "cairo-test": "101029b4a84ccc5f1d88bd1aefcf65f0e55f22adc79a56b2a825449cada4a0a0",
+      "starknet-compile": "37593d5d6e643a6e139345d97607b4b77bd7ad86ac5dae2c7a6c262d6f431b32",
+      "starknet-sierra-compile": "58d9c5139d50c487ba854c95def118c165df106083b041b01211779f077c2d7b"
+    },
+    "B": {
+      "cairo-test": "848246ceba7f2af20b485a2ad3c66e7083b1730dc9346207482ee25e2bd1f28d",
+      "starknet-compile": "dad8502ab80ef621b8794355df30716e34ec135bafa036bfce8cc165aeee86b3",
+      "starknet-sierra-compile": "58d9c5139d50c487ba854c95def118c165df106083b041b01211779f077c2d7b"
+    }
+  }
+}
