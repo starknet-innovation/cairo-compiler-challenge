@@ -13,6 +13,15 @@ workloads. Each result needs a specific unit, workload and comparison boundary.
 
 ## Signature verification experiments
 
+The [metered compiler comparison](rounds/pqmetered/README.md) includes
+Falcon account results with and without opt-in copy elimination. See the
+[verified transform bounds](rounds/nttranges/README.md) for the external
+certificate and the [frame study](rounds/framefusion/README.md) for the
+latest portable and experimental SHRiNCS results. The latter combines
+application changes with [WOTS rank decoding](rounds/rankfusion/README.md).
+The [checked descriptor expansion](rounds/expandedchain/README.md)
+is the ordinary-opcode reference for the proposed interface.
+
 * [SHRiNCS opcode audit and account costs](rounds/blakechain/README.md)
   separates results on today's VM from a proposed checked chain instruction.
 * [Falcon-512 accounts and differential tests](rounds/falcon512/README.md)

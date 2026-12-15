@@ -1,0 +1,12 @@
+{
+  "classes": {
+    "compiled": "0x3b9796e28e00b6a6bacd92f1cc25db6288711b5c53547532d6ee548a6586807",
+    "sierra": "0x1b426fbf0e506bb54b12198c0547b4888c54d2c483881e76f772e98777458d8"
+  },
+  "driver": "bcf0b58557bf7afa55093059bcb4ac4e042b09e2c4d5779e635659e5cd4da38d",
+  "files": {
+    "casm.json": "8380356ee043818fb8546e3f4a7a6187da2ef915596765eff66427100ae1128d",
+    "sierra.json": "7b050d2439a7f40b1fad299a8a1f307180a54efdce9cccd6a0714c32c599a9e6"
+  },
+  "identical": true
+}

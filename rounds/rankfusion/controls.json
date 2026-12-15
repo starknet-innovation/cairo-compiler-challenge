@@ -1,0 +1,722 @@
+{
+  "controls": {
+    "candidate": {
+      "rank_0_0": {
+        "builtin.range_check_builtin": 2,
+        "gas": 5960,
+        "holes": 3,
+        "steps": 59
+      },
+      "rank_0_1": {
+        "builtin.range_check_builtin": 2,
+        "gas": 5960,
+        "holes": 3,
+        "steps": 59
+      },
+      "rank_0_10": {
+        "builtin.range_check_builtin": 474,
+        "gas": 371980,
+        "holes": 11,
+        "steps": 3387
+      },
+      "rank_0_11": {
+        "builtin.range_check_builtin": 594,
+        "gas": 444280,
+        "holes": 11,
+        "steps": 4026
+      },
+      "rank_0_12": {
+        "builtin.range_check_builtin": 634,
+        "gas": 469060,
+        "holes": 9,
+        "steps": 4246
+      },
+      "rank_0_13": {
+        "builtin.bitwise_builtin": 1,
+        "builtin.range_check_builtin": 481,
+        "gas": 337153,
+        "holes": 11,
+        "steps": 3027
+      },
+      "rank_0_2": {
+        "builtin.range_check_builtin": 1,
+        "gas": 3670,
+        "holes": 8,
+        "steps": 29
+      },
+      "rank_0_3": {
+        "builtin.bitwise_builtin": 1,
+        "builtin.range_check_builtin": 11,
+        "gas": 7063,
+        "holes": 2,
+        "steps": 58
+      },
+      "rank_0_4": {
+        "builtin.bitwise_builtin": 1,
+        "builtin.range_check_builtin": 11,
+        "gas": 7063,
+        "holes": 2,
+        "steps": 58
+      },
+      "rank_0_5": {
+        "builtin.bitwise_builtin": 1,
+        "builtin.range_check_builtin": 10,
+        "gas": 6593,
+        "holes": 2,
+        "steps": 54
+      },
+      "rank_0_6": {
+        "builtin.range_check_builtin": 673,
+        "gas": 493060,
+        "holes": 16,
+        "steps": 4458
+      },
+      "rank_0_7": {
+        "builtin.range_check_builtin": 673,
+        "gas": 493160,
+        "holes": 16,
+        "steps": 4459
+      },
+      "rank_0_8": {
+        "builtin.range_check_builtin": 346,
+        "gas": 294610,
+        "holes": 10,
+        "steps": 2703
+      },
+      "rank_0_9": {
+        "builtin.range_check_builtin": 476,
+        "gas": 373720,
+        "holes": 11,
+        "steps": 3403
+      },
+      "rank_1_0": {
+        "builtin.range_check_builtin": 2,
+        "gas": 5960,
+        "holes": 3,
+        "steps": 59
+      },
+      "rank_1_1": {
+        "builtin.range_check_builtin": 2,
+        "gas": 5960,
+        "holes": 3,
+        "steps": 59
+      },
+      "rank_1_10": {
+        "builtin.range_check_builtin": 573,
+        "gas": 436010,
+        "holes": 11,
+        "steps": 3958
+      },
+      "rank_1_11": {
+        "builtin.range_check_builtin": 531,
+        "gas": 410170,
+        "holes": 11,
+        "steps": 3729
+      },
+      "rank_1_12": {
+        "builtin.range_check_builtin": 651,
+        "gas": 483550,
+        "holes": 9,
+        "steps": 4379
+      },
+      "rank_1_13": {
+        "builtin.bitwise_builtin": 1,
+        "builtin.range_check_builtin": 579,
+        "gas": 399013,
+        "holes": 11,
+        "steps": 3577
+      },
+      "rank_1_2": {
+        "builtin.range_check_builtin": 1,
+        "gas": 3670,
+        "holes": 8,
+        "steps": 29
+      },
+      "rank_1_3": {
+        "builtin.bitwise_builtin": 1,
+        "builtin.range_check_builtin": 11,
+        "gas": 7063,
+        "holes": 2,
+        "steps": 58
+      },
+      "rank_1_4": {
+        "builtin.bitwise_builtin": 1,
+        "builtin.range_check_builtin": 11,
+        "gas": 7063,
+        "holes": 2,
+        "steps": 58
+      },
+      "rank_1_5": {
+        "builtin.bitwise_builtin": 1,
+        "builtin.range_check_builtin": 10,
+        "gas": 6593,
+        "holes": 2,
+        "steps": 54
+      },
+      "rank_1_6": {
+        "builtin.range_check_builtin": 690,
+        "gas": 506950,
+        "holes": 16,
+        "steps": 4585
+      },
+      "rank_1_7": {
+        "builtin.range_check_builtin": 690,
+        "gas": 506950,
+        "holes": 16,
+        "steps": 4585
+      },
+      "rank_1_8": {
+        "builtin.range_check_builtin": 525,
+        "gas": 406840,
+        "holes": 10,
+        "steps": 3700
+      },
+      "rank_1_9": {
+        "builtin.range_check_builtin": 573,
+        "gas": 436110,
+        "holes": 11,
+        "steps": 3959
+      },
+      "rank_2_0": {
+        "builtin.range_check_builtin": 2,
+        "gas": 5960,
+        "holes": 3,
+        "steps": 59
+      },
+      "rank_2_1": {
+        "builtin.range_check_builtin": 2,
+        "gas": 5960,
+        "holes": 3,
+        "steps": 59
+      },
+      "rank_2_10": {
+        "builtin.range_check_builtin": 474,
+        "gas": 371980,
+        "holes": 11,
+        "steps": 3387
+      },
+      "rank_2_11": {
+        "builtin.range_check_builtin": 594,
+        "gas": 444280,
+        "holes": 11,
+        "steps": 4026
+      },
+      "rank_2_12": {
+        "builtin.range_check_builtin": 634,
+        "gas": 469060,
+        "holes": 9,
+        "steps": 4246
+      },
+      "rank_2_13": {
+        "builtin.bitwise_builtin": 1,
+        "builtin.range_check_builtin": 481,
+        "gas": 337153,
+        "holes": 11,
+        "steps": 3027
+      },
+      "rank_2_2": {
+        "builtin.range_check_builtin": 1,
+        "gas": 3670,
+        "holes": 8,
+        "steps": 29
+      },
+      "rank_2_3": {
+        "builtin.bitwise_builtin": 1,
+        "builtin.range_check_builtin": 11,
+        "gas": 7063,
+        "holes": 2,
+        "steps": 58
+      },
+      "rank_2_4": {
+        "builtin.bitwise_builtin": 1,
+        "builtin.range_check_builtin": 11,
+        "gas": 7063,
+        "holes": 2,
+        "steps": 58
+      },
+      "rank_2_5": {
+        "builtin.bitwise_builtin": 1,
+        "builtin.range_check_builtin": 10,
+        "gas": 6593,
+        "holes": 2,
+        "steps": 54
+      },
+      "rank_2_6": {
+        "builtin.range_check_builtin": 673,
+        "gas": 493060,
+        "holes": 16,
+        "steps": 4458
+      },
+      "rank_2_7": {
+        "builtin.range_check_builtin": 673,
+        "gas": 493160,
+        "holes": 16,
+        "steps": 4459
+      },
+      "rank_2_8": {
+        "builtin.range_check_builtin": 346,
+        "gas": 294610,
+        "holes": 10,
+        "steps": 2703
+      },
+      "rank_2_9": {
+        "builtin.range_check_builtin": 476,
+        "gas": 373720,
+        "holes": 11,
+        "steps": 3403
+      },
+      "rank_3_0": {
+        "builtin.range_check_builtin": 2,
+        "gas": 5960,
+        "holes": 3,
+        "steps": 59
+      },
+      "rank_3_1": {
+        "builtin.range_check_builtin": 2,
+        "gas": 5960,
+        "holes": 3,
+        "steps": 59
+      },
+      "rank_3_10": {
+        "builtin.range_check_builtin": 533,
+        "gas": 411510,
+        "holes": 11,
+        "steps": 3741
+      },
+      "rank_3_11": {
+        "builtin.range_check_builtin": 571,
+        "gas": 434270,
+        "holes": 11,
+        "steps": 3942
+      },
+      "rank_3_12": {
+        "builtin.range_check_builtin": 651,
+        "gas": 483750,
+        "holes": 9,
+        "steps": 4381
+      },
+      "rank_3_13": {
+        "builtin.bitwise_builtin": 1,
+        "builtin.range_check_builtin": 539,
+        "gas": 374413,
+        "holes": 11,
+        "steps": 3359
+      },
+      "rank_3_2": {
+        "builtin.range_check_builtin": 1,
+        "gas": 3670,
+        "holes": 8,
+        "steps": 29
+      },
+      "rank_3_3": {
+        "builtin.bitwise_builtin": 1,
+        "builtin.range_check_builtin": 11,
+        "gas": 6963,
+        "holes": 2,
+        "steps": 57
+      },
+      "rank_3_4": {
+        "builtin.bitwise_builtin": 1,
+        "builtin.range_check_builtin": 11,
+        "gas": 6963,
+        "holes": 2,
+        "steps": 57
+      },
+      "rank_3_5": {
+        "builtin.bitwise_builtin": 1,
+        "builtin.range_check_builtin": 10,
+        "gas": 6593,
+        "holes": 2,
+        "steps": 54
+      },
+      "rank_3_6": {
+        "builtin.range_check_builtin": 690,
+        "gas": 506950,
+        "holes": 16,
+        "steps": 4585
+      },
+      "rank_3_7": {
+        "builtin.range_check_builtin": 690,
+        "gas": 507050,
+        "holes": 16,
+        "steps": 4586
+      },
+      "rank_3_8": {
+        "builtin.range_check_builtin": 651,
+        "gas": 483750,
+        "holes": 9,
+        "steps": 4381
+      },
+      "rank_3_9": {
+        "builtin.range_check_builtin": 531,
+        "gas": 409970,
+        "holes": 11,
+        "steps": 3727
+      }
+    },
+    "paired": {
+      "rank_0_0": {
+        "builtin.range_check_builtin": 2,
+        "gas": 4960,
+        "holes": 3,
+        "steps": 49
+      },
+      "rank_0_1": {
+        "builtin.range_check_builtin": 2,
+        "gas": 4960,
+        "holes": 3,
+        "steps": 49
+      },
+      "rank_0_10": {
+        "builtin.range_check_builtin": 590,
+        "gas": 465780,
+        "holes": 73,
+        "steps": 4190
+      },
+      "rank_0_11": {
+        "builtin.range_check_builtin": 596,
+        "gas": 465900,
+        "holes": 48,
+        "steps": 4228
+      },
+      "rank_0_12": {
+        "builtin.range_check_builtin": 603,
+        "gas": 471320,
+        "holes": 41,
+        "steps": 4278
+      },
+      "rank_0_13": {
+        "builtin.bitwise_builtin": 1,
+        "builtin.range_check_builtin": 597,
+        "gas": 431853,
+        "holes": 73,
+        "steps": 3839
+      },
+      "rank_0_2": {
+        "builtin.range_check_builtin": 1,
+        "gas": 3070,
+        "holes": 8,
+        "steps": 23
+      },
+      "rank_0_3": {
+        "builtin.bitwise_builtin": 1,
+        "builtin.range_check_builtin": 11,
+        "gas": 8063,
+        "holes": 2,
+        "steps": 68
+      },
+      "rank_0_4": {
+        "builtin.bitwise_builtin": 1,
+        "builtin.range_check_builtin": 11,
+        "gas": 8063,
+        "holes": 2,
+        "steps": 68
+      },
+      "rank_0_5": {
+        "builtin.bitwise_builtin": 1,
+        "builtin.range_check_builtin": 10,
+        "gas": 7393,
+        "holes": 2,
+        "steps": 62
+      },
+      "rank_0_6": {
+        "builtin.range_check_builtin": 602,
+        "gas": 470720,
+        "holes": 48,
+        "steps": 4272
+      },
+      "rank_0_7": {
+        "builtin.range_check_builtin": 602,
+        "gas": 470820,
+        "holes": 48,
+        "steps": 4273
+      },
+      "rank_0_8": {
+        "builtin.range_check_builtin": 603,
+        "gas": 472160,
+        "holes": 55,
+        "steps": 4285
+      },
+      "rank_0_9": {
+        "builtin.range_check_builtin": 590,
+        "gas": 465900,
+        "holes": 75,
+        "steps": 4191
+      },
+      "rank_1_0": {
+        "builtin.range_check_builtin": 2,
+        "gas": 4960,
+        "holes": 3,
+        "steps": 49
+      },
+      "rank_1_1": {
+        "builtin.range_check_builtin": 2,
+        "gas": 4960,
+        "holes": 3,
+        "steps": 49
+      },
+      "rank_1_10": {
+        "builtin.range_check_builtin": 617,
+        "gas": 486730,
+        "holes": 69,
+        "steps": 4381
+      },
+      "rank_1_11": {
+        "builtin.range_check_builtin": 623,
+        "gas": 486790,
+        "holes": 38,
+        "steps": 4419
+      },
+      "rank_1_12": {
+        "builtin.range_check_builtin": 630,
+        "gas": 492270,
+        "holes": 37,
+        "steps": 4469
+      },
+      "rank_1_13": {
+        "builtin.bitwise_builtin": 1,
+        "builtin.range_check_builtin": 623,
+        "gas": 450633,
+        "holes": 69,
+        "steps": 4009
+      },
+      "rank_1_2": {
+        "builtin.range_check_builtin": 1,
+        "gas": 3070,
+        "holes": 8,
+        "steps": 23
+      },
+      "rank_1_3": {
+        "builtin.bitwise_builtin": 1,
+        "builtin.range_check_builtin": 11,
+        "gas": 8063,
+        "holes": 2,
+        "steps": 68
+      },
+      "rank_1_4": {
+        "builtin.bitwise_builtin": 1,
+        "builtin.range_check_builtin": 11,
+        "gas": 8063,
+        "holes": 2,
+        "steps": 68
+      },
+      "rank_1_5": {
+        "builtin.bitwise_builtin": 1,
+        "builtin.range_check_builtin": 10,
+        "gas": 7393,
+        "holes": 2,
+        "steps": 62
+      },
+      "rank_1_6": {
+        "builtin.range_check_builtin": 629,
+        "gas": 491680,
+        "holes": 45,
+        "steps": 4463
+      },
+      "rank_1_7": {
+        "builtin.range_check_builtin": 629,
+        "gas": 491790,
+        "holes": 46,
+        "steps": 4464
+      },
+      "rank_1_8": {
+        "builtin.range_check_builtin": 623,
+        "gas": 487650,
+        "holes": 44,
+        "steps": 4427
+      },
+      "rank_1_9": {
+        "builtin.range_check_builtin": 617,
+        "gas": 486830,
+        "holes": 69,
+        "steps": 4382
+      },
+      "rank_2_0": {
+        "builtin.range_check_builtin": 2,
+        "gas": 4960,
+        "holes": 3,
+        "steps": 49
+      },
+      "rank_2_1": {
+        "builtin.range_check_builtin": 2,
+        "gas": 4960,
+        "holes": 3,
+        "steps": 49
+      },
+      "rank_2_10": {
+        "builtin.range_check_builtin": 590,
+        "gas": 465780,
+        "holes": 73,
+        "steps": 4190
+      },
+      "rank_2_11": {
+        "builtin.range_check_builtin": 596,
+        "gas": 465900,
+        "holes": 48,
+        "steps": 4228
+      },
+      "rank_2_12": {
+        "builtin.range_check_builtin": 603,
+        "gas": 471320,
+        "holes": 41,
+        "steps": 4278
+      },
+      "rank_2_13": {
+        "builtin.bitwise_builtin": 1,
+        "builtin.range_check_builtin": 597,
+        "gas": 431853,
+        "holes": 73,
+        "steps": 3839
+      },
+      "rank_2_2": {
+        "builtin.range_check_builtin": 1,
+        "gas": 3070,
+        "holes": 8,
+        "steps": 23
+      },
+      "rank_2_3": {
+        "builtin.bitwise_builtin": 1,
+        "builtin.range_check_builtin": 11,
+        "gas": 8063,
+        "holes": 2,
+        "steps": 68
+      },
+      "rank_2_4": {
+        "builtin.bitwise_builtin": 1,
+        "builtin.range_check_builtin": 11,
+        "gas": 8063,
+        "holes": 2,
+        "steps": 68
+      },
+      "rank_2_5": {
+        "builtin.bitwise_builtin": 1,
+        "builtin.range_check_builtin": 10,
+        "gas": 7393,
+        "holes": 2,
+        "steps": 62
+      },
+      "rank_2_6": {
+        "builtin.range_check_builtin": 602,
+        "gas": 470720,
+        "holes": 48,
+        "steps": 4272
+      },
+      "rank_2_7": {
+        "builtin.range_check_builtin": 602,
+        "gas": 470820,
+        "holes": 48,
+        "steps": 4273
+      },
+      "rank_2_8": {
+        "builtin.range_check_builtin": 603,
+        "gas": 472160,
+        "holes": 55,
+        "steps": 4285
+      },
+      "rank_2_9": {
+        "builtin.range_check_builtin": 590,
+        "gas": 465900,
+        "holes": 75,
+        "steps": 4191
+      },
+      "rank_3_0": {
+        "builtin.range_check_builtin": 2,
+        "gas": 4960,
+        "holes": 3,
+        "steps": 49
+      },
+      "rank_3_1": {
+        "builtin.range_check_builtin": 2,
+        "gas": 4960,
+        "holes": 3,
+        "steps": 49
+      },
+      "rank_3_10": {
+        "builtin.range_check_builtin": 617,
+        "gas": 486730,
+        "holes": 69,
+        "steps": 4381
+      },
+      "rank_3_11": {
+        "builtin.range_check_builtin": 623,
+        "gas": 486930,
+        "holes": 42,
+        "steps": 4420
+      },
+      "rank_3_12": {
+        "builtin.range_check_builtin": 630,
+        "gas": 492260,
+        "holes": 36,
+        "steps": 4469
+      },
+      "rank_3_13": {
+        "builtin.bitwise_builtin": 1,
+        "builtin.range_check_builtin": 623,
+        "gas": 450533,
+        "holes": 69,
+        "steps": 4008
+      },
+      "rank_3_2": {
+        "builtin.range_check_builtin": 1,
+        "gas": 3070,
+        "holes": 8,
+        "steps": 23
+      },
+      "rank_3_3": {
+        "builtin.bitwise_builtin": 1,
+        "builtin.range_check_builtin": 11,
+        "gas": 7963,
+        "holes": 2,
+        "steps": 67
+      },
+      "rank_3_4": {
+        "builtin.bitwise_builtin": 1,
+        "builtin.range_check_builtin": 11,
+        "gas": 7963,
+        "holes": 2,
+        "steps": 67
+      },
+      "rank_3_5": {
+        "builtin.bitwise_builtin": 1,
+        "builtin.range_check_builtin": 10,
+        "gas": 7493,
+        "holes": 2,
+        "steps": 63
+      },
+      "rank_3_6": {
+        "builtin.range_check_builtin": 629,
+        "gas": 491680,
+        "holes": 45,
+        "steps": 4463
+      },
+      "rank_3_7": {
+        "builtin.range_check_builtin": 629,
+        "gas": 491780,
+        "holes": 45,
+        "steps": 4464
+      },
+      "rank_3_8": {
+        "builtin.range_check_builtin": 630,
+        "gas": 492260,
+        "holes": 36,
+        "steps": 4469
+      },
+      "rank_3_9": {
+        "builtin.range_check_builtin": 617,
+        "gas": 486820,
+        "holes": 68,
+        "steps": 4382
+      }
+    }
+  },
+  "stats": {
+    "adjacent": 134104,
+    "buckets": 4571,
+    "direct": 118827,
+    "fallback": 251213,
+    "forged_index_rejected": 2,
+    "new_cairo_cases_per_arm": 56,
+    "pairs": 4765,
+    "split_endpoints": 3382
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "arms": {
+    "both": {
+      "log_sha256": "848f8be7f3f6a60be0f92eeb46d9e1dba833deab75ac08f5d443eb75aa4b2eb2",
+      "passed": 176
+    },
+    "ordinary": {
+      "log_sha256": "4fa6cb925aa4a9fd23119db546863bdb8e7c31fb1125f90a2deff5eaf2f94285",
+      "passed": 176
+    }
+  },
+  "oracle_sha256": "8b62af218bc57af8821bfc32eb68949f47a92de3cac0fab6dcec04b71df4798a",
+  "tests": 156
+}

@@ -1,0 +1,222 @@
+{
+  "chunk256": {
+    "files": {
+      "wots.cairo": "ca7437107f5273c6c207d1217793bfdc618d8d2de7a9e9b903a91e2e2fffa822",
+      "wots/wots_table.cairo": "7b9824371c336b09624a276823db002b1df59def29220e494c1ceae9e31ffe9a"
+    },
+    "steps": {
+      "validate_blake2s_invoke_with_the_reference_signature": 85022,
+      "verify_blake2s_message_eight": 85139,
+      "verify_blake2s_message_five": 85753,
+      "verify_blake2s_message_one": 86000
+    },
+    "validation": {
+      "builtin.bitwise_builtin": 1506,
+      "builtin.range_check_builtin": 13956,
+      "gas": 42619434,
+      "holes": 3127,
+      "steps": 85022,
+      "syscall.GetExecutionInfo": 3,
+      "syscall.StorageRead": 1,
+      "syscall.StorageWrite": 1
+    }
+  },
+  "dyn256": {
+    "files": {
+      "wots.cairo": "862d73774a8648c83dafe2ac6ff2ea85d275bd3311d5dcda65200ae88121f24a",
+      "wots/wots_table.cairo": "dccca21d8b254991fe0d78ae0a223a04fc5ffea13d8f5fa7cbe77b30086beb96"
+    },
+    "steps": {
+      "validate_blake2s_invoke_with_the_reference_signature": 86058,
+      "verify_blake2s_message_eight": 86193,
+      "verify_blake2s_message_five": 86907,
+      "verify_blake2s_message_one": 87281
+    },
+    "validation": {
+      "builtin.bitwise_builtin": 1506,
+      "builtin.range_check_builtin": 14161,
+      "gas": 42741464,
+      "holes": 3171,
+      "steps": 86058,
+      "syscall.GetExecutionInfo": 3,
+      "syscall.StorageRead": 1,
+      "syscall.StorageWrite": 1
+    }
+  },
+  "fused256": {
+    "files": {
+      "wots.cairo": "8196debb12c28bc60b0593013ceb8e22d540025b5413f001bea6547e3f1b1fa6",
+      "wots/wots_table.cairo": "087b0658342095fecec4fcb3517d50ebac725891a887a3f528f9a46d72ebe47d"
+    },
+    "steps": {
+      "validate_blake2s_invoke_with_the_reference_signature": 86257,
+      "verify_blake2s_message_eight": 86252,
+      "verify_blake2s_message_five": 86686,
+      "verify_blake2s_message_one": 86919
+    },
+    "validation": {
+      "builtin.bitwise_builtin": 1506,
+      "builtin.range_check_builtin": 14389,
+      "gas": 42852654,
+      "holes": 10648,
+      "steps": 86257,
+      "syscall.GetExecutionInfo": 3,
+      "syscall.StorageRead": 1,
+      "syscall.StorageWrite": 1
+    }
+  },
+  "inline256": {
+    "files": {
+      "wots.cairo": "51430b19fb1f432af490ac115a8ab951533568c2cc6c296e90070149cd365b95",
+      "wots/wots_table.cairo": "dccca21d8b254991fe0d78ae0a223a04fc5ffea13d8f5fa7cbe77b30086beb96"
+    },
+    "steps": {
+      "validate_blake2s_invoke_with_the_reference_signature": 85635,
+      "verify_blake2s_message_eight": 85634,
+      "verify_blake2s_message_five": 86076,
+      "verify_blake2s_message_one": 86313
+    },
+    "validation": {
+      "builtin.bitwise_builtin": 1506,
+      "builtin.range_check_builtin": 14109,
+      "gas": 42773574,
+      "holes": 10920,
+      "steps": 85635,
+      "syscall.GetExecutionInfo": 3,
+      "syscall.StorageRead": 1,
+      "syscall.StorageWrite": 1
+    }
+  },
+  "let256": {
+    "files": {
+      "wots.cairo": "22416f0d20bcd3e29df314707a5dfa6dd285403cd8484e959c42d1452cb8b5c7",
+      "wots/wots_table.cairo": "dccca21d8b254991fe0d78ae0a223a04fc5ffea13d8f5fa7cbe77b30086beb96"
+    },
+    "steps": {
+      "validate_blake2s_invoke_with_the_reference_signature": 85905,
+      "verify_blake2s_message_eight": 85902,
+      "verify_blake2s_message_five": 86345,
+      "verify_blake2s_message_one": 86582
+    },
+    "validation": {
+      "builtin.bitwise_builtin": 1506,
+      "builtin.range_check_builtin": 14117,
+      "gas": 42802134,
+      "holes": 10940,
+      "steps": 85905,
+      "syscall.GetExecutionInfo": 3,
+      "syscall.StorageRead": 1,
+      "syscall.StorageWrite": 1
+    }
+  },
+  "loop256": {
+    "files": {
+      "wots.cairo": "be488009effae40232053bb7975c8d6fd99d8f2527d44e9999ba2bd36e1855e7",
+      "wots/wots_table.cairo": "7b9824371c336b09624a276823db002b1df59def29220e494c1ceae9e31ffe9a"
+    },
+    "steps": {
+      "validate_blake2s_invoke_with_the_reference_signature": 87010,
+      "verify_blake2s_message_eight": 87075,
+      "verify_blake2s_message_five": 87610,
+      "verify_blake2s_message_one": 88054
+    },
+    "validation": {
+      "builtin.bitwise_builtin": 1506,
+      "builtin.range_check_builtin": 14011,
+      "gas": 42822744,
+      "holes": 3137,
+      "steps": 87010,
+      "syscall.GetExecutionInfo": 3,
+      "syscall.StorageRead": 1,
+      "syscall.StorageWrite": 1
+    }
+  },
+  "split256": {
+    "files": {
+      "wots.cairo": "bd023fc5b9a6550f3e9696244a3754600c0444229140fb37b530479750385e17",
+      "wots/wots_table.cairo": "7b9824371c336b09624a276823db002b1df59def29220e494c1ceae9e31ffe9a"
+    },
+    "steps": {
+      "validate_blake2s_invoke_with_the_reference_signature": 85126,
+      "verify_blake2s_message_eight": 85295,
+      "verify_blake2s_message_five": 86013,
+      "verify_blake2s_message_one": 86312
+    },
+    "validation": {
+      "builtin.bitwise_builtin": 1506,
+      "builtin.range_check_builtin": 13964,
+      "gas": 42630394,
+      "holes": 3127,
+      "steps": 85126,
+      "syscall.GetExecutionInfo": 3,
+      "syscall.StorageRead": 1,
+      "syscall.StorageWrite": 1
+    }
+  },
+  "test256": {
+    "files": {
+      "wots.cairo": "41228e91535517689aadaa733800ed5ab0ce5cc07631b56cfc90cdd9f7d4c6ef",
+      "wots/wots_table.cairo": "dccca21d8b254991fe0d78ae0a223a04fc5ffea13d8f5fa7cbe77b30086beb96"
+    },
+    "steps": {
+      "validate_blake2s_invoke_with_the_reference_signature": 85905,
+      "verify_blake2s_message_eight": 85902,
+      "verify_blake2s_message_five": 86345,
+      "verify_blake2s_message_one": 86582
+    },
+    "validation": {
+      "builtin.bitwise_builtin": 1506,
+      "builtin.range_check_builtin": 14117,
+      "gas": 42802134,
+      "holes": 10940,
+      "steps": 85905,
+      "syscall.GetExecutionInfo": 3,
+      "syscall.StorageRead": 1,
+      "syscall.StorageWrite": 1
+    }
+  },
+  "tree16": {
+    "files": {
+      "wots.cairo": "0f07dcd31fbbecb22d20574c32b442c4b5c571185faef321b8b976b9ff171a47",
+      "wots/wots_table.cairo": "e44944855d698a9c4baff11f126027e51e3f83f5a62d3c4957f538236e4d6e6e"
+    },
+    "steps": {
+      "validate_blake2s_invoke_with_the_reference_signature": 88232,
+      "verify_blake2s_message_eight": 88100,
+      "verify_blake2s_message_five": 88267,
+      "verify_blake2s_message_one": 88225
+    },
+    "validation": {
+      "builtin.bitwise_builtin": 1506,
+      "builtin.range_check_builtin": 14423,
+      "gas": 42979144,
+      "holes": 3325,
+      "steps": 88232,
+      "syscall.GetExecutionInfo": 3,
+      "syscall.StorageRead": 1,
+      "syscall.StorageWrite": 1
+    }
+  },
+  "tree64": {
+    "files": {
+      "wots.cairo": "6120126f59bc3b575747a670058f4dcb68bbfe369484c6e00d22dd4f8e9068ba",
+      "wots/wots_table.cairo": "e44944855d698a9c4baff11f126027e51e3f83f5a62d3c4957f538236e4d6e6e"
+    },
+    "steps": {
+      "validate_blake2s_invoke_with_the_reference_signature": 89142,
+      "verify_blake2s_message_eight": 89010,
+      "verify_blake2s_message_five": 89177,
+      "verify_blake2s_message_one": 89135
+    },
+    "validation": {
+      "builtin.bitwise_builtin": 1506,
+      "builtin.range_check_builtin": 14003,
+      "gas": 43040744,
+      "holes": 3325,
+      "steps": 89142,
+      "syscall.GetExecutionInfo": 3,
+      "syscall.StorageRead": 1,
+      "syscall.StorageWrite": 1
+    }
+  }
+}
