@@ -1,0 +1,134 @@
+{
+  "chunk": {
+    "casm_words": 56293,
+    "compiled": "0xb4188a69df23dc5c8d98b4218c9ab75d7899f6939b113a70261b338b77be5e",
+    "compiler": "ac82ce2902495d33c6eabc4f0b6adadf30314fce",
+    "profile": "native_chunk",
+    "sha256": {
+      "casm.json": "21fbf53b4a1edd3f1c80fbc4346eb88fb4a8071f749114a5321e97321de71b09",
+      "sierra.json": "84aee7290947141c8f63ed13919fc287c5cca3ce96b7b928cc2393040b4768b0"
+    },
+    "sierra": "0x283099b5cdfc9e624ed48d3455c4ac6d6fd3b504ca749ae0379642096b57dac",
+    "sierra_words": 43189,
+    "test_runner": {
+      "builtin.bitwise_builtin": 969,
+      "builtin.range_check_builtin": 34526,
+      "gas": 32344925,
+      "holes": 5383,
+      "steps": 216436,
+      "syscall.GetExecutionInfo": 3,
+      "syscall.StorageRead": 1,
+      "syscall.StorageWrite": 1
+    }
+  },
+  "codec": {
+    "casm_words": 56930,
+    "compiled": "0x733436cf8c4381dbe1cfd20df4738c13f5ac444cd370c35e3edb7a7489fd2b9",
+    "compiler": "953a81ec181d48684dd4ba1b85e6357a47274213",
+    "profile": "ordinary",
+    "sha256": {
+      "casm.json": "3270eed6ce8a9e8dc7312718bec38a38036d9d6d2230c19e91315c2a4ca7e2a7",
+      "sierra.json": "610f4b03aef093571dab756d92e88bfdf785f3551fa0d4fdcf31c1d9d8386b28"
+    },
+    "sierra": "0x647d5730457febaed51a6172752ea49643a32cc69ce86cd1ccb1e4a402cf310",
+    "sierra_words": 45170,
+    "test_runner": {
+      "builtin.bitwise_builtin": 969,
+      "builtin.range_check_builtin": 38807,
+      "gas": 36333135,
+      "holes": 7499,
+      "steps": 255675,
+      "syscall.GetExecutionInfo": 3,
+      "syscall.StorageRead": 1,
+      "syscall.StorageWrite": 1
+    }
+  },
+  "frames": {
+    "casm_words": 53844,
+    "compiled": "0x3b9796e28e00b6a6bacd92f1cc25db6288711b5c53547532d6ee548a6586807",
+    "compiler": "953a81ec181d48684dd4ba1b85e6357a47274213",
+    "profile": "ordinary",
+    "sha256": {
+      "casm.json": "8380356ee043818fb8546e3f4a7a6187da2ef915596765eff66427100ae1128d",
+      "sierra.json": "7b050d2439a7f40b1fad299a8a1f307180a54efdce9cccd6a0714c32c599a9e6"
+    },
+    "sierra": "0x1b426fbf0e506bb54b12198c0547b4888c54d2c483881e76f772e98777458d8",
+    "sierra_words": 43113,
+    "test_runner": {
+      "builtin.bitwise_builtin": 969,
+      "builtin.range_check_builtin": 39027,
+      "gas": 36652455,
+      "holes": 8059,
+      "steps": 258087,
+      "syscall.GetExecutionInfo": 3,
+      "syscall.StorageRead": 1,
+      "syscall.StorageWrite": 1
+    }
+  },
+  "packed": {
+    "casm_words": 59379,
+    "compiled": "0x59c48fd0c42dc456ec61a491fb4b04492ff933c2974136756b816de47debbc5",
+    "compiler": "ac82ce2902495d33c6eabc4f0b6adadf30314fce",
+    "profile": "native_chunk",
+    "sha256": {
+      "casm.json": "a70978a557f4d753bae1028d43b618daa1673e166d39b06baebe93fcbf84d3e1",
+      "sierra.json": "4c03496bcea6855e86cdb1700f78398b2756b9dc9e7c04f1dd8332d435ab8938"
+    },
+    "sierra": "0x84ea29da32935823f67aad3ea49e1203a9147daa84474148dada6e1f19d8f9",
+    "sierra_words": 45247,
+    "test_runner": {
+      "builtin.bitwise_builtin": 969,
+      "builtin.range_check_builtin": 34306,
+      "gas": 32025605,
+      "holes": 4823,
+      "steps": 214024,
+      "syscall.GetExecutionInfo": 3,
+      "syscall.StorageRead": 1,
+      "syscall.StorageWrite": 1
+    }
+  },
+  "simulated": {
+    "casm_words": 52524,
+    "compiled": "0x4167692b8ccaadda3f98cea67d487583f15885f7e50c9cb2936c11c85deff88",
+    "compiler": "2fe2f19ae549e0860122f79f8603934bc0cc27d9",
+    "profile": "extension_4",
+    "sha256": {
+      "casm.json": "262fc6fce44dda2df02c91b488c9d9369e4e9f2b587113cd859fa23ef2e386fc",
+      "sierra.json": "aca219fdf543fc17496c15835990edee3dddf1f108485e806a4fad61b82a80c9"
+    },
+    "sierra": "0x3768b3adba00e450d7bedb1a2ba867ed74516f74967f2325cae7c3c0507027d",
+    "sierra_words": 42425,
+    "test_runner": {
+      "builtin.bitwise_builtin": 969,
+      "builtin.range_check_builtin": 10208,
+      "gas": 39548543,
+      "holes": 1275,
+      "steps": 62214,
+      "syscall.GetExecutionInfo": 3,
+      "syscall.StorageRead": 1,
+      "syscall.StorageWrite": 1
+    }
+  },
+  "stock": {
+    "casm_words": 45074,
+    "compiled": "0x3c841f041e25ac03f7aa748cabb8bc09f47ff114176475797f2088c3aca1d74",
+    "compiler": "5972a12ede7ef3e197da187f10c5ff20ca47278b",
+    "profile": "ordinary",
+    "sha256": {
+      "casm.json": "97001ac8cce9a08a2c3f5a8563d2e1caa47f3538bfc450ecc67c2f3c48bdec06",
+      "sierra.json": "38df297990edc2b34a571aa176ad0bc3bf6511a3fc08025a49d7dda7601422d7"
+    },
+    "sierra": "0x331aee9526a1d144d9676b8adea46b93550d300e1669ad0fbf48a906b7ea6ab",
+    "sierra_words": 35055,
+    "test_runner": {
+      "builtin.bitwise_builtin": 2373,
+      "builtin.range_check_builtin": 82814,
+      "gas": 61744950,
+      "holes": 16443,
+      "steps": 462057,
+      "syscall.GetExecutionInfo": 3,
+      "syscall.StorageRead": 1,
+      "syscall.StorageWrite": 1
+    }
+  }
+}

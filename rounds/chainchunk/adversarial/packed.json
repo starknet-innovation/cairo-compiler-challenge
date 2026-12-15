@@ -1,0 +1,2106 @@
+{
+  "casm": "a70978a557f4d753bae1028d43b618daa1673e166d39b06baebe93fcbf84d3e1",
+  "checker_rejections": {
+    "lhs": 45,
+    "multiplier": 45,
+    "quotient": 45,
+    "remainder": 45,
+    "rhs": 45,
+    "shift": 45
+  },
+  "counts": {
+    "field_alias": 45,
+    "honest": 15,
+    "negative_remainder": 45,
+    "quotient_at_bound": 45,
+    "shifted_remainder": 45,
+    "wrong_quotient": 45,
+    "wrong_remainder": 45
+  },
+  "fixtures": "ef14f8df84ef4cb057c777e0e4d2efc2a1c68c9b25599d50aaee30f92b8b9a2b",
+  "groups": [
+    {
+      "end": 31838,
+      "inputs": [
+        498,
+        1019,
+        500,
+        501,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006
+      ],
+      "iv": 502,
+      "positions": [
+        31632,
+        31690,
+        31748,
+        31806
+      ],
+      "rc": 999,
+      "rc_offset": 6,
+      "start": 31599
+    },
+    {
+      "end": 32160,
+      "inputs": [
+        498,
+        1019,
+        500,
+        501,
+        1003,
+        1004,
+        1005,
+        1006,
+        1007
+      ],
+      "iv": 502,
+      "positions": [
+        32070,
+        32128
+      ],
+      "rc": 1000,
+      "rc_offset": 6,
+      "start": 32037
+    },
+    {
+      "end": 32407,
+      "inputs": [
+        498,
+        1019,
+        500,
+        501,
+        1007,
+        1008,
+        1009,
+        1010,
+        1011
+      ],
+      "iv": 502,
+      "positions": [
+        32375
+      ],
+      "rc": 1004,
+      "rc_offset": 4,
+      "start": 32342
+    },
+    {
+      "end": 38806,
+      "inputs": [
+        500,
+        1019,
+        502,
+        503,
+        505,
+        506,
+        507,
+        508,
+        509
+      ],
+      "iv": 504,
+      "positions": [
+        38368,
+        38426,
+        38484,
+        38542,
+        38600,
+        38658,
+        38716,
+        38774
+      ],
+      "rc": 496,
+      "rc_offset": 7,
+      "start": 38335
+    }
+  ],
+  "observations": [
+    {
+      "end_pc": 31838,
+      "kind": "honest",
+      "n": 4,
+      "seed": 24
+    },
+    {
+      "failed_pc": 31639,
+      "hint_pc": 31632,
+      "kind": "wrong_quotient",
+      "n": 4,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 31639,
+      "hint_pc": 31632,
+      "kind": "wrong_remainder",
+      "n": 4,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 31636,
+      "hint_pc": 31632,
+      "kind": "shifted_remainder",
+      "n": 4,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 31633,
+      "hint_pc": 31632,
+      "kind": "negative_remainder",
+      "n": 4,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 31632,
+      "hint_pc": 31632,
+      "kind": "field_alias",
+      "n": 4,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 31632,
+      "hint_pc": 31632,
+      "kind": "quotient_at_bound",
+      "n": 4,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 31647,
+      "hint_pc": 31640,
+      "kind": "wrong_quotient",
+      "n": 4,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 31647,
+      "hint_pc": 31640,
+      "kind": "wrong_remainder",
+      "n": 4,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 31644,
+      "hint_pc": 31640,
+      "kind": "shifted_remainder",
+      "n": 4,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 31641,
+      "hint_pc": 31640,
+      "kind": "negative_remainder",
+      "n": 4,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 31640,
+      "hint_pc": 31640,
+      "kind": "field_alias",
+      "n": 4,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 31640,
+      "hint_pc": 31640,
+      "kind": "quotient_at_bound",
+      "n": 4,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 31655,
+      "hint_pc": 31648,
+      "kind": "wrong_quotient",
+      "n": 4,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 31655,
+      "hint_pc": 31648,
+      "kind": "wrong_remainder",
+      "n": 4,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 31652,
+      "hint_pc": 31648,
+      "kind": "shifted_remainder",
+      "n": 4,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 31649,
+      "hint_pc": 31648,
+      "kind": "negative_remainder",
+      "n": 4,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 31648,
+      "hint_pc": 31648,
+      "kind": "field_alias",
+      "n": 4,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 31648,
+      "hint_pc": 31648,
+      "kind": "quotient_at_bound",
+      "n": 4,
+      "reason": "range_check"
+    },
+    {
+      "end_pc": 31838,
+      "kind": "honest",
+      "n": 4,
+      "seed": 28
+    },
+    {
+      "failed_pc": 31697,
+      "hint_pc": 31690,
+      "kind": "wrong_quotient",
+      "n": 4,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 31697,
+      "hint_pc": 31690,
+      "kind": "wrong_remainder",
+      "n": 4,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 31694,
+      "hint_pc": 31690,
+      "kind": "shifted_remainder",
+      "n": 4,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 31691,
+      "hint_pc": 31690,
+      "kind": "negative_remainder",
+      "n": 4,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 31690,
+      "hint_pc": 31690,
+      "kind": "field_alias",
+      "n": 4,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 31690,
+      "hint_pc": 31690,
+      "kind": "quotient_at_bound",
+      "n": 4,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 31705,
+      "hint_pc": 31698,
+      "kind": "wrong_quotient",
+      "n": 4,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 31705,
+      "hint_pc": 31698,
+      "kind": "wrong_remainder",
+      "n": 4,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 31702,
+      "hint_pc": 31698,
+      "kind": "shifted_remainder",
+      "n": 4,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 31699,
+      "hint_pc": 31698,
+      "kind": "negative_remainder",
+      "n": 4,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 31698,
+      "hint_pc": 31698,
+      "kind": "field_alias",
+      "n": 4,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 31698,
+      "hint_pc": 31698,
+      "kind": "quotient_at_bound",
+      "n": 4,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 31713,
+      "hint_pc": 31706,
+      "kind": "wrong_quotient",
+      "n": 4,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 31713,
+      "hint_pc": 31706,
+      "kind": "wrong_remainder",
+      "n": 4,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 31710,
+      "hint_pc": 31706,
+      "kind": "shifted_remainder",
+      "n": 4,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 31707,
+      "hint_pc": 31706,
+      "kind": "negative_remainder",
+      "n": 4,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 31706,
+      "hint_pc": 31706,
+      "kind": "field_alias",
+      "n": 4,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 31706,
+      "hint_pc": 31706,
+      "kind": "quotient_at_bound",
+      "n": 4,
+      "reason": "range_check"
+    },
+    {
+      "end_pc": 31838,
+      "kind": "honest",
+      "n": 4,
+      "seed": 8
+    },
+    {
+      "failed_pc": 31755,
+      "hint_pc": 31748,
+      "kind": "wrong_quotient",
+      "n": 4,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 31755,
+      "hint_pc": 31748,
+      "kind": "wrong_remainder",
+      "n": 4,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 31752,
+      "hint_pc": 31748,
+      "kind": "shifted_remainder",
+      "n": 4,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 31749,
+      "hint_pc": 31748,
+      "kind": "negative_remainder",
+      "n": 4,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 31748,
+      "hint_pc": 31748,
+      "kind": "field_alias",
+      "n": 4,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 31748,
+      "hint_pc": 31748,
+      "kind": "quotient_at_bound",
+      "n": 4,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 31763,
+      "hint_pc": 31756,
+      "kind": "wrong_quotient",
+      "n": 4,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 31763,
+      "hint_pc": 31756,
+      "kind": "wrong_remainder",
+      "n": 4,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 31760,
+      "hint_pc": 31756,
+      "kind": "shifted_remainder",
+      "n": 4,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 31757,
+      "hint_pc": 31756,
+      "kind": "negative_remainder",
+      "n": 4,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 31756,
+      "hint_pc": 31756,
+      "kind": "field_alias",
+      "n": 4,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 31756,
+      "hint_pc": 31756,
+      "kind": "quotient_at_bound",
+      "n": 4,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 31771,
+      "hint_pc": 31764,
+      "kind": "wrong_quotient",
+      "n": 4,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 31771,
+      "hint_pc": 31764,
+      "kind": "wrong_remainder",
+      "n": 4,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 31768,
+      "hint_pc": 31764,
+      "kind": "shifted_remainder",
+      "n": 4,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 31765,
+      "hint_pc": 31764,
+      "kind": "negative_remainder",
+      "n": 4,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 31764,
+      "hint_pc": 31764,
+      "kind": "field_alias",
+      "n": 4,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 31764,
+      "hint_pc": 31764,
+      "kind": "quotient_at_bound",
+      "n": 4,
+      "reason": "range_check"
+    },
+    {
+      "end_pc": 31838,
+      "kind": "honest",
+      "n": 4,
+      "seed": 7
+    },
+    {
+      "failed_pc": 31813,
+      "hint_pc": 31806,
+      "kind": "wrong_quotient",
+      "n": 4,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 31813,
+      "hint_pc": 31806,
+      "kind": "wrong_remainder",
+      "n": 4,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 31810,
+      "hint_pc": 31806,
+      "kind": "shifted_remainder",
+      "n": 4,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 31807,
+      "hint_pc": 31806,
+      "kind": "negative_remainder",
+      "n": 4,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 31806,
+      "hint_pc": 31806,
+      "kind": "field_alias",
+      "n": 4,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 31806,
+      "hint_pc": 31806,
+      "kind": "quotient_at_bound",
+      "n": 4,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 31821,
+      "hint_pc": 31814,
+      "kind": "wrong_quotient",
+      "n": 4,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 31821,
+      "hint_pc": 31814,
+      "kind": "wrong_remainder",
+      "n": 4,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 31818,
+      "hint_pc": 31814,
+      "kind": "shifted_remainder",
+      "n": 4,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 31815,
+      "hint_pc": 31814,
+      "kind": "negative_remainder",
+      "n": 4,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 31814,
+      "hint_pc": 31814,
+      "kind": "field_alias",
+      "n": 4,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 31814,
+      "hint_pc": 31814,
+      "kind": "quotient_at_bound",
+      "n": 4,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 31829,
+      "hint_pc": 31822,
+      "kind": "wrong_quotient",
+      "n": 4,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 31829,
+      "hint_pc": 31822,
+      "kind": "wrong_remainder",
+      "n": 4,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 31826,
+      "hint_pc": 31822,
+      "kind": "shifted_remainder",
+      "n": 4,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 31823,
+      "hint_pc": 31822,
+      "kind": "negative_remainder",
+      "n": 4,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 31822,
+      "hint_pc": 31822,
+      "kind": "field_alias",
+      "n": 4,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 31822,
+      "hint_pc": 31822,
+      "kind": "quotient_at_bound",
+      "n": 4,
+      "reason": "range_check"
+    },
+    {
+      "end_pc": 32160,
+      "kind": "honest",
+      "n": 2,
+      "seed": 24
+    },
+    {
+      "failed_pc": 32077,
+      "hint_pc": 32070,
+      "kind": "wrong_quotient",
+      "n": 2,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 32077,
+      "hint_pc": 32070,
+      "kind": "wrong_remainder",
+      "n": 2,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 32074,
+      "hint_pc": 32070,
+      "kind": "shifted_remainder",
+      "n": 2,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 32071,
+      "hint_pc": 32070,
+      "kind": "negative_remainder",
+      "n": 2,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 32070,
+      "hint_pc": 32070,
+      "kind": "field_alias",
+      "n": 2,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 32070,
+      "hint_pc": 32070,
+      "kind": "quotient_at_bound",
+      "n": 2,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 32085,
+      "hint_pc": 32078,
+      "kind": "wrong_quotient",
+      "n": 2,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 32085,
+      "hint_pc": 32078,
+      "kind": "wrong_remainder",
+      "n": 2,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 32082,
+      "hint_pc": 32078,
+      "kind": "shifted_remainder",
+      "n": 2,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 32079,
+      "hint_pc": 32078,
+      "kind": "negative_remainder",
+      "n": 2,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 32078,
+      "hint_pc": 32078,
+      "kind": "field_alias",
+      "n": 2,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 32078,
+      "hint_pc": 32078,
+      "kind": "quotient_at_bound",
+      "n": 2,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 32093,
+      "hint_pc": 32086,
+      "kind": "wrong_quotient",
+      "n": 2,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 32093,
+      "hint_pc": 32086,
+      "kind": "wrong_remainder",
+      "n": 2,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 32090,
+      "hint_pc": 32086,
+      "kind": "shifted_remainder",
+      "n": 2,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 32087,
+      "hint_pc": 32086,
+      "kind": "negative_remainder",
+      "n": 2,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 32086,
+      "hint_pc": 32086,
+      "kind": "field_alias",
+      "n": 2,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 32086,
+      "hint_pc": 32086,
+      "kind": "quotient_at_bound",
+      "n": 2,
+      "reason": "range_check"
+    },
+    {
+      "end_pc": 32160,
+      "kind": "honest",
+      "n": 2,
+      "seed": 28
+    },
+    {
+      "failed_pc": 32135,
+      "hint_pc": 32128,
+      "kind": "wrong_quotient",
+      "n": 2,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 32135,
+      "hint_pc": 32128,
+      "kind": "wrong_remainder",
+      "n": 2,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 32132,
+      "hint_pc": 32128,
+      "kind": "shifted_remainder",
+      "n": 2,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 32129,
+      "hint_pc": 32128,
+      "kind": "negative_remainder",
+      "n": 2,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 32128,
+      "hint_pc": 32128,
+      "kind": "field_alias",
+      "n": 2,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 32128,
+      "hint_pc": 32128,
+      "kind": "quotient_at_bound",
+      "n": 2,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 32143,
+      "hint_pc": 32136,
+      "kind": "wrong_quotient",
+      "n": 2,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 32143,
+      "hint_pc": 32136,
+      "kind": "wrong_remainder",
+      "n": 2,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 32140,
+      "hint_pc": 32136,
+      "kind": "shifted_remainder",
+      "n": 2,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 32137,
+      "hint_pc": 32136,
+      "kind": "negative_remainder",
+      "n": 2,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 32136,
+      "hint_pc": 32136,
+      "kind": "field_alias",
+      "n": 2,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 32136,
+      "hint_pc": 32136,
+      "kind": "quotient_at_bound",
+      "n": 2,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 32151,
+      "hint_pc": 32144,
+      "kind": "wrong_quotient",
+      "n": 2,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 32151,
+      "hint_pc": 32144,
+      "kind": "wrong_remainder",
+      "n": 2,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 32148,
+      "hint_pc": 32144,
+      "kind": "shifted_remainder",
+      "n": 2,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 32145,
+      "hint_pc": 32144,
+      "kind": "negative_remainder",
+      "n": 2,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 32144,
+      "hint_pc": 32144,
+      "kind": "field_alias",
+      "n": 2,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 32144,
+      "hint_pc": 32144,
+      "kind": "quotient_at_bound",
+      "n": 2,
+      "reason": "range_check"
+    },
+    {
+      "end_pc": 32407,
+      "kind": "honest",
+      "n": 1,
+      "seed": 24
+    },
+    {
+      "failed_pc": 32382,
+      "hint_pc": 32375,
+      "kind": "wrong_quotient",
+      "n": 1,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 32382,
+      "hint_pc": 32375,
+      "kind": "wrong_remainder",
+      "n": 1,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 32379,
+      "hint_pc": 32375,
+      "kind": "shifted_remainder",
+      "n": 1,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 32376,
+      "hint_pc": 32375,
+      "kind": "negative_remainder",
+      "n": 1,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 32375,
+      "hint_pc": 32375,
+      "kind": "field_alias",
+      "n": 1,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 32375,
+      "hint_pc": 32375,
+      "kind": "quotient_at_bound",
+      "n": 1,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 32390,
+      "hint_pc": 32383,
+      "kind": "wrong_quotient",
+      "n": 1,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 32390,
+      "hint_pc": 32383,
+      "kind": "wrong_remainder",
+      "n": 1,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 32387,
+      "hint_pc": 32383,
+      "kind": "shifted_remainder",
+      "n": 1,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 32384,
+      "hint_pc": 32383,
+      "kind": "negative_remainder",
+      "n": 1,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 32383,
+      "hint_pc": 32383,
+      "kind": "field_alias",
+      "n": 1,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 32383,
+      "hint_pc": 32383,
+      "kind": "quotient_at_bound",
+      "n": 1,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 32398,
+      "hint_pc": 32391,
+      "kind": "wrong_quotient",
+      "n": 1,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 32398,
+      "hint_pc": 32391,
+      "kind": "wrong_remainder",
+      "n": 1,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 32395,
+      "hint_pc": 32391,
+      "kind": "shifted_remainder",
+      "n": 1,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 32392,
+      "hint_pc": 32391,
+      "kind": "negative_remainder",
+      "n": 1,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 32391,
+      "hint_pc": 32391,
+      "kind": "field_alias",
+      "n": 1,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 32391,
+      "hint_pc": 32391,
+      "kind": "quotient_at_bound",
+      "n": 1,
+      "reason": "range_check"
+    },
+    {
+      "end_pc": 38806,
+      "kind": "honest",
+      "n": 8,
+      "seed": 24
+    },
+    {
+      "failed_pc": 38375,
+      "hint_pc": 38368,
+      "kind": "wrong_quotient",
+      "n": 8,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 38375,
+      "hint_pc": 38368,
+      "kind": "wrong_remainder",
+      "n": 8,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 38372,
+      "hint_pc": 38368,
+      "kind": "shifted_remainder",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38369,
+      "hint_pc": 38368,
+      "kind": "negative_remainder",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38368,
+      "hint_pc": 38368,
+      "kind": "field_alias",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38368,
+      "hint_pc": 38368,
+      "kind": "quotient_at_bound",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38383,
+      "hint_pc": 38376,
+      "kind": "wrong_quotient",
+      "n": 8,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 38383,
+      "hint_pc": 38376,
+      "kind": "wrong_remainder",
+      "n": 8,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 38380,
+      "hint_pc": 38376,
+      "kind": "shifted_remainder",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38377,
+      "hint_pc": 38376,
+      "kind": "negative_remainder",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38376,
+      "hint_pc": 38376,
+      "kind": "field_alias",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38376,
+      "hint_pc": 38376,
+      "kind": "quotient_at_bound",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38391,
+      "hint_pc": 38384,
+      "kind": "wrong_quotient",
+      "n": 8,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 38391,
+      "hint_pc": 38384,
+      "kind": "wrong_remainder",
+      "n": 8,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 38388,
+      "hint_pc": 38384,
+      "kind": "shifted_remainder",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38385,
+      "hint_pc": 38384,
+      "kind": "negative_remainder",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38384,
+      "hint_pc": 38384,
+      "kind": "field_alias",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38384,
+      "hint_pc": 38384,
+      "kind": "quotient_at_bound",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "end_pc": 38806,
+      "kind": "honest",
+      "n": 8,
+      "seed": 28
+    },
+    {
+      "failed_pc": 38433,
+      "hint_pc": 38426,
+      "kind": "wrong_quotient",
+      "n": 8,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 38433,
+      "hint_pc": 38426,
+      "kind": "wrong_remainder",
+      "n": 8,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 38430,
+      "hint_pc": 38426,
+      "kind": "shifted_remainder",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38427,
+      "hint_pc": 38426,
+      "kind": "negative_remainder",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38426,
+      "hint_pc": 38426,
+      "kind": "field_alias",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38426,
+      "hint_pc": 38426,
+      "kind": "quotient_at_bound",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38441,
+      "hint_pc": 38434,
+      "kind": "wrong_quotient",
+      "n": 8,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 38441,
+      "hint_pc": 38434,
+      "kind": "wrong_remainder",
+      "n": 8,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 38438,
+      "hint_pc": 38434,
+      "kind": "shifted_remainder",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38435,
+      "hint_pc": 38434,
+      "kind": "negative_remainder",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38434,
+      "hint_pc": 38434,
+      "kind": "field_alias",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38434,
+      "hint_pc": 38434,
+      "kind": "quotient_at_bound",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38449,
+      "hint_pc": 38442,
+      "kind": "wrong_quotient",
+      "n": 8,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 38449,
+      "hint_pc": 38442,
+      "kind": "wrong_remainder",
+      "n": 8,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 38446,
+      "hint_pc": 38442,
+      "kind": "shifted_remainder",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38443,
+      "hint_pc": 38442,
+      "kind": "negative_remainder",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38442,
+      "hint_pc": 38442,
+      "kind": "field_alias",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38442,
+      "hint_pc": 38442,
+      "kind": "quotient_at_bound",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "end_pc": 38806,
+      "kind": "honest",
+      "n": 8,
+      "seed": 8
+    },
+    {
+      "failed_pc": 38491,
+      "hint_pc": 38484,
+      "kind": "wrong_quotient",
+      "n": 8,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 38491,
+      "hint_pc": 38484,
+      "kind": "wrong_remainder",
+      "n": 8,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 38488,
+      "hint_pc": 38484,
+      "kind": "shifted_remainder",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38485,
+      "hint_pc": 38484,
+      "kind": "negative_remainder",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38484,
+      "hint_pc": 38484,
+      "kind": "field_alias",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38484,
+      "hint_pc": 38484,
+      "kind": "quotient_at_bound",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38499,
+      "hint_pc": 38492,
+      "kind": "wrong_quotient",
+      "n": 8,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 38499,
+      "hint_pc": 38492,
+      "kind": "wrong_remainder",
+      "n": 8,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 38496,
+      "hint_pc": 38492,
+      "kind": "shifted_remainder",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38493,
+      "hint_pc": 38492,
+      "kind": "negative_remainder",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38492,
+      "hint_pc": 38492,
+      "kind": "field_alias",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38492,
+      "hint_pc": 38492,
+      "kind": "quotient_at_bound",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38507,
+      "hint_pc": 38500,
+      "kind": "wrong_quotient",
+      "n": 8,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 38507,
+      "hint_pc": 38500,
+      "kind": "wrong_remainder",
+      "n": 8,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 38504,
+      "hint_pc": 38500,
+      "kind": "shifted_remainder",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38501,
+      "hint_pc": 38500,
+      "kind": "negative_remainder",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38500,
+      "hint_pc": 38500,
+      "kind": "field_alias",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38500,
+      "hint_pc": 38500,
+      "kind": "quotient_at_bound",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "end_pc": 38806,
+      "kind": "honest",
+      "n": 8,
+      "seed": 7
+    },
+    {
+      "failed_pc": 38549,
+      "hint_pc": 38542,
+      "kind": "wrong_quotient",
+      "n": 8,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 38549,
+      "hint_pc": 38542,
+      "kind": "wrong_remainder",
+      "n": 8,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 38546,
+      "hint_pc": 38542,
+      "kind": "shifted_remainder",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38543,
+      "hint_pc": 38542,
+      "kind": "negative_remainder",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38542,
+      "hint_pc": 38542,
+      "kind": "field_alias",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38542,
+      "hint_pc": 38542,
+      "kind": "quotient_at_bound",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38557,
+      "hint_pc": 38550,
+      "kind": "wrong_quotient",
+      "n": 8,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 38557,
+      "hint_pc": 38550,
+      "kind": "wrong_remainder",
+      "n": 8,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 38554,
+      "hint_pc": 38550,
+      "kind": "shifted_remainder",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38551,
+      "hint_pc": 38550,
+      "kind": "negative_remainder",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38550,
+      "hint_pc": 38550,
+      "kind": "field_alias",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38550,
+      "hint_pc": 38550,
+      "kind": "quotient_at_bound",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38565,
+      "hint_pc": 38558,
+      "kind": "wrong_quotient",
+      "n": 8,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 38565,
+      "hint_pc": 38558,
+      "kind": "wrong_remainder",
+      "n": 8,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 38562,
+      "hint_pc": 38558,
+      "kind": "shifted_remainder",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38559,
+      "hint_pc": 38558,
+      "kind": "negative_remainder",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38558,
+      "hint_pc": 38558,
+      "kind": "field_alias",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38558,
+      "hint_pc": 38558,
+      "kind": "quotient_at_bound",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "end_pc": 38806,
+      "kind": "honest",
+      "n": 8,
+      "seed": 12
+    },
+    {
+      "failed_pc": 38607,
+      "hint_pc": 38600,
+      "kind": "wrong_quotient",
+      "n": 8,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 38607,
+      "hint_pc": 38600,
+      "kind": "wrong_remainder",
+      "n": 8,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 38604,
+      "hint_pc": 38600,
+      "kind": "shifted_remainder",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38601,
+      "hint_pc": 38600,
+      "kind": "negative_remainder",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38600,
+      "hint_pc": 38600,
+      "kind": "field_alias",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38600,
+      "hint_pc": 38600,
+      "kind": "quotient_at_bound",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38615,
+      "hint_pc": 38608,
+      "kind": "wrong_quotient",
+      "n": 8,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 38615,
+      "hint_pc": 38608,
+      "kind": "wrong_remainder",
+      "n": 8,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 38612,
+      "hint_pc": 38608,
+      "kind": "shifted_remainder",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38609,
+      "hint_pc": 38608,
+      "kind": "negative_remainder",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38608,
+      "hint_pc": 38608,
+      "kind": "field_alias",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38608,
+      "hint_pc": 38608,
+      "kind": "quotient_at_bound",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38623,
+      "hint_pc": 38616,
+      "kind": "wrong_quotient",
+      "n": 8,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 38623,
+      "hint_pc": 38616,
+      "kind": "wrong_remainder",
+      "n": 8,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 38620,
+      "hint_pc": 38616,
+      "kind": "shifted_remainder",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38617,
+      "hint_pc": 38616,
+      "kind": "negative_remainder",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38616,
+      "hint_pc": 38616,
+      "kind": "field_alias",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38616,
+      "hint_pc": 38616,
+      "kind": "quotient_at_bound",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "end_pc": 38806,
+      "kind": "honest",
+      "n": 8,
+      "seed": 9
+    },
+    {
+      "failed_pc": 38665,
+      "hint_pc": 38658,
+      "kind": "wrong_quotient",
+      "n": 8,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 38665,
+      "hint_pc": 38658,
+      "kind": "wrong_remainder",
+      "n": 8,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 38662,
+      "hint_pc": 38658,
+      "kind": "shifted_remainder",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38659,
+      "hint_pc": 38658,
+      "kind": "negative_remainder",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38658,
+      "hint_pc": 38658,
+      "kind": "field_alias",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38658,
+      "hint_pc": 38658,
+      "kind": "quotient_at_bound",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38673,
+      "hint_pc": 38666,
+      "kind": "wrong_quotient",
+      "n": 8,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 38673,
+      "hint_pc": 38666,
+      "kind": "wrong_remainder",
+      "n": 8,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 38670,
+      "hint_pc": 38666,
+      "kind": "shifted_remainder",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38667,
+      "hint_pc": 38666,
+      "kind": "negative_remainder",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38666,
+      "hint_pc": 38666,
+      "kind": "field_alias",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38666,
+      "hint_pc": 38666,
+      "kind": "quotient_at_bound",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38681,
+      "hint_pc": 38674,
+      "kind": "wrong_quotient",
+      "n": 8,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 38681,
+      "hint_pc": 38674,
+      "kind": "wrong_remainder",
+      "n": 8,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 38678,
+      "hint_pc": 38674,
+      "kind": "shifted_remainder",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38675,
+      "hint_pc": 38674,
+      "kind": "negative_remainder",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38674,
+      "hint_pc": 38674,
+      "kind": "field_alias",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38674,
+      "hint_pc": 38674,
+      "kind": "quotient_at_bound",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "end_pc": 38806,
+      "kind": "honest",
+      "n": 8,
+      "seed": 32
+    },
+    {
+      "failed_pc": 38723,
+      "hint_pc": 38716,
+      "kind": "wrong_quotient",
+      "n": 8,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 38723,
+      "hint_pc": 38716,
+      "kind": "wrong_remainder",
+      "n": 8,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 38720,
+      "hint_pc": 38716,
+      "kind": "shifted_remainder",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38717,
+      "hint_pc": 38716,
+      "kind": "negative_remainder",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38716,
+      "hint_pc": 38716,
+      "kind": "field_alias",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38716,
+      "hint_pc": 38716,
+      "kind": "quotient_at_bound",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38731,
+      "hint_pc": 38724,
+      "kind": "wrong_quotient",
+      "n": 8,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 38731,
+      "hint_pc": 38724,
+      "kind": "wrong_remainder",
+      "n": 8,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 38728,
+      "hint_pc": 38724,
+      "kind": "shifted_remainder",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38725,
+      "hint_pc": 38724,
+      "kind": "negative_remainder",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38724,
+      "hint_pc": 38724,
+      "kind": "field_alias",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38724,
+      "hint_pc": 38724,
+      "kind": "quotient_at_bound",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38739,
+      "hint_pc": 38732,
+      "kind": "wrong_quotient",
+      "n": 8,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 38739,
+      "hint_pc": 38732,
+      "kind": "wrong_remainder",
+      "n": 8,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 38736,
+      "hint_pc": 38732,
+      "kind": "shifted_remainder",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38733,
+      "hint_pc": 38732,
+      "kind": "negative_remainder",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38732,
+      "hint_pc": 38732,
+      "kind": "field_alias",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38732,
+      "hint_pc": 38732,
+      "kind": "quotient_at_bound",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "end_pc": 38806,
+      "kind": "honest",
+      "n": 8,
+      "seed": 22
+    },
+    {
+      "failed_pc": 38781,
+      "hint_pc": 38774,
+      "kind": "wrong_quotient",
+      "n": 8,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 38781,
+      "hint_pc": 38774,
+      "kind": "wrong_remainder",
+      "n": 8,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 38778,
+      "hint_pc": 38774,
+      "kind": "shifted_remainder",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38775,
+      "hint_pc": 38774,
+      "kind": "negative_remainder",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38774,
+      "hint_pc": 38774,
+      "kind": "field_alias",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38774,
+      "hint_pc": 38774,
+      "kind": "quotient_at_bound",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38789,
+      "hint_pc": 38782,
+      "kind": "wrong_quotient",
+      "n": 8,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 38789,
+      "hint_pc": 38782,
+      "kind": "wrong_remainder",
+      "n": 8,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 38786,
+      "hint_pc": 38782,
+      "kind": "shifted_remainder",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38783,
+      "hint_pc": 38782,
+      "kind": "negative_remainder",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38782,
+      "hint_pc": 38782,
+      "kind": "field_alias",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38782,
+      "hint_pc": 38782,
+      "kind": "quotient_at_bound",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38797,
+      "hint_pc": 38790,
+      "kind": "wrong_quotient",
+      "n": 8,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 38797,
+      "hint_pc": 38790,
+      "kind": "wrong_remainder",
+      "n": 8,
+      "reason": "identity"
+    },
+    {
+      "failed_pc": 38794,
+      "hint_pc": 38790,
+      "kind": "shifted_remainder",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38791,
+      "hint_pc": 38790,
+      "kind": "negative_remainder",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38790,
+      "hint_pc": 38790,
+      "kind": "field_alias",
+      "n": 8,
+      "reason": "range_check"
+    },
+    {
+      "failed_pc": 38790,
+      "hint_pc": 38790,
+      "kind": "quotient_at_bound",
+      "n": 8,
+      "reason": "range_check"
+    }
+  ],
+  "serde_json": "293f2ce982d6f2467cd12f75c8b9e6b08578a2c2ac12369e0d17518bbddb3285",
+  "sources": {
+    "run.py": "427b3f866d16888f52111a48b931ab2d7752c33487ac47f925413727e4c2ee4d",
+    "vm_cases.rs": "85f69b8fac7de7c72c257bf7e49cd7b3f752e21da407235aa32a62c6570e5441"
+  },
+  "vm": "15d74fb98c76dd34a53ae25cea3ab78c230efada39f3d5580bcf280eed449c65"
+}

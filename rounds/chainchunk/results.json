@@ -1,0 +1,780 @@
+{
+  "chunk": {
+    "boundaries": {
+      "log": "56688f8eabfeb5c6c6e0204bebadb98f4120be78dd88c0fa1dadf0a8a0549808",
+      "passed": 176
+    },
+    "casm": 56293,
+    "classes": {
+      "compiled": "0xb4188a69df23dc5c8d98b4218c9ab75d7899f6939b113a70261b338b77be5e",
+      "sierra": "0x283099b5cdfc9e624ed48d3455c4ac6d6fd3b504ca749ae0379642096b57dac"
+    },
+    "files": {
+      "casm.json": "21fbf53b4a1edd3f1c80fbc4346eb88fb4a8071f749114a5321e97321de71b09",
+      "sierra.json": "84aee7290947141c8f63ed13919fc287c5cca3ce96b7b928cc2393040b4768b0"
+    },
+    "inputs": {
+      "cairo_project.toml": "e006ad0aa760f7acd49a36c0f8315cea61df6a4ead0e36dd8d403b99ed8f588d",
+      "src/account.cairo": "6dd241c36c665e2391a463beeb9bd213ee8c823b02a7898e6bb9e73375cb7bd2",
+      "src/blake_reference_tests.cairo": "7b8c4f56aeb1c09be12bc1882e3d65b9d2f66e6e7a6f3032385c293520890ccc",
+      "src/blake_vectors.cairo": "b5032d6a9e84f17a5d5796d2c25c617423db1b6e94bc1417781733aefd461cb3",
+      "src/codec.cairo": "7f3f3a7f7c6cb667174e41962056b249dd7d28584580a84091aed3ca0f95e89c",
+      "src/digest.cairo": "5210410a269d6237913002ace0567bfc0776aa7209e058a63646ffb7fe702698",
+      "src/fts.cairo": "e161fe0cecd562606df0c4712abdf493057ddcefeb7deaaad88c6d451933da41",
+      "src/hash.cairo": "a8e350c5a1f9f316cfc941681acf7ebf5577ca57af1f5ba41c9fe9dcae1d98cc",
+      "src/hash/blake2s.cairo": "2b0067981e81ced0bee7a4fa95d9fff4ec57178b138d83c835073e7486407506",
+      "src/hash/sha256.cairo": "7abbdf01819eee6b9325b7a2c167c3954da93746cdc1cf3c00350b51ccbf82a5",
+      "src/hypertree.cairo": "a88efa6f61c9fd92cc9a86bb3a8e06c5421674f7e502291eef0bf4f314a7a704",
+      "src/lib.cairo": "dbed86076c41796cb5eb95808be92d6bd25c888043c5bca92b77c138f878fb42",
+      "src/reference_tests.cairo": "137b0f91cb46afa5f608b2290320be26b9306b220302ba831f07fa3ea3400fb6",
+      "src/vectors.cairo": "d642b7ce18624677f75cff48ab506229a63dcd0aebc886ddfa5460a673ab0cd7",
+      "src/verifier.cairo": "d63291b3782e88ac627cdf03d4a4edd2e934eb038feb7d60d17df36e89d15056",
+      "src/wots.cairo": "ca7437107f5273c6c207d1217793bfdc618d8d2de7a9e9b903a91e2e2fffa822",
+      "src/wots/wots_table.cairo": "7b9824371c336b09624a276823db002b1df59def29220e494c1ceae9e31ffe9a"
+    },
+    "sierra": 43189,
+    "unsupported": "Libfunc blake2s_chain_chunk is not allowed in the libfuncs list 'Default libfunc list'.\n Run with '--allowed-libfuncs-list-name all' to allow all libfuncs."
+  },
+  "compiler": "ac82ce2902495d33c6eabc4f0b6adadf30314fce",
+  "generator": "b71b99c8690dad87e86bcf9670f16c6d1143aebabcff73c210152fbcf12e4fc6",
+  "inputs": {
+    "cairo_project.toml": "e006ad0aa760f7acd49a36c0f8315cea61df6a4ead0e36dd8d403b99ed8f588d",
+    "src/account.cairo": "6dd241c36c665e2391a463beeb9bd213ee8c823b02a7898e6bb9e73375cb7bd2",
+    "src/blake_reference_tests.cairo": "7b8c4f56aeb1c09be12bc1882e3d65b9d2f66e6e7a6f3032385c293520890ccc",
+    "src/blake_vectors.cairo": "b5032d6a9e84f17a5d5796d2c25c617423db1b6e94bc1417781733aefd461cb3",
+    "src/codec.cairo": "4aa5099b92eb114b06e70aef4a54e9432fd3342dec17a9649168d7d17bcff6da",
+    "src/digest.cairo": "5210410a269d6237913002ace0567bfc0776aa7209e058a63646ffb7fe702698",
+    "src/fts.cairo": "2af497f9514f7095100ec1c8cb0a58e50bf35646928fe8d27960ca4db6b23130",
+    "src/hash.cairo": "9f007f4aa4c812ef2db684886cdbeccf742e2670f6088bdecce270e4c9d58604",
+    "src/hash/blake2s.cairo": "4f96f2fce75974bf039c3db0ec75b37a5919586104503f467a299aed10f876d6",
+    "src/hash/sha256.cairo": "7abbdf01819eee6b9325b7a2c167c3954da93746cdc1cf3c00350b51ccbf82a5",
+    "src/hypertree.cairo": "f2feed358214675e19b39763011b0c83ff7ff130183af434c5d084001e5ec935",
+    "src/lib.cairo": "dbed86076c41796cb5eb95808be92d6bd25c888043c5bca92b77c138f878fb42",
+    "src/reference_tests.cairo": "137b0f91cb46afa5f608b2290320be26b9306b220302ba831f07fa3ea3400fb6",
+    "src/vectors.cairo": "d642b7ce18624677f75cff48ab506229a63dcd0aebc886ddfa5460a673ab0cd7",
+    "src/verifier.cairo": "d63291b3782e88ac627cdf03d4a4edd2e934eb038feb7d60d17df36e89d15056",
+    "src/wots.cairo": "e4a01222296eb404706d40e2c5c76f5a3c103c332f1cfcfcd864aac24899d888",
+    "src/wots/wots_table.cairo": "75aacb5491fc352e8822d98241b2874efaca307f64ac6712478f2490d1e1a30b"
+  },
+  "machine": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "cpu": "Apple M4 Max",
+    "lean": "Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+    "logical_cores": 14,
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "packed": {
+    "boundaries": {
+      "log": "e3e174eec4bb2fca54322e576ca4a8d18c4224a6624f9bcfe620d42acbbfc5e9",
+      "passed": 176
+    },
+    "casm": 59379,
+    "classes": {
+      "compiled": "0x59c48fd0c42dc456ec61a491fb4b04492ff933c2974136756b816de47debbc5",
+      "sierra": "0x84ea29da32935823f67aad3ea49e1203a9147daa84474148dada6e1f19d8f9"
+    },
+    "files": {
+      "casm.json": "a70978a557f4d753bae1028d43b618daa1673e166d39b06baebe93fcbf84d3e1",
+      "sierra.json": "4c03496bcea6855e86cdb1700f78398b2756b9dc9e7c04f1dd8332d435ab8938"
+    },
+    "inputs": {
+      "cairo_project.toml": "e006ad0aa760f7acd49a36c0f8315cea61df6a4ead0e36dd8d403b99ed8f588d",
+      "src/account.cairo": "6dd241c36c665e2391a463beeb9bd213ee8c823b02a7898e6bb9e73375cb7bd2",
+      "src/blake_reference_tests.cairo": "7b8c4f56aeb1c09be12bc1882e3d65b9d2f66e6e7a6f3032385c293520890ccc",
+      "src/blake_vectors.cairo": "b5032d6a9e84f17a5d5796d2c25c617423db1b6e94bc1417781733aefd461cb3",
+      "src/codec.cairo": "183529531fc11eb753ac8c061a3c30519ac11dbd12bc06f0dadfcc97df3796fb",
+      "src/digest.cairo": "5210410a269d6237913002ace0567bfc0776aa7209e058a63646ffb7fe702698",
+      "src/fts.cairo": "e161fe0cecd562606df0c4712abdf493057ddcefeb7deaaad88c6d451933da41",
+      "src/hash.cairo": "a8e350c5a1f9f316cfc941681acf7ebf5577ca57af1f5ba41c9fe9dcae1d98cc",
+      "src/hash/blake2s.cairo": "2b0067981e81ced0bee7a4fa95d9fff4ec57178b138d83c835073e7486407506",
+      "src/hash/sha256.cairo": "7abbdf01819eee6b9325b7a2c167c3954da93746cdc1cf3c00350b51ccbf82a5",
+      "src/hypertree.cairo": "a88efa6f61c9fd92cc9a86bb3a8e06c5421674f7e502291eef0bf4f314a7a704",
+      "src/lib.cairo": "dbed86076c41796cb5eb95808be92d6bd25c888043c5bca92b77c138f878fb42",
+      "src/reference_tests.cairo": "137b0f91cb46afa5f608b2290320be26b9306b220302ba831f07fa3ea3400fb6",
+      "src/vectors.cairo": "d642b7ce18624677f75cff48ab506229a63dcd0aebc886ddfa5460a673ab0cd7",
+      "src/verifier.cairo": "d63291b3782e88ac627cdf03d4a4edd2e934eb038feb7d60d17df36e89d15056",
+      "src/wots.cairo": "ca7437107f5273c6c207d1217793bfdc618d8d2de7a9e9b903a91e2e2fffa822",
+      "src/wots/wots_table.cairo": "7b9824371c336b09624a276823db002b1df59def29220e494c1ceae9e31ffe9a"
+    },
+    "sierra": 45247,
+    "unsupported": "Libfunc blake2s_chain_chunk is not allowed in the libfuncs list 'Default libfunc list'.\n Run with '--allowed-libfuncs-list-name all' to allow all libfuncs."
+  },
+  "packed_generator": "e1d6c3487fe249c7060b69e6dba67df971103109ecc7c7433386924377d843b2",
+  "results": {
+    "chunk": {
+      "tests": {
+        "sdk_shrincs_golf::account::tests::accepts_protocol_execution_context_and_rejects_empty_dapp_signature": {
+          "builtin.range_check_builtin": 3,
+          "gas": 115800,
+          "holes": 189,
+          "steps": 194,
+          "syscall.GetExecutionInfo": 6,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "sdk_shrincs_golf::account::tests::invoke_validation_rejects_empty_signature": {
+          "gas": 60700,
+          "holes": 99,
+          "steps": 127,
+          "syscall.GetExecutionInfo": 3,
+          "syscall.StorageWrite": 1
+        },
+        "sdk_shrincs_golf::account::tests::rejects_different_protocol_sender": {
+          "gas": 59870,
+          "holes": 109,
+          "steps": 94,
+          "syscall.GetExecutionInfo": 3,
+          "syscall.StorageWrite": 1
+        },
+        "sdk_shrincs_golf::account::tests::rejects_forwarded_execution": {
+          "gas": 57570,
+          "holes": 72,
+          "steps": 71,
+          "syscall.GetExecutionInfo": 1,
+          "syscall.StorageWrite": 1
+        },
+        "sdk_shrincs_golf::account::tests::rejects_legacy_invoke": {
+          "gas": 59270,
+          "holes": 107,
+          "steps": 91,
+          "syscall.GetExecutionInfo": 3,
+          "syscall.StorageWrite": 1
+        },
+        "sdk_shrincs_golf::blake_reference_tests::reject_blake2s_signature_with_altered_bytes": {
+          "builtin.bitwise_builtin": 970,
+          "builtin.range_check_builtin": 34547,
+          "gas": 32251408,
+          "holes": 5150,
+          "steps": 216048
+        },
+        "sdk_shrincs_golf::blake_reference_tests::reject_blake2s_signature_with_altered_key": {
+          "builtin.bitwise_builtin": 970,
+          "builtin.range_check_builtin": 34522,
+          "gas": 32269748,
+          "holes": 5112,
+          "steps": 216313
+        },
+        "sdk_shrincs_golf::blake_reference_tests::reject_blake2s_signature_with_altered_message": {
+          "builtin.bitwise_builtin": 971,
+          "builtin.range_check_builtin": 34812,
+          "gas": 32665201,
+          "holes": 5170,
+          "steps": 220085
+        },
+        "sdk_shrincs_golf::blake_reference_tests::reject_sha256_signature_on_the_blake2s_verifier": {
+          "builtin.bitwise_builtin": 970,
+          "builtin.range_check_builtin": 34865,
+          "gas": 32658708,
+          "holes": 5164,
+          "steps": 219984
+        },
+        "sdk_shrincs_golf::blake_reference_tests::validate_blake2s_invoke_with_the_reference_signature": {
+          "builtin.bitwise_builtin": 969,
+          "builtin.range_check_builtin": 34526,
+          "gas": 32344925,
+          "holes": 5383,
+          "steps": 216436,
+          "syscall.GetExecutionInfo": 3,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "sdk_shrincs_golf::blake_reference_tests::verify_blake2s_message_eight": {
+          "builtin.bitwise_builtin": 970,
+          "builtin.range_check_builtin": 34761,
+          "gas": 32621218,
+          "holes": 5106,
+          "steps": 219721
+        },
+        "sdk_shrincs_golf::blake_reference_tests::verify_blake2s_message_five": {
+          "builtin.bitwise_builtin": 970,
+          "builtin.range_check_builtin": 34940,
+          "gas": 32706518,
+          "holes": 5159,
+          "steps": 220421
+        },
+        "sdk_shrincs_golf::blake_reference_tests::verify_blake2s_message_one": {
+          "builtin.bitwise_builtin": 969,
+          "builtin.range_check_builtin": 35156,
+          "gas": 32942105,
+          "holes": 5137,
+          "steps": 222684
+        },
+        "sdk_shrincs_golf::codec::tests::reference::matches_reference_fields": {
+          "builtin.bitwise_builtin": 712,
+          "builtin.range_check_builtin": 2879,
+          "gas": 2123976,
+          "holes": 164,
+          "steps": 14950
+        },
+        "sdk_shrincs_golf::codec::tests::reference::matches_reference_paths_in_all_routes": {
+          "builtin.bitwise_builtin": 1144,
+          "builtin.range_check_builtin": 5436,
+          "gas": 6177552,
+          "holes": 2229,
+          "steps": 48444
+        },
+        "sdk_shrincs_golf::codec::tests::rejects_noncanonical_groups_and_radices": {
+          "builtin.bitwise_builtin": 1416,
+          "builtin.range_check_builtin": 2253,
+          "gas": 3049858,
+          "holes": 5578,
+          "steps": 19931
+        },
+        "sdk_shrincs_golf::fts::tests::guard_uses_the_special_radix_only_at_step_zero": {
+          "builtin.bitwise_builtin": 16,
+          "builtin.range_check_builtin": 178,
+          "gas": 156358,
+          "holes": 6,
+          "steps": 1183
+        },
+        "sdk_shrincs_golf::hash::blake2s::tests::blake2s_zero_frame": {
+          "gas": 7434,
+          "holes": 1,
+          "steps": 43
+        },
+        "sdk_shrincs_golf::hash::blake2s::tests::packed_chain_matches_the_portable_frame": {
+          "builtin.bitwise_builtin": 24,
+          "builtin.range_check_builtin": 198,
+          "gas": 144866,
+          "holes": 2,
+          "steps": 977
+        },
+        "sdk_shrincs_golf::wots::tests::matches_split_and_lexicographic_rank_vectors": {
+          "builtin.range_check_builtin": 2403,
+          "gas": 1888380,
+          "holes": 48,
+          "steps": 17193
+        }
+      },
+      "traces": {
+        "validate_blake2s_invoke_with_the_reference_signature": {
+          "counters": {
+            "builtin.bitwise_builtin": 969,
+            "builtin.range_check_builtin": 34526,
+            "gas": 32344925,
+            "holes": 5383,
+            "steps": 216436,
+            "syscall.GetExecutionInfo": 3,
+            "syscall.StorageRead": 1,
+            "syscall.StorageWrite": 1
+          },
+          "native_finalize": 2262,
+          "outside": 214174,
+          "trace": "12c72dfb5ad1bca8900b09dce49f9a4d4554eab4dabcc7811ecd23f0ab4798ef"
+        },
+        "verify_blake2s_message_eight": {
+          "counters": {
+            "builtin.bitwise_builtin": 970,
+            "builtin.range_check_builtin": 34761,
+            "gas": 32621218,
+            "holes": 5106,
+            "steps": 219721
+          },
+          "native_finalize": 2262,
+          "outside": 217459,
+          "trace": "d2d894916e2bbc747736bc3dba32250e721ea515b437cb5d3f7bab481b5906eb"
+        },
+        "verify_blake2s_message_five": {
+          "counters": {
+            "builtin.bitwise_builtin": 970,
+            "builtin.range_check_builtin": 34940,
+            "gas": 32706518,
+            "holes": 5159,
+            "steps": 220421
+          },
+          "native_finalize": 2262,
+          "outside": 218159,
+          "trace": "08e6a79a250d9ec31e34bc87139aa63765085c83ad4404c926743bde4ef6130a"
+        },
+        "verify_blake2s_message_one": {
+          "counters": {
+            "builtin.bitwise_builtin": 969,
+            "builtin.range_check_builtin": 35156,
+            "gas": 32942105,
+            "holes": 5137,
+            "steps": 222684
+          },
+          "native_finalize": 2262,
+          "outside": 220422,
+          "trace": "f63ac66f0da213c952b1173a9aff59d7c46c35bafd109abcdbf054f03e23906e"
+        }
+      }
+    },
+    "packed": {
+      "tests": {
+        "sdk_shrincs_golf::account::tests::accepts_protocol_execution_context_and_rejects_empty_dapp_signature": {
+          "builtin.range_check_builtin": 3,
+          "gas": 115800,
+          "holes": 189,
+          "steps": 194,
+          "syscall.GetExecutionInfo": 6,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "sdk_shrincs_golf::account::tests::invoke_validation_rejects_empty_signature": {
+          "gas": 60700,
+          "holes": 99,
+          "steps": 127,
+          "syscall.GetExecutionInfo": 3,
+          "syscall.StorageWrite": 1
+        },
+        "sdk_shrincs_golf::account::tests::rejects_different_protocol_sender": {
+          "gas": 59870,
+          "holes": 109,
+          "steps": 94,
+          "syscall.GetExecutionInfo": 3,
+          "syscall.StorageWrite": 1
+        },
+        "sdk_shrincs_golf::account::tests::rejects_forwarded_execution": {
+          "gas": 57570,
+          "holes": 72,
+          "steps": 71,
+          "syscall.GetExecutionInfo": 1,
+          "syscall.StorageWrite": 1
+        },
+        "sdk_shrincs_golf::account::tests::rejects_legacy_invoke": {
+          "gas": 59270,
+          "holes": 107,
+          "steps": 91,
+          "syscall.GetExecutionInfo": 3,
+          "syscall.StorageWrite": 1
+        },
+        "sdk_shrincs_golf::blake_reference_tests::reject_blake2s_signature_with_altered_bytes": {
+          "builtin.bitwise_builtin": 970,
+          "builtin.range_check_builtin": 34327,
+          "gas": 31932088,
+          "holes": 4590,
+          "steps": 213636
+        },
+        "sdk_shrincs_golf::blake_reference_tests::reject_blake2s_signature_with_altered_key": {
+          "builtin.bitwise_builtin": 970,
+          "builtin.range_check_builtin": 34302,
+          "gas": 31950428,
+          "holes": 4552,
+          "steps": 213901
+        },
+        "sdk_shrincs_golf::blake_reference_tests::reject_blake2s_signature_with_altered_message": {
+          "builtin.bitwise_builtin": 971,
+          "builtin.range_check_builtin": 34592,
+          "gas": 32345821,
+          "holes": 4609,
+          "steps": 217671
+        },
+        "sdk_shrincs_golf::blake_reference_tests::reject_sha256_signature_on_the_blake2s_verifier": {
+          "builtin.bitwise_builtin": 970,
+          "builtin.range_check_builtin": 34645,
+          "gas": 32339328,
+          "holes": 4603,
+          "steps": 217570
+        },
+        "sdk_shrincs_golf::blake_reference_tests::validate_blake2s_invoke_with_the_reference_signature": {
+          "builtin.bitwise_builtin": 969,
+          "builtin.range_check_builtin": 34306,
+          "gas": 32025605,
+          "holes": 4823,
+          "steps": 214024,
+          "syscall.GetExecutionInfo": 3,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "sdk_shrincs_golf::blake_reference_tests::verify_blake2s_message_eight": {
+          "builtin.bitwise_builtin": 970,
+          "builtin.range_check_builtin": 34541,
+          "gas": 32301838,
+          "holes": 4545,
+          "steps": 217307
+        },
+        "sdk_shrincs_golf::blake_reference_tests::verify_blake2s_message_five": {
+          "builtin.bitwise_builtin": 970,
+          "builtin.range_check_builtin": 34720,
+          "gas": 32387138,
+          "holes": 4598,
+          "steps": 218007
+        },
+        "sdk_shrincs_golf::blake_reference_tests::verify_blake2s_message_one": {
+          "builtin.bitwise_builtin": 969,
+          "builtin.range_check_builtin": 34936,
+          "gas": 32622785,
+          "holes": 4577,
+          "steps": 220272
+        },
+        "sdk_shrincs_golf::codec::tests::reference::matches_reference_fields": {
+          "builtin.bitwise_builtin": 712,
+          "builtin.range_check_builtin": 2849,
+          "gas": 2069606,
+          "holes": 27,
+          "steps": 14441
+        },
+        "sdk_shrincs_golf::codec::tests::reference::matches_reference_paths_in_all_routes": {
+          "builtin.bitwise_builtin": 1144,
+          "builtin.range_check_builtin": 4750,
+          "gas": 6090502,
+          "holes": 4508,
+          "steps": 45010
+        },
+        "sdk_shrincs_golf::codec::tests::rejects_noncanonical_groups_and_radices": {
+          "builtin.bitwise_builtin": 1416,
+          "builtin.range_check_builtin": 2225,
+          "gas": 2990268,
+          "holes": 5457,
+          "steps": 19199
+        },
+        "sdk_shrincs_golf::fts::tests::guard_uses_the_special_radix_only_at_step_zero": {
+          "builtin.bitwise_builtin": 16,
+          "builtin.range_check_builtin": 178,
+          "gas": 156358,
+          "holes": 6,
+          "steps": 1183
+        },
+        "sdk_shrincs_golf::hash::blake2s::tests::blake2s_zero_frame": {
+          "gas": 7434,
+          "holes": 1,
+          "steps": 43
+        },
+        "sdk_shrincs_golf::hash::blake2s::tests::packed_chain_matches_the_portable_frame": {
+          "builtin.bitwise_builtin": 24,
+          "builtin.range_check_builtin": 198,
+          "gas": 144866,
+          "holes": 2,
+          "steps": 977
+        },
+        "sdk_shrincs_golf::wots::tests::matches_split_and_lexicographic_rank_vectors": {
+          "builtin.range_check_builtin": 2403,
+          "gas": 1888380,
+          "holes": 48,
+          "steps": 17193
+        }
+      },
+      "traces": {
+        "validate_blake2s_invoke_with_the_reference_signature": {
+          "counters": {
+            "builtin.bitwise_builtin": 969,
+            "builtin.range_check_builtin": 34306,
+            "gas": 32025605,
+            "holes": 4823,
+            "steps": 214024,
+            "syscall.GetExecutionInfo": 3,
+            "syscall.StorageRead": 1,
+            "syscall.StorageWrite": 1
+          },
+          "native_finalize": 2262,
+          "outside": 211762,
+          "trace": "12c72dfb5ad1bca8900b09dce49f9a4d4554eab4dabcc7811ecd23f0ab4798ef"
+        },
+        "verify_blake2s_message_eight": {
+          "counters": {
+            "builtin.bitwise_builtin": 970,
+            "builtin.range_check_builtin": 34541,
+            "gas": 32301838,
+            "holes": 4545,
+            "steps": 217307
+          },
+          "native_finalize": 2262,
+          "outside": 215045,
+          "trace": "d2d894916e2bbc747736bc3dba32250e721ea515b437cb5d3f7bab481b5906eb"
+        },
+        "verify_blake2s_message_five": {
+          "counters": {
+            "builtin.bitwise_builtin": 970,
+            "builtin.range_check_builtin": 34720,
+            "gas": 32387138,
+            "holes": 4598,
+            "steps": 218007
+          },
+          "native_finalize": 2262,
+          "outside": 215745,
+          "trace": "08e6a79a250d9ec31e34bc87139aa63765085c83ad4404c926743bde4ef6130a"
+        },
+        "verify_blake2s_message_one": {
+          "counters": {
+            "builtin.bitwise_builtin": 969,
+            "builtin.range_check_builtin": 34936,
+            "gas": 32622785,
+            "holes": 4577,
+            "steps": 220272
+          },
+          "native_finalize": 2262,
+          "outside": 218010,
+          "trace": "f63ac66f0da213c952b1173a9aff59d7c46c35bafd109abcdbf054f03e23906e"
+        }
+      }
+    },
+    "stock": {
+      "tests": {
+        "sdk_shrincs_golf::account::tests::accepts_protocol_execution_context_and_rejects_empty_dapp_signature": {
+          "builtin.range_check_builtin": 3,
+          "gas": 115800,
+          "holes": 189,
+          "steps": 194,
+          "syscall.GetExecutionInfo": 6,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "sdk_shrincs_golf::account::tests::invoke_validation_rejects_empty_signature": {
+          "gas": 60700,
+          "holes": 99,
+          "steps": 127,
+          "syscall.GetExecutionInfo": 3,
+          "syscall.StorageWrite": 1
+        },
+        "sdk_shrincs_golf::account::tests::rejects_different_protocol_sender": {
+          "gas": 59870,
+          "holes": 109,
+          "steps": 94,
+          "syscall.GetExecutionInfo": 3,
+          "syscall.StorageWrite": 1
+        },
+        "sdk_shrincs_golf::account::tests::rejects_forwarded_execution": {
+          "gas": 57570,
+          "holes": 72,
+          "steps": 71,
+          "syscall.GetExecutionInfo": 1,
+          "syscall.StorageWrite": 1
+        },
+        "sdk_shrincs_golf::account::tests::rejects_legacy_invoke": {
+          "gas": 59270,
+          "holes": 107,
+          "steps": 91,
+          "syscall.GetExecutionInfo": 3,
+          "syscall.StorageWrite": 1
+        },
+        "sdk_shrincs_golf::blake_reference_tests::reject_blake2s_signature_with_altered_bytes": {
+          "builtin.bitwise_builtin": 2374,
+          "builtin.range_check_builtin": 82891,
+          "gas": 61721953,
+          "holes": 16232,
+          "steps": 462362
+        },
+        "sdk_shrincs_golf::blake_reference_tests::reject_blake2s_signature_with_altered_key": {
+          "builtin.bitwise_builtin": 2374,
+          "builtin.range_check_builtin": 82813,
+          "gas": 61671583,
+          "holes": 16172,
+          "steps": 461949
+        },
+        "sdk_shrincs_golf::blake_reference_tests::reject_blake2s_signature_with_altered_message": {
+          "builtin.bitwise_builtin": 2375,
+          "builtin.range_check_builtin": 83025,
+          "gas": 61925616,
+          "holes": 16228,
+          "steps": 464244
+        },
+        "sdk_shrincs_golf::blake_reference_tests::reject_sha256_signature_on_the_blake2s_verifier": {
+          "builtin.bitwise_builtin": 2374,
+          "builtin.range_check_builtin": 82954,
+          "gas": 61866003,
+          "holes": 16218,
+          "steps": 463710
+        },
+        "sdk_shrincs_golf::blake_reference_tests::validate_blake2s_invoke_with_the_reference_signature": {
+          "builtin.bitwise_builtin": 2373,
+          "builtin.range_check_builtin": 82814,
+          "gas": 61744950,
+          "holes": 16443,
+          "steps": 462057,
+          "syscall.GetExecutionInfo": 3,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "sdk_shrincs_golf::blake_reference_tests::verify_blake2s_message_eight": {
+          "builtin.bitwise_builtin": 2374,
+          "builtin.range_check_builtin": 82942,
+          "gas": 61845593,
+          "holes": 16140,
+          "steps": 463591
+        },
+        "sdk_shrincs_golf::blake_reference_tests::verify_blake2s_message_five": {
+          "builtin.bitwise_builtin": 2374,
+          "builtin.range_check_builtin": 82960,
+          "gas": 61861123,
+          "holes": 16217,
+          "steps": 463672
+        },
+        "sdk_shrincs_golf::blake_reference_tests::verify_blake2s_message_one": {
+          "builtin.bitwise_builtin": 2373,
+          "builtin.range_check_builtin": 83017,
+          "gas": 61959860,
+          "holes": 16207,
+          "steps": 464658
+        },
+        "sdk_shrincs_golf::codec::tests::reference::matches_reference_fields": {
+          "builtin.bitwise_builtin": 1427,
+          "builtin.range_check_builtin": 14829,
+          "gas": 9859845,
+          "holes": 2536,
+          "steps": 78076
+        },
+        "sdk_shrincs_golf::codec::tests::reference::matches_reference_paths_in_all_routes": {
+          "builtin.bitwise_builtin": 2135,
+          "builtin.range_check_builtin": 24609,
+          "gas": 18016455,
+          "holes": 6308,
+          "steps": 145200
+        },
+        "sdk_shrincs_golf::codec::tests::rejects_noncanonical_groups_and_radices": {
+          "builtin.bitwise_builtin": 1446,
+          "builtin.range_check_builtin": 7916,
+          "gas": 6940242,
+          "holes": 1959,
+          "steps": 53966
+        },
+        "sdk_shrincs_golf::fts::tests::guard_uses_the_special_radix_only_at_step_zero": {
+          "builtin.bitwise_builtin": 16,
+          "builtin.range_check_builtin": 395,
+          "gas": 243648,
+          "holes": 113,
+          "steps": 1806
+        },
+        "sdk_shrincs_golf::hash::blake2s::tests::blake2s_zero_frame": {
+          "builtin.range_check_builtin": 60,
+          "gas": 32234,
+          "holes": 21,
+          "steps": 225
+        },
+        "sdk_shrincs_golf::hash::blake2s::tests::packed_chain_matches_the_portable_frame": {
+          "builtin.bitwise_builtin": 24,
+          "builtin.range_check_builtin": 531,
+          "gas": 301676,
+          "holes": 89,
+          "steps": 2187
+        },
+        "sdk_shrincs_golf::wots::tests::matches_split_and_lexicographic_rank_vectors": {
+          "builtin.range_check_builtin": 5895,
+          "gas": 4245070,
+          "holes": 213,
+          "steps": 38215
+        }
+      },
+      "traces": {
+        "validate_blake2s_invoke_with_the_reference_signature": {
+          "counters": {
+            "builtin.bitwise_builtin": 2373,
+            "builtin.range_check_builtin": 82814,
+            "gas": 61744950,
+            "holes": 16443,
+            "steps": 462057,
+            "syscall.GetExecutionInfo": 3,
+            "syscall.StorageRead": 1,
+            "syscall.StorageWrite": 1
+          },
+          "native_finalize": 2262,
+          "outside": 459795,
+          "trace": "12c72dfb5ad1bca8900b09dce49f9a4d4554eab4dabcc7811ecd23f0ab4798ef"
+        },
+        "verify_blake2s_message_eight": {
+          "counters": {
+            "builtin.bitwise_builtin": 2374,
+            "builtin.range_check_builtin": 82942,
+            "gas": 61845593,
+            "holes": 16140,
+            "steps": 463591
+          },
+          "native_finalize": 2262,
+          "outside": 461329,
+          "trace": "d2d894916e2bbc747736bc3dba32250e721ea515b437cb5d3f7bab481b5906eb"
+        },
+        "verify_blake2s_message_five": {
+          "counters": {
+            "builtin.bitwise_builtin": 2374,
+            "builtin.range_check_builtin": 82960,
+            "gas": 61861123,
+            "holes": 16217,
+            "steps": 463672
+          },
+          "native_finalize": 2262,
+          "outside": 461410,
+          "trace": "08e6a79a250d9ec31e34bc87139aa63765085c83ad4404c926743bde4ef6130a"
+        },
+        "verify_blake2s_message_one": {
+          "counters": {
+            "builtin.bitwise_builtin": 2373,
+            "builtin.range_check_builtin": 83017,
+            "gas": 61959860,
+            "holes": 16207,
+            "steps": 464658
+          },
+          "native_finalize": 2262,
+          "outside": 462396,
+          "trace": "f63ac66f0da213c952b1173a9aff59d7c46c35bafd109abcdbf054f03e23906e"
+        }
+      }
+    }
+  },
+  "samples": [
+    [
+      "A",
+      "1ced93dc47bdec027684ab63f1cd14eadb569a95fc14270dd113b4334addde61"
+    ],
+    [
+      "A",
+      "1ced93dc47bdec027684ab63f1cd14eadb569a95fc14270dd113b4334addde61"
+    ],
+    [
+      "B",
+      "825564868a133d02504191369ed753d95f2387a6c63a7741e3d05fbf8feb3dac"
+    ],
+    [
+      "B",
+      "825564868a133d02504191369ed753d95f2387a6c63a7741e3d05fbf8feb3dac"
+    ],
+    [
+      "A",
+      "1ced93dc47bdec027684ab63f1cd14eadb569a95fc14270dd113b4334addde61"
+    ],
+    [
+      "A",
+      "1ced93dc47bdec027684ab63f1cd14eadb569a95fc14270dd113b4334addde61"
+    ],
+    [
+      "B",
+      "825564868a133d02504191369ed753d95f2387a6c63a7741e3d05fbf8feb3dac"
+    ],
+    [
+      "B",
+      "825564868a133d02504191369ed753d95f2387a6c63a7741e3d05fbf8feb3dac"
+    ],
+    [
+      "A",
+      "1ced93dc47bdec027684ab63f1cd14eadb569a95fc14270dd113b4334addde61"
+    ],
+    [
+      "A",
+      "1ced93dc47bdec027684ab63f1cd14eadb569a95fc14270dd113b4334addde61"
+    ],
+    [
+      "C",
+      "7b4254c07d5a46960b42fce98b8e3b9b637de889ca7403369fae36a21a33c4c9"
+    ],
+    [
+      "C",
+      "7b4254c07d5a46960b42fce98b8e3b9b637de889ca7403369fae36a21a33c4c9"
+    ],
+    [
+      "A",
+      "1ced93dc47bdec027684ab63f1cd14eadb569a95fc14270dd113b4334addde61"
+    ],
+    [
+      "A",
+      "1ced93dc47bdec027684ab63f1cd14eadb569a95fc14270dd113b4334addde61"
+    ],
+    [
+      "C",
+      "7b4254c07d5a46960b42fce98b8e3b9b637de889ca7403369fae36a21a33c4c9"
+    ],
+    [
+      "C",
+      "7b4254c07d5a46960b42fce98b8e3b9b637de889ca7403369fae36a21a33c4c9"
+    ],
+    [
+      "A",
+      "1ced93dc47bdec027684ab63f1cd14eadb569a95fc14270dd113b4334addde61"
+    ]
+  ],
+  "stock": "5972a12ede7ef3e197da187f10c5ff20ca47278b",
+  "tools": {
+    "export": "9ccf82f06961c7182a82cc2c3980d9d0de3838d5c9dff2a182c583a5799d72ef",
+    "observe": "53998e22f6792a2b24e5ae7ddcf1695080dce8cd0946f8560c0c6caee6649a3f"
+  }
+}

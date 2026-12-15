@@ -13,14 +13,21 @@ workloads. Each result needs a specific unit, workload and comparison boundary.
 
 ## Signature verification experiments
 
+The [native SHRiNCS chain experiment](rounds/chainchunk/README.md)
+compares the original account, the [portable decoder](rounds/packedcodec/README.md),
+a new Sierra operation that runs on existing VM instructions and a separate
+simulation of the proposed Perseverance instruction. See the [native
+specification](rounds/chainchunk/SPEC.md), [forged-witness tests](rounds/chainchunk/adversarial)
+and [node handoff](rounds/chainchunk/NODE.md). The [frame study](rounds/framefusion/README.md)
+and [rank decoder](rounds/rankfusion/README.md) isolate earlier changes.
+The [descriptor expansion](rounds/expandedchain/README.md) covers the
+general checked interface.
+
 The [metered compiler comparison](rounds/pqmetered/README.md) includes
-Falcon account results with and without opt-in copy elimination. See the
-[verified transform bounds](rounds/nttranges/README.md) for the external
-certificate and the [frame study](rounds/framefusion/README.md) for the
-latest portable and experimental SHRiNCS results. The latter combines
-application changes with [WOTS rank decoding](rounds/rankfusion/README.md).
-The [checked descriptor expansion](rounds/expandedchain/README.md)
-is the ordinary-opcode reference for the proposed interface.
+Falcon account results with and without opt-in copy elimination. The
+[Keccak comparison](rounds/keccakcompiler/README.md) isolates a subsequent
+compiler change affecting SHAKE. The [transform bounds](rounds/nttranges/README.md)
+are an external certificate.
 
 * [SHRiNCS opcode audit and account costs](rounds/blakechain/README.md)
   separates results on today's VM from a proposed checked chain instruction.

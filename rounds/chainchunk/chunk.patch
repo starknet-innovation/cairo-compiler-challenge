@@ -1,0 +1,418 @@
+diff --git a/crates/cairo-lang-casm/src/builder.rs b/crates/cairo-lang-casm/src/builder.rs
+index fbbdfe42c..642bb22b6 100644
+--- a/crates/cairo-lang-casm/src/builder.rs
++++ b/crates/cairo-lang-casm/src/builder.rs
+@@ -319,6 +319,27 @@ impl CasmBuilder {
+         self.instructions.push(instruction);
+     }
+ 
++    /// Finalize a 64-byte BLAKE2s frame with a caller-supplied byte counter.
++    /// Like the standalone instruction, the result is an eight-word box.
++    pub fn blake2s_finalize(&mut self, state: Var, byte_count: Var, message: Var) -> Var {
++        use crate::hints::CoreHint;
++        use crate::instructions::Blake2sCompressInstruction;
++
++        assert_eq!(self.curr_ap_change(), self.main_state.allocated.into_or_panic::<usize>());
++        let [state, byte_count, message] = [state, byte_count, message]
++            .map(|v| extract_matches!(self.get_adjusted(v), CellExpression::Deref));
++        let dst = self.alloc_var(false);
++        self.add_hint(
++            |[], [dst]| CoreHint::AllocConstantSize { dst, size: ResOperand::Immediate(8.into()) },
++            [],
++            [dst],
++        );
++        let body = Blake2sCompressInstruction { state, byte_count, message, finalize: true };
++        let instruction = self.next_instruction(InstructionBody::Blake2sCompress(body), true);
++        self.instructions.push(instruction);
++        dst
++    }
++
+     /// Writes and increments a buffer.
+     /// Useful for RangeCheck and similar buffers.
+     /// `buffer` must be a cell reference, or a cell reference with a small added constant.
+diff --git a/crates/cairo-lang-sierra-ap-change/src/core_libfunc_ap_change.rs b/crates/cairo-lang-sierra-ap-change/src/core_libfunc_ap_change.rs
+index 226b2fc8b..c09012996 100644
+--- a/crates/cairo-lang-sierra-ap-change/src/core_libfunc_ap_change.rs
++++ b/crates/cairo-lang-sierra-ap-change/src/core_libfunc_ap_change.rs
+@@ -489,6 +489,9 @@ pub fn core_libfunc_ap_change<InfoProvider: InvocationApChangeInfoProvider>(
+             IntRangeConcreteLibfunc::PopFront(_) => vec![ApChange::Known(1), ApChange::Known(1)],
+         },
+         Blake(libfunc) => match libfunc {
++            BlakeConcreteLibfunc::Blake2sChainChunk(chunk) => {
++                vec![ApChange::Known(27 * usize::from(chunk.rounds()) + 2)]
++            }
+             BlakeConcreteLibfunc::Blake2sChain(_)
+             | BlakeConcreteLibfunc::Blake2sCompress(_)
+             | BlakeConcreteLibfunc::Blake2sFinalize(_)
+diff --git a/crates/cairo-lang-sierra-gas/src/core_libfunc_cost_base.rs b/crates/cairo-lang-sierra-gas/src/core_libfunc_cost_base.rs
+index 3cdbe9dfd..e5bb7597a 100644
+--- a/crates/cairo-lang-sierra-gas/src/core_libfunc_cost_base.rs
++++ b/crates/cairo-lang-sierra-gas/src/core_libfunc_cost_base.rs
+@@ -686,6 +686,17 @@ pub fn core_libfunc_cost(
+                 vec![ConstCost::steps(2).into(), ConstCost::steps(2).into()]
+             }
+         },
++        Blake(BlakeConcreteLibfunc::Blake2sChainChunk(chunk)) => {
++            let n = i32::from(chunk.rounds());
++            vec![BranchCost::Regular {
++                const_cost: ConstCost {
++                    steps: 48 * n + 6,
++                    range_checks: 9 * n,
++                    ..Default::default()
++                },
++                pre_cost: PreCost::n_builtins(CostTokenType::Blake, n),
++            }]
++        }
+         // Experimental upper bound only. Never discount a dynamic count based on a hint.
+         Blake(BlakeConcreteLibfunc::Blake2sChain(_)) => vec![BranchCost::Regular {
+             const_cost: ConstCost::steps(1),
+diff --git a/crates/cairo-lang-sierra-to-casm/src/compiler_test.rs b/crates/cairo-lang-sierra-to-casm/src/compiler_test.rs
+index ddfe2c51d..cda28da13 100644
+--- a/crates/cairo-lang-sierra-to-casm/src/compiler_test.rs
++++ b/crates/cairo-lang-sierra-to-casm/src/compiler_test.rs
+@@ -881,3 +881,56 @@ fn checked_chain_requires_opt_in_and_a_typed_pair_snapshot() {
+     let wrong = ProgramParser::new().parse(&sierra.replace("Array<P>", "Array<N>")).unwrap();
+     assert!(ProgramRegistryInfo::new(&wrong).is_err());
+ }
++
++#[test]
++fn blake_chunks_are_bounded_and_fully_metered() {
++    use cairo_lang_casm::instructions::InstructionBody;
++    use cairo_lang_sierra::extensions::gas::CostTokenType;
++
++    let sierra = indoc! {"
++        type rc = RangeCheck;
++        type u16 = u16;
++        type u32 = u32;
++        type I = Struct<ut@Tuple, u32, u32, u32, u32, u32, u32, u32, u32>;
++        type N = Struct<ut@Tuple, u32, u32, u32, u32, u32>;
++        type Iv = Box<I>;
++        type Output = Box<N>;
++        libfunc chain = blake2s_chain_chunk<ROUNDS>;
++        libfunc store = store_temp<rc>;
++
++        chain([0], [1], [2], [3], [4], [5], [6], [7], [8], [9], [10]) -> ([11], [12]);
++        store([11]) -> ([13]);
++        return([12], [13]);
++
++        test_program@0([0]: rc, [1]: Iv, [2]: u32, [3]: u16, [4]: u32, [5]: u32,
++                       [6]: u32, [7]: u32, [8]: u32, [9]: u32, [10]: u16) -> (Output, rc);
++    "};
++    for arg in ["0", "-1", "9", "257", "u32", "1, 2"] {
++        let program = ProgramParser::new().parse(&sierra.replace("ROUNDS", arg)).unwrap();
++        assert!(ProgramRegistryInfo::new(&program).is_err());
++    }
++    for n in 1..=8_usize {
++        let program =
++            ProgramParser::new().parse(&sierra.replace("ROUNDS", &n.to_string())).unwrap();
++        let info = ProgramRegistryInfo::new(&program).unwrap();
++        let metadata = calc_metadata(&program, &info, Default::default()).unwrap();
++        let costs = &metadata.gas_info.function_costs[&program.funcs[0].id];
++        assert_eq!(usize::try_from(costs[&CostTokenType::Blake]).unwrap(), n);
++        let config = SierraToCasmConfig { gas_usage_check: true, max_bytecode_size: 1024 };
++        let code = compile(&program, &info, &metadata, config).unwrap().instructions;
++        assert_eq!(code.len(), 48 * n + 8);
++        assert_eq!(code.iter().filter(|i| i.inc_ap).count(), 27 * n + 3);
++        let mut count = 0;
++        for inst in code {
++            match inst.body {
++                InstructionBody::Blake2sCompress(op) => {
++                    assert!(op.finalize && inst.inc_ap);
++                    count += 1;
++                }
++                InstructionBody::AssertEq(_) | InstructionBody::Ret(_) => {}
++                _ => panic!("unexpected instruction in checked chain"),
++            }
++        }
++        assert_eq!(count, n);
++    }
++}
+diff --git a/crates/cairo-lang-sierra-to-casm/src/invocations/blake.rs b/crates/cairo-lang-sierra-to-casm/src/invocations/blake.rs
+index 0e667c8a0..ff4982a83 100644
+--- a/crates/cairo-lang-sierra-to-casm/src/invocations/blake.rs
++++ b/crates/cairo-lang-sierra-to-casm/src/invocations/blake.rs
+@@ -1,3 +1,4 @@
++mod chunk;
+ use cairo_lang_casm::cell_expression::CellExpression;
+ use cairo_lang_casm::cell_ref;
+ use cairo_lang_casm::hints::CoreHint;
+@@ -14,6 +15,7 @@ pub fn build(
+     builder: CompiledInvocationBuilder<'_>,
+ ) -> Result<CompiledInvocation, InvocationError> {
+     match libfunc {
++        BlakeConcreteLibfunc::Blake2sChainChunk(chunk) => chunk::build(builder, chunk.rounds()),
+         BlakeConcreteLibfunc::Blake2sChain(_) => build_chain(builder),
+         BlakeConcreteLibfunc::Blake2sCompress(_)
+         | BlakeConcreteLibfunc::Blake2sCompressGuarantees(_) => build_compress(builder, false),
+diff --git a/crates/cairo-lang-sierra-to-casm/src/invocations/blake/chunk.rs b/crates/cairo-lang-sierra-to-casm/src/invocations/blake/chunk.rs
+new file mode 100644
+index 000000000..9cba6209a
+--- /dev/null
++++ b/crates/cairo-lang-sierra-to-casm/src/invocations/blake/chunk.rs
+@@ -0,0 +1,134 @@
++//! Straight-line checked SHRiNCS steps. No extension opcode or trusted arithmetic hint.
++use cairo_lang_casm::ap_change::ApplyApChange;
++use cairo_lang_casm::builder::{CasmBuilder, Var};
++use cairo_lang_casm::casm_build_extend;
++use cairo_lang_sierra::extensions::gas::CostTokenType;
++
++use crate::invocations::{
++    BuiltinInfo, CompiledInvocation, CompiledInvocationBuilder, CostValidationInfo,
++    InvocationError, add_input_variables,
++};
++
++/// Constrain x = q*m+r, q < 2^128, 0 <= r < m. The largest product is
++/// below 2^153 and x fits 64 bits, so the field equality cannot wrap.
++fn split(casm: &mut CasmBuilder, rc: Var, x: Var, m: u128) -> (Var, Var) {
++    casm_build_extend! {casm,
++        const modulus = m;
++        const shift = u128::MAX - (m - 1);
++        tempvar q;
++        tempvar r;
++        hint DivMod { lhs: x, rhs: modulus } into { quotient: q, remainder: r };
++        assert q = *(rc++);
++        assert r = *(rc++);
++        tempvar shifted = r + shift;
++        assert shifted = *(rc++);
++        tempvar product = q * modulus;
++        assert x = product + r;
++    };
++    (q, r)
++}
++
++fn boxed<const N: usize>(casm: &mut CasmBuilder, words: [Var; N]) -> Var {
++    casm_build_extend! {casm,
++        const size = N;
++        tempvar ptr;
++        hint AllocConstantSize { size: size } into { dst: ptr };
++    };
++    let cursor = casm.duplicate_var(ptr);
++    for word in words {
++        casm.buffer_write_and_inc(cursor, word);
++    }
++    ptr
++}
++
++pub(super) fn build(
++    builder: CompiledInvocationBuilder<'_>,
++    n: u8,
++) -> Result<CompiledInvocation, InvocationError> {
++    let inputs = builder.try_get_single_cells()?;
++    for input in inputs {
++        if !input.clone().apply_known_ap_change(27 * usize::from(n) + 2) {
++            return Err(InvocationError::IntegerOverflow);
++        }
++    }
++    let [rc, iv, header, cursor, lo, hi, a, b, c, d, high] = inputs;
++    let mut casm = CasmBuilder::with_capacity(48 * usize::from(n) + 6, 0);
++    add_input_variables! {casm,
++        buffer(9 * i16::from(n)) rc;
++        deref iv;
++        deref header;
++        deref cursor;
++        deref lo;
++        deref hi;
++        deref a;
++        deref b;
++        deref c;
++        deref d;
++        deref high;
++    };
++    let start = casm.duplicate_var(rc);
++    casm_build_extend! {casm,
++        const zero_value = 0;
++        const length = 64;
++        const high_factor = 256;
++        const limb = 1_u64 << 32;
++        const scale = 1_u32 << 25;
++        tempvar zero = zero_value;
++        tempvar count = length;
++    };
++    let mut node = [a, b, c, d, high];
++    for i in 0..n {
++        let [a, b, c, d, high] = node;
++        // Both cursor and the first high limb are u16. Subsequent highs
++        // are bits. The header therefore fits u32 even for arbitrary inputs.
++        let pos = if i == 0 {
++            cursor
++        } else {
++            casm_build_extend! {casm,
++                const delta = 2 * i;
++                tempvar pos = cursor + delta;
++            };
++            pos
++        };
++        casm_build_extend! {casm,
++            tempvar scaled = high * high_factor;
++            tempvar upper = pos + scaled;
++        };
++        let message = boxed(
++            &mut casm,
++            [header, upper, lo, hi, a, b, c, d, zero, zero, zero, zero, zero, zero, zero, zero],
++        );
++        let hash = casm.blake2s_finalize(iv, count, message);
++        casm_build_extend! {casm,
++            tempvar a = hash[0];
++            tempvar b = hash[1];
++            tempvar c = hash[2];
++            tempvar d = hash[3];
++            tempvar e = hash[4];
++            tempvar f = hash[5];
++            tempvar shifted = f * limb;
++            tempvar wide = e + shifted;
++        };
++        let (_, low) = split(&mut casm, rc, d, 1 << 25);
++        let (_, residue) = split(&mut casm, rc, wide, 135);
++        let (high, coefficient) = split(&mut casm, rc, residue, 128);
++        casm_build_extend! {casm,
++            tempvar top = coefficient * scale;
++            tempvar packed = low + top;
++        };
++        node = [a, b, c, packed, high];
++    }
++    let output = boxed(&mut casm, node);
++    Ok(builder.build_from_casm_builder(
++        casm,
++        [("Fallthrough", &[&[rc], &[output]], None)],
++        CostValidationInfo {
++            builtin_infos: vec![BuiltinInfo {
++                cost_token_ty: CostTokenType::RangeCheck,
++                start,
++                end: rc,
++            }],
++            ..Default::default()
++        },
++    ))
++}
+diff --git a/crates/cairo-lang-sierra/src/extensions/modules/blake.rs b/crates/cairo-lang-sierra/src/extensions/modules/blake.rs
+index f261b5541..247d5c44d 100644
+--- a/crates/cairo-lang-sierra/src/extensions/modules/blake.rs
++++ b/crates/cairo-lang-sierra/src/extensions/modules/blake.rs
+@@ -3,18 +3,22 @@ use num_bigint::BigInt;
+ use super::array::ArrayType;
+ use super::bounded_int::bounded_int_guarantee_ty;
+ use super::boxing::box_ty;
+-use super::int::unsigned::Uint32Type;
++use super::int::unsigned::{Uint16Type, Uint32Type};
++use super::range_check::RangeCheckType;
+ use super::snapshot::snapshot_ty;
+ use super::utils::fixed_size_array_ty;
+ use crate::define_libfunc_hierarchy;
+ use crate::extensions::lib_func::{
+-    LibfuncSignature, OutputVarInfo, SierraApChange, SignatureSpecializationContext,
++    LibfuncSignature, OutputVarInfo, ParamSignature, SierraApChange,
++    SignatureSpecializationContext, SpecializationContext,
+ };
+ use crate::extensions::{
+-    NamedType, NoGenericArgsGenericLibfunc, NoGenericArgsGenericType, OutputVarReferenceInfo,
+-    SpecializationError,
++    NamedLibfunc, NamedType, NoGenericArgsGenericLibfunc, NoGenericArgsGenericType,
++    OutputVarReferenceInfo, SignatureBasedConcreteLibfunc, SpecializationError,
++    args_as_single_value,
+ };
+ use crate::ids::GenericTypeId;
++use crate::program::GenericArg;
+ 
+ /// Type for the state of the Blake2s.
+ #[derive(Default)]
+@@ -29,6 +33,7 @@ impl NoGenericArgsGenericType for Blake2sState {
+ 
+ define_libfunc_hierarchy! {
+     pub enum BlakeLibfunc {
++        Blake2sChainChunk(Blake2sChainChunkLibfunc),
+         Blake2sChain(Blake2sChainLibFunc),
+         Blake2sCompress(Blake2sCompressLibFunc),
+         Blake2sFinalize(Blake2sFinalizeLibFunc),
+@@ -158,3 +163,80 @@ fn u32_guarantee_message_ty(
+     let u32_guarantee_ty = bounded_int_guarantee_ty(context, BigInt::ZERO, BigInt::from(u32::MAX))?;
+     box_ty(context, fixed_size_array_ty(context, u32_guarantee_ty, 16)?)
+ }
++
++/// A bounded run of regular SHRiNCS steps with no absorbing nodes.
++/// Unlike the target-specific dynamic chain, this expands to ordinary CASM.
++#[derive(Default)]
++pub struct Blake2sChainChunkLibfunc {}
++
++pub struct ConcreteChainChunk {
++    signature: LibfuncSignature,
++    rounds: u8,
++}
++
++impl ConcreteChainChunk {
++    pub fn rounds(&self) -> u8 {
++        self.rounds
++    }
++}
++
++impl SignatureBasedConcreteLibfunc for ConcreteChainChunk {
++    fn signature(&self) -> &LibfuncSignature {
++        &self.signature
++    }
++}
++
++fn chunk_length(args: &[GenericArg]) -> Result<u8, SpecializationError> {
++    match u8::try_from(args_as_single_value(args)?) {
++        Ok(n @ 1..=8) => Ok(n),
++        _ => Err(SpecializationError::UnsupportedGenericArg),
++    }
++}
++
++impl NamedLibfunc for Blake2sChainChunkLibfunc {
++    const STR_ID: &'static str = "blake2s_chain_chunk";
++    type Concrete = ConcreteChainChunk;
++
++    fn specialize_signature(
++        &self,
++        context: &dyn SignatureSpecializationContext,
++        args: &[GenericArg],
++    ) -> Result<LibfuncSignature, SpecializationError> {
++        chunk_length(args)?;
++        let rc = context.get_concrete_type(RangeCheckType::id(), &[])?;
++        let word = context.get_concrete_type(Uint32Type::id(), &[])?;
++        let narrow = context.get_concrete_type(Uint16Type::id(), &[])?;
++        let words = |count| box_ty(context, fixed_size_array_ty(context, word.clone(), count)?);
++        let mut inputs = vec![
++            ParamSignature::new(rc.clone()).with_allow_add_const(),
++            ParamSignature::new(words(8)?),
++            ParamSignature::new(word.clone()),
++            ParamSignature::new(narrow.clone()),
++        ];
++        // Address halves and the four low node limbs.
++        inputs.extend((0..6).map(|_| ParamSignature::new(word.clone())));
++        inputs.push(ParamSignature::new(narrow));
++        Ok(LibfuncSignature::new_non_branch_ex(
++            inputs,
++            vec![
++                OutputVarInfo::new_builtin(rc),
++                OutputVarInfo {
++                    ty: words(5)?,
++                    ref_info: OutputVarReferenceInfo::NewTempVar { idx: 0 },
++                },
++            ],
++            SierraApChange::Known { new_vars_only: false },
++        ))
++    }
++
++    fn specialize(
++        &self,
++        context: &dyn SpecializationContext,
++        args: &[GenericArg],
++    ) -> Result<Self::Concrete, SpecializationError> {
++        Ok(ConcreteChainChunk {
++            signature: self.specialize_signature(context, args)?,
++            rounds: chunk_length(args)?,
++        })
++    }
++}
+diff --git a/crates/cairo-lang-starknet-classes/src/allowed_libfuncs_lists/all.json b/crates/cairo-lang-starknet-classes/src/allowed_libfuncs_lists/all.json
+index 1491c0e73..f477d0010 100644
+--- a/crates/cairo-lang-starknet-classes/src/allowed_libfuncs_lists/all.json
++++ b/crates/cairo-lang-starknet-classes/src/allowed_libfuncs_lists/all.json
+@@ -15,6 +15,7 @@
+         "array_snapshot_pop_front",
+         "bitwise",
+         "blake2s_chain",
++        "blake2s_chain_chunk",
+         "blake2s_compress",
+         "blake2s_compress_guarantees",
+         "blake2s_finalize",
